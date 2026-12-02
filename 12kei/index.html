@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:title" content="情感人设百分比测试">
+  <title>十二系情感人设测试</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2322201D'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23F3EFE7' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23C0567A'/%3E%3C/svg%3E">
+  <style>
+    :root{
+      --paper:#ECE9EF;
+      --paper-2:#E1DDE4;
+      --ink:#26232C;
+      --ink-2:#4A4750;
+      --ink-3:#84818C;
+      --line:#D2CED7;
+      --accent:#61557A;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;padding:0}
+    body{
+      background:var(--paper);
+      color:var(--ink);
+      font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+      font-size:16px;
+      line-height:1.7;
+      min-height:100vh;
+    }
+    .serif{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"PingFang SC",serif}
+    .wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+    .topbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:26px}
+    .topbar .brandline{display:flex;align-items:baseline;gap:7px;min-width:0}
+    .topbar .brand{font-size:13px;letter-spacing:.16em;color:var(--ink-3)}
+    .topbar .count{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+    /* ---------- 封面 ---------- */
+    .cover h1{font-size:clamp(28px,7vw,44px);line-height:1.2;margin:6px 0 10px;letter-spacing:.02em;font-weight:600}
+    .cover h1 small{display:block;font-size:14px;letter-spacing:.24em;color:var(--ink-3);font-weight:400;margin-bottom:12px;font-family:"PingFang SC",sans-serif}
+    .cover .lead{color:var(--ink-2);font-size:15px;max-width:34em;margin:0 0 22px}
+    .rule{height:1px;background:var(--line);margin:22px 0}
+    .dims{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    @media(min-width:560px){.dims{grid-template-columns:repeat(3,1fr)}}
+    .dimchip{border:1px solid var(--line);border-radius:3px;padding:9px 10px 8px;background:var(--paper-2);display:flex;align-items:center;gap:8px;cursor:pointer;transition:.18s;user-select:none}
+    .dimchip:hover{border-color:var(--accent);background:#FFFFFF}
+    .dimchip:active{transform:translateY(1px)}
+    .dimchip .arrow{margin-left:auto;font-size:12px;line-height:1;color:var(--ink-3);opacity:.6;font-family:"Noto Sans SC",sans-serif}
+    .dimhint{font-size:11.5px;letter-spacing:.05em;color:var(--ink-3);margin:9px 0 0;font-family:"Noto Sans SC",sans-serif}
+    .dimmodal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(41,35,56,.44);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+    .dimmodal.on{display:flex}
+    .dimcard{width:100%;max-width:430px;max-height:80vh;overflow:auto;background:var(--paper);border:1px solid rgba(41,35,56,.10);border-radius:16px;padding:26px 24px 24px;position:relative;box-shadow:0 18px 50px rgba(41,35,56,.16)}
+    .dimcard .dclose{position:absolute;right:10px;top:8px;border:0;background:none;font-size:20px;line-height:1;color:var(--ink-3);cursor:pointer;padding:6px}
+    .dimcard .dclose:hover{color:var(--ink)}
+    .dimcard .dtop{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding-right:26px}
+    .dimcard .dname{font-size:25px;font-weight:600;letter-spacing:.06em;font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,serif}
+    .dimcard .den{font-size:10.5px;letter-spacing:.28em;color:var(--ink-3);font-family:"Noto Sans SC",sans-serif;margin:0 0 16px}
+    .dimcard .dtag{font-size:13px;letter-spacing:.05em;color:var(--accent);margin:0 0 10px}
+    .dimcard .dtext{font-size:14.5px;line-height:2;color:var(--ink-2);margin:0}
+    .dot{width:7px;height:7px;border-radius:50%;flex:none}
+    .dimchip .n{font-size:14px;font-weight:600;letter-spacing:.04em}
+    .dimchip .t{display:none}
+    .note{font-size:13px;color:var(--ink-3);margin-top:18px;line-height:1.8}
+    .disc{display:inline-block;font-size:11.5px;letter-spacing:.08em;color:var(--ink-3);
+      border:1px solid var(--line);background:#FBFAFC;padding:5px 11px;border-radius:2px;
+      margin:0 0 18px;line-height:1.6}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      min-height:52px;padding:0 30px;border:none;border-radius:3px;
+      background:var(--ink);color:var(--paper);font-size:16px;letter-spacing:.08em;
+      font-family:inherit;cursor:pointer;transition:transform .18s ease,background .18s ease;
+    }
+    .btn:hover{background:#000}
+    .btn:active{transform:translateY(1px)}
+    .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);min-height:46px;padding:0 22px;font-size:14px}
+    .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+    .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+    /* ---------- 答题 ---------- */
+    .progress{display:flex;align-items:center;gap:14px;margin-bottom:30px}
+    .progress .bar{flex:1;height:3px;background:var(--line);position:relative;overflow:hidden}
+    .progress .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);transition:width .35s ease}
+    .progress .pct{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+    .qnum{font-size:12px;letter-spacing:.2em;color:var(--ink-3);margin-bottom:10px}
+    .qtext{font-size:clamp(20px,5.4vw,26px);line-height:1.45;font-weight:600;margin:0 0 26px;letter-spacing:.01em;min-height:2.6em}
+    .opts{display:flex;flex-direction:column;gap:10px}
+    .opt{
+      display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+      padding:15px 16px;min-height:60px;border:1px solid var(--line);border-radius:3px;
+      background:#FBFAFC;color:var(--ink);font-family:inherit;font-size:15px;line-height:1.55;
+      cursor:pointer;transition:border-color .16s,background .16s;
+    }
+    .opt .idx{font-family:"Songti SC",Georgia,serif;font-size:15px;color:var(--ink-3);flex:none;width:1.2em;padding-top:1px}
+    .opt:hover{border-color:var(--ink-3);background:#fff}
+    .opt.on{border-color:var(--accent);background:#fff;box-shadow:inset 3px 0 0 var(--accent)}
+    .opt.on .idx{color:var(--accent);font-weight:700}
+    .qfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px}
+    .linkbtn{background:none;border:none;color:var(--ink-3);font-family:inherit;font-size:14px;cursor:pointer;padding:10px 0;min-height:44px}
+    .linkbtn:hover{color:var(--ink)}
+    .linkbtn:disabled{opacity:.35;cursor:default}
+
+    /* ---------- 结果 ---------- */
+    .res-hero{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:22px 0 24px;margin-bottom:26px}
+    .res-hero .kicker{font-size:12px;letter-spacing:.22em;color:var(--ink-3);margin-bottom:14px}
+    .res-hero .main{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px}
+    .res-hero .main h2{font-size:clamp(30px,8.6vw,46px);margin:0;font-weight:600;letter-spacing:.02em;line-height:1.15}
+    .res-hero .main .num{font-family:Georgia,"Songti SC",serif;font-size:clamp(22px,6vw,32px);color:var(--accent);font-variant-numeric:tabular-nums}
+    .res-hero .tagline{color:var(--ink-2);font-size:15px;margin:12px 0 0}
+    .aux{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .aux .c{border:1px solid var(--line);border-radius:2px;padding:5px 10px;font-size:13px;color:var(--ink-2);background:var(--paper-2)}
+    .aux .c b{font-weight:600;color:var(--ink);margin-right:6px}
+    .sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:34px 0 14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+    .sec-title h3{font-size:15px;letter-spacing:.14em;margin:0;font-weight:600}
+    .sec-title span{font-size:12px;color:var(--ink-3)}
+    .card{border:1px solid var(--line);border-radius:3px;padding:16px 16px 15px;margin-bottom:10px;background:#FBFAFC}
+    .card .head{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+    .card .head .dot{width:8px;height:8px}
+    .card .head b{font-size:16px;letter-spacing:.03em}
+    .card .head em{font-style:normal;font-size:12px;color:var(--ink-3);margin-left:auto;font-variant-numeric:tabular-nums}
+    .card p{margin:0;font-size:14px;line-height:1.85;color:var(--ink-2)}
+
+    .bars{display:flex;flex-direction:column;gap:0}
+    .row{border-bottom:1px solid var(--line);padding:11px 0;cursor:pointer}
+    .row .line1{display:flex;align-items:baseline;gap:10px}
+    .row .nm{font-size:15px;font-weight:600;letter-spacing:.03em}
+    .row .vv{margin-left:auto;font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+    .row .track{height:4px;background:var(--paper-2);margin-top:8px;position:relative;border-radius:2px;overflow:hidden}
+    .row .track i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;transition:width .5s cubic-bezier(.22,1,.36,1)}
+    .row .more{font-size:13px;color:var(--ink-2);line-height:1.8;margin-top:9px;display:none}
+    .row.open .more{display:block}
+    .row .hint{font-size:11px;color:var(--ink-3);margin-left:6px}
+
+    .combo{border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px;border-radius:2px;background:#FBFAFC}
+    .combo p{margin:0 0 10px;font-size:15px;line-height:1.85;color:var(--ink)}
+    .combo p:last-child{margin:0;font-size:13.5px;color:var(--ink-2)}
+
+    /* ===== 结果页随主人格变色（仅结果页生效） ===== */
+    body.on-result{
+      --r-theme:var(--accent);
+      --r-wash:rgba(97,85,122,.08);
+      --r-wash-2:rgba(97,85,122,.035);
+      background:linear-gradient(180deg,var(--r-wash) 0,var(--r-wash-2) 340px,var(--paper) 680px);
+    }
+    body.on-result .res-hero{border-top-color:var(--r-theme)}
+    body.on-result .res-hero .num{color:var(--r-theme)}
+    body.on-result .res-hero .aux .c{border-color:var(--r-wash-2);background:#FBFAFC}
+    body.on-result .sec-title h3{color:var(--r-theme)}
+    body.on-result .combo{border-left-color:var(--r-theme)}
+    body.on-result .card:first-child{border-top:2px solid var(--r-theme)}
+    .disclaimer{font-size:12px;line-height:1.85;color:var(--ink-3);border-top:1px dashed var(--line);margin:22px 0 0;padding-top:14px}
+    .endfoot{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+    .toast{
+      position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(14px);
+      background:var(--ink);color:var(--paper);font-size:14px;padding:10px 18px;border-radius:3px;
+      opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:20;max-width:86vw;text-align:center;
+    }
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .pairgrid{display:grid;grid-template-columns:1fr;gap:10px}
+    @media(min-width:560px){.pairgrid{grid-template-columns:repeat(2,1fr)}}
+    .pair{border:1px solid var(--line);background:#FBFAFC;padding:16px;border-radius:3px}
+    .pair .lab{font-size:11px;letter-spacing:.16em;color:var(--ink-3);margin-bottom:10px}
+    .pair .nmline{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+    .pair .nmline .dot{width:8px;height:8px;align-self:center}
+    .pair .nmline b{font-size:20px;letter-spacing:.03em;font-weight:600}
+    .pair .nmline .v{font-family:Georgia,"Songti SC",serif;font-size:20px;margin-left:auto;font-variant-numeric:tabular-nums}
+    .pair .track{height:4px;background:var(--paper-2);margin-top:11px;border-radius:2px;overflow:hidden}
+    .pair .track i{display:block;height:100%;border-radius:2px}
+    .pair p{margin:10px 0 0;font-size:13px;line-height:1.75;color:var(--ink-2)}
+    .resnav{margin-bottom:16px}
+    .resnav:empty{display:none}
+    .resnav button{background:none;border:none;color:var(--ink-3);font-family:inherit;font-size:13.5px;cursor:pointer;padding:8px 0;min-height:44px}
+    .resnav button:hover{color:var(--ink)}
+    .hitem{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:15px 2px;font-family:inherit;cursor:pointer}
+    .hitem .dt{font-size:12px;color:var(--ink-3);min-width:88px;font-variant-numeric:tabular-nums;line-height:1.4}
+    .hitem .nm{font-size:15px;font-weight:600;letter-spacing:.03em}
+    .hitem .pc{font-size:12.5px;color:var(--ink-3);margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;line-height:1.5}
+    .hitem:hover{background:#FBFAFC}
+    .empty{padding:34px 12px;text-align:center;color:var(--ink-3);font-size:14px;border-bottom:1px solid var(--line);line-height:1.9}
+    .hcount{font-size:12px;color:var(--ink-3)}
+    .screen{display:none}
+    .screen.on{display:block}
+    #introHist{margin-top:6px}
+    #introHist:empty{display:none}
+    @media(max-width:400px){
+      .wrap{padding:22px 16px 56px}
+      .card{padding:14px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brandline">
+        <span class="brand serif">情感人设 · 十二系</span>
+      </div>
+      <div class="count" id="topCount">21 题 / 约 4 分钟</div>
+    </div>
+
+    <!-- 封面 -->
+    <section class="screen on" id="screen-intro">
+      <div class="cover">
+        <h1 class="serif"><small>TWELVE KEI · 2026</small>你属于哪一系的情感人设？</h1>
+        <p class="lead">重力、浮力、电波、深海、月光、地雷、郁娇、傲沉、清醒、守护、依赖、轻浮——十二种现代恋爱氛围人格。先确认性别，再答 20 道题，算出你在每一系的占比。</p>
+        <p class="disc">仅供娱乐 · 不构成任何心理或医学建议</p>
+        <div class="dims" id="dimList"></div>
+        <p class="dimhint">点任意一系，可看这一系的详细介绍</p>
+        <div class="rule"></div>
+        <button class="btn" id="startBtn" type="button">开始测试</button>
+        <div id="introHist"></div>
+        <p class="note">全部题目与算法在本地运行，不上传任何信息。结果反映的是你此刻的情感氛围倾向，不是诊断，也不是终身标签。</p>
+      </div>
+    </section>
+
+    <!-- 答题 -->
+    <section class="screen" id="screen-quiz">
+      <div class="progress">
+        <div class="bar"><i id="pbar" style="width:0%"></i></div>
+        <span class="pct" id="ppct">0%</span>
+      </div>
+      <div class="qnum" id="qnum">QUESTION 01</div>
+      <h2 class="qtext serif" id="qtext"></h2>
+      <div class="opts" id="opts"></div>
+      <div class="qfoot">
+        <button class="linkbtn" id="prevBtn" type="button" disabled>上一题</button>
+        <button class="btn" id="nextBtn" type="button" disabled>下一题</button>
+      </div>
+    </section>
+
+    <!-- 结果 -->
+    <section class="screen" id="screen-result">
+      <div class="resnav" id="resNav"></div>
+      <div class="res-hero" id="resHero"></div>
+
+      <div class="sec-title"><h3>主辅人格</h3><span>TOP 3</span></div>
+      <div id="resCards"></div>
+
+      <div class="sec-title"><h3>十二维占比</h3><span>点开看解读</span></div>
+      <div class="bars" id="resBars"></div>
+
+      <div class="sec-title"><h3>综合解读</h3><span>MAIN × AUX</span></div>
+      <div class="combo" id="resCombo"></div>
+
+      <div class="sec-title"><h3>配对参考</h3><span>最合适 / 最难磨合</span></div>
+      <div class="pairgrid" id="resPair"></div>
+      <p class="note" style="margin:12px 0 0">适配度由你的十二维占比与各类型相处舒适度折算，只描述相处难度，不代表谁好谁坏。</p>
+      <p class="disclaimer">以上内容纯属虚构。本测试为娱乐向创作，十二系人设标签均为网络流行文化与文学想象，不构成心理学诊断、人格评测或任何现实建议。</p>
+
+      <div class="endfoot">
+        <button class="btn ghost" id="histBtn" type="button">查看过往结果</button>
+        <button class="btn ghost" id="againBtn" type="button">重新测一次</button>
+        <button class="btn ghost" id="copyBtn" type="button">复制结果文字</button>
+      </div>
+    </section>
+
+    <!-- 历史记录 -->
+    <section class="screen" id="screen-history">
+      <div class="cover">
+        <h1 class="serif" style="font-size:clamp(24px,6.4vw,34px)"><small>HISTORY</small>过往测试结果</h1>
+        <p class="lead">记录只存在这台设备的浏览器里，不上传。换设备、清理浏览器数据后会消失。</p>
+      </div>
+      <div class="sec-title"><h3>全部记录</h3><span class="hcount" id="hcount">0 条</span></div>
+      <div id="hlist"></div>
+      <div class="endfoot">
+        <button class="btn ghost" id="clearHistBtn" type="button">清空记录</button>
+        <button class="btn" id="newTestBtn" type="button">重新测一次</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 维度介绍弹窗 -->
+  <div class="dimmodal" id="dimModal" aria-hidden="true">
+    <div class="dimcard" role="dialog" aria-modal="true" aria-labelledby="dimName">
+      <button class="dclose" id="dimClose" type="button" aria-label="关闭">×</button>
+      <div class="dtop">
+        <span class="dot" id="dimDot"></span>
+        <span class="dname" id="dimName"></span>
+      </div>
+      <p class="den" id="dimEn"></p>
+      <p class="dtag" id="dimTag"></p>
+      <p class="dtext" id="dimDesc"></p>
+    </div>
+  </div>
+
+  <!-- 轻提示 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) {
+        history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
+      }
+
+      var STORAGE_KEY = 'twelve_kei_history_v1';
+
+      var DIMS = [
+        {
+          k: 'grav',
+          name: '重力系',
+          coverName: '重力系',
+          en: 'GRAVITY',
+          color: '#61557A',
+          tag: '爱得重，落得实',
+          desc: '你一旦认定，就想把对方纳入自己的轨道：要稳定的在场、清楚的承诺、专属的位子。你给出的深情很厚，也因此常常一个人扛着关系的重量——对方只是慢了半拍，你先怀疑的是自己是不是太重了。'
+        },
+        {
+          k: 'buoy',
+          name: '浮力系',
+          coverName: '浮力系',
+          en: 'BUOYANCY',
+          color: '#4E8C93',
+          tag: '松弛，随时能浮起来',
+          desc: '你可以靠得很近，也可以随时浮起来。不捆绑、不追问、不查岗，松弛感是你的底色。你不是不在意，只是不愿让关系变成彼此的重力——但这一点，也最容易被误读成「没那么喜欢」。'
+        },
+        {
+          k: 'denpa',
+          name: '电波系',
+          coverName: '电波系',
+          en: 'DENPA',
+          color: '#7B5EA7',
+          tag: '信号跳频，感觉至上',
+          desc: '你的频率不按常理走：忽然热络、忽然静默，脑内小剧场全天候开机。你靠感觉和氛围运作，可以爱得很浪漫，却很难被「按流程」表达。懂你的人要调到你的频道，而你自己也常年在找那个频道。'
+        },
+        {
+          k: 'deep',
+          name: '深海系',
+          coverName: '深海系',
+          en: 'DEEP SEA',
+          color: '#2F4858',
+          tag: '情绪沉在看不见的地方',
+          desc: '表面风平浪静，底下暗流交织。你不轻易交底，一句话在心里过三遍才决定要不要出口，更多时候选择不说。你的情绪不是没有，只是全都沉在水下——要很久，才有人潜到那里。'
+        },
+        {
+          k: 'tsuki',
+          name: '月光系',
+          coverName: '月光系',
+          en: 'MOONLIGHT',
+          color: '#8E9BAA',
+          tag: '温柔，但隔着一点距离',
+          desc: '你能照亮别人，却很难被完整握在手里。温柔是真的，距离也是真的。你擅长给恰到好处的陪伴，可一旦有人要求「全部」，你会本能地退半步。'
+        },
+        {
+          k: 'jirai',
+          name: '地雷系',
+          coverName: '地雷系',
+          en: 'JIRAI',
+          color: '#C0567A',
+          tag: '敏感，一点就着',
+          desc: '外表乖顺，内部埋着雷区。你的情绪阈值低，一点风吹草动就能连锁反应，炸完又后悔、又自责。你其实很想要被稳稳接住，只是先出手的，往往是最激烈的那种表达。'
+        },
+        {
+          k: 'utsu',
+          name: '郁娇系',
+          maleName: '阴郁系',
+          coverName: '郁娇系 / 阴郁系',
+          en: 'UTSU',
+          color: '#6B6478',
+          tag: '低气压，想爱又不敢',
+          desc: '长期低气压的心情，让你渴望被理解，又怕自己拖累别人。你爱得很小心，也很累——想要的时候不敢要，得到了又怕失去。一句「我没事」，挡掉了你很多次求救。'
+        },
+        {
+          k: 'tsun',
+          name: '傲沉系',
+          coverName: '傲沉系',
+          en: 'TSUNKURE',
+          color: '#5F6F63',
+          tag: '外冷内丧，自尊敏感',
+          desc: '嘴上不肯低头，独处时又反复否定自己。骄傲和自卑在你身上同时成立：你需要被肯定，但先说出口的永远是不在乎。越在意，越别扭。'
+        },
+        {
+          k: 'clear',
+          name: '清醒系',
+          coverName: '清醒系',
+          en: 'CLEAR',
+          color: '#B08A4F',
+          tag: '理智优先，拎得清',
+          desc: '你能心动，但不让心动接管方向盘。边界、成本、止损，你算得很清楚。这不是冷，而是你太明白感情解决不了所有问题——所以宁可清醒地疼，也不糊涂地陷。'
+        },
+        {
+          k: 'guard',
+          name: '守护系',
+          coverName: '守护系',
+          en: 'GUARD',
+          color: '#C0713D',
+          tag: '习惯兜底，温柔付出',
+          desc: '你天然把对方放进自己的责任范围：照顾、包容、扛事。你的温柔有重量，是「我来处理」的那一种。要小心的是，别让「被需要」成为你唯一的存在感来源。'
+        },
+        {
+          k: 'dep',
+          name: '依赖系',
+          coverName: '依赖系',
+          en: 'DEPEND',
+          color: '#B5654F',
+          tag: '重心放在别人身上',
+          desc: '你的稳定感常常系在别人身上。消息回得快不快、语气冷不冷，都能改变你一整天的心情。你不是没有自我，只是把重心放在了外面——所以风一大，你就晃。'
+        },
+        {
+          k: 'flirt',
+          name: '轻浮系',
+          coverName: '轻浮系',
+          en: 'FLIRT',
+          color: '#C9985E',
+          tag: '擅长心动，不擅长承诺',
+          desc: '你擅长开场、擅长氛围、擅长让对方心动。你享受那种还没说破的轻盈，但对「承诺」两个字本能地后退。真心你不是没有，只是要很久、很久才肯拿出来。'
+        }
+      ];
+
+      var DIM_MAP = {};
+      DIMS.forEach(function (d, i) {
+        d.order = i;
+        DIM_MAP[d.k] = d;
+      });
+
+      var QUESTIONS = [
+        {
+          q: '开始之前，先问一句：你是？',
+          isGender: true,
+          opts: [
+            { t: '男生', g: 'M' },
+            { t: '女生', g: 'F' }
+          ]
+        },
+        {
+          q: '刚开始喜欢上一个人时，你最先冒出来的念头是？',
+          opts: [
+            { t: '想把这个人放进以后的日子里，认真算长期', w: { grav: 4 } },
+            { t: '先看看感觉，不急着定义关系', w: { buoy: 3, clear: 2, dep: 1 } },
+            { t: '脑子里已经开始演小剧场了', w: { denpa: 3, tsun: 1 } },
+            { t: '先藏起来，谁也不说', w: { deep: 3, jirai: 1 } }
+          ]
+        },
+        {
+          q: '对方两个小时没回消息，你会？',
+          opts: [
+            { t: '心里往下沉，开始想是不是自己说错了话', w: { utsu: 2 } },
+            { t: '大概在忙，我也去做自己的事', w: { buoy: 2, jirai: 1 } },
+            { t: '有点空，但不追问，等ta回来', w: { deep: 4, tsuki: 1, buoy: 1, guard: 1 } },
+            { t: '情绪一下子上来，想发一条让ta也不好受的', w: { jirai: 4 } }
+          ]
+        },
+        {
+          q: '在关系里，你更像哪个角色？',
+          opts: [
+            { t: '照顾人的那个，习惯把对方的事排在前面', w: { guard: 3 } },
+            { t: '气氛组，负责让两个人都开心', w: { flirt: 4 } },
+            { t: '被照顾的那个，需要被不断确认', w: { dep: 3 } },
+            { t: '嘴上说着无所谓，其实很在意', w: { tsun: 4, jirai: 1, deep: 1, flirt: 1 } }
+          ]
+        },
+        {
+          q: '你理想中的亲密关系是？',
+          opts: [
+            { t: '长期、稳定、有承诺，越处越深', w: { grav: 3 } },
+            { t: '彼此照应，我能给你托底', w: { guard: 2, deep: 1, utsu: 1 } },
+            { t: '不必多说，但彼此都懂', w: { deep: 4 } },
+            { t: '很近，但各自保留一片自己的空间', w: { tsuki: 4, buoy: 1, flirt: 1, dep: 1 } }
+          ]
+        },
+        {
+          q: '吵架的时候，你通常会？',
+          opts: [
+            { t: '话说得很重，说完就想收回', w: { jirai: 3 } },
+            { t: '先撤出去，冷静了再说', w: { clear: 3 } },
+            { t: '冷战，不肯先低头', w: { tsun: 2, dep: 1 } },
+            { t: '把问题拆开讲，尽量解决', w: { clear: 3 } }
+          ]
+        },
+        {
+          q: '你最容易因为什么心动？',
+          opts: [
+            { t: '某个很奇怪的瞬间，别人不懂的那种', w: { denpa: 2, tsuki: 2 } },
+            { t: 'ta记得我说过的小事，让我觉得被接住', w: { dep: 4 } },
+            { t: 'ta对我说「你可以不用那么坚强」', w: { utsu: 4 } },
+            { t: '暧昧的氛围、眼神、还没说破的那一段', w: { flirt: 3 } }
+          ]
+        },
+        {
+          q: '别人说你冷，你会？',
+          opts: [
+            { t: '表面认了，回头自己难受很久', w: { utsu: 4, tsun: 1, deep: 1 } },
+            { t: '只是还没遇到让我热的人', w: { tsuki: 2, jirai: 1 } },
+            { t: '我确实不喜欢没有意义的表达', w: { clear: 3, buoy: 1 } },
+            { t: '我的热你看不见而已', w: { deep: 4 } }
+          ]
+        },
+        {
+          q: '你难过的时候会？',
+          opts: [
+            { t: '自己待着，不说，慢慢消化', w: { deep: 2 } },
+            { t: '找人陪一下，但不说为什么', w: { tsuki: 2 } },
+            { t: '很想有人主动来找我', w: { dep: 2, utsu: 2 } },
+            { t: '先把别人的事做完，再处理自己', w: { guard: 3 } }
+          ]
+        },
+        {
+          q: '关于「专属感」，你？',
+          opts: [
+            { t: '不太需要，关系舒服最重要', w: { buoy: 3, deep: 1 } },
+            { t: '很需要，一点模糊都让我不安', w: { grav: 4, flirt: 1 } },
+            { t: '有自己的生活就够了', w: { clear: 3 } },
+            { t: '很想要，但不太敢开口要', w: { utsu: 4, tsun: 1 } }
+          ]
+        },
+        {
+          q: '如果对方明显不合适，你会？',
+          opts: [
+            { t: '早点止损，感情解决不了问题', w: { clear: 3 } },
+            { t: '试着把ta带到更好的地方', w: { guard: 2, deep: 1 } },
+            { t: '舍不得，会想再撑一撑', w: { dep: 2 } },
+            { t: '不说破，慢慢冷掉', w: { tsuki: 2 } }
+          ]
+        },
+        {
+          q: '深夜的你，一般在想什么？',
+          opts: [
+            { t: '很多不相干的画面，和没发生的故事', w: { denpa: 4 } },
+            { t: '一些很远的人，和一些很轻的遗憾', w: { tsuki: 2 } },
+            { t: '我是不是不值得被喜欢', w: { utsu: 2 } },
+            { t: '越想越气，或者越想越委屈', w: { jirai: 2, clear: 1 } }
+          ]
+        },
+        {
+          q: '对方想和你聊很深的情绪，你？',
+          opts: [
+            { t: '听，但会轻轻带过去，不太想沉下去', w: { buoy: 3, flirt: 1, tsun: 1 } },
+            { t: '很愿意，甚至希望ta多说一点', w: { guard: 2, jirai: 1 } },
+            { t: '会听，但自己的那部分不会全给', w: { deep: 2 } },
+            { t: '先帮ta理清楚，情绪后面再处理', w: { clear: 3, dep: 1 } }
+          ]
+        },
+        {
+          q: '你的爱更接近哪一种？',
+          opts: [
+            { t: '把你照顾好，让你少受一点伤', w: { guard: 4, jirai: 1 } },
+            { t: '把你放进我的未来，一直算下去', w: { grav: 4, deep: 1, dep: 2 } },
+            { t: '让你觉得此刻很值得', w: { flirt: 2, buoy: 2, guard: 1, utsu: 1 } },
+            { t: '用我的方式，哪怕你不一定懂', w: { denpa: 4 } }
+          ]
+        },
+        {
+          q: '你在关系里最怕的是？',
+          opts: [
+            { t: '被忽然冷掉，毫无预兆', w: { jirai: 3, dep: 2 } },
+            { t: '被看穿我其实很在意', w: { tsun: 2, deep: 1, clear: 1 } },
+            { t: '被要求交出全部的距离', w: { tsuki: 4, tsun: 1, utsu: 1 } },
+            { t: '被放下，被换成别人', w: { dep: 4, grav: 2 } }
+          ]
+        },
+        {
+          q: '分开之后，你通常？',
+          opts: [
+            { t: '复盘一遍，然后往前走', w: { clear: 4 } },
+            { t: '很快恢复，生活继续', w: { buoy: 3 } },
+            { t: '表面没事，很久之后还在想', w: { deep: 2, grav: 2, jirai: 1, guard: 1 } },
+            { t: '还会惦记ta过得好不好', w: { guard: 2 } }
+          ]
+        },
+        {
+          q: '你希望对方怎么爱你？',
+          opts: [
+            { t: '耐心一点，不嫌弃我的低气压', w: { utsu: 2, clear: 1 } },
+            { t: '能接住我的奇怪，不觉得我难懂', w: { denpa: 3 } },
+            { t: '认真、唯一、长期', w: { grav: 4, clear: 1 } },
+            { t: '轻松一点，别把关系搞得太重', w: { buoy: 3, flirt: 1, clear: 2 } }
+          ]
+        },
+        {
+          q: '你的温柔通常是什么形状？',
+          opts: [
+            { t: '给的刚好，不多不少，也不贴身', w: { tsuki: 2, deep: 1 } },
+            { t: '你说过的小事，我都偷偷记着', w: { guard: 2, jirai: 1 } },
+            { t: '一碰就乱，温柔里带着不稳', w: { jirai: 4, buoy: 1, flirt: 1 } },
+            { t: '嘴上不承认，行动上已经做了', w: { tsun: 4, denpa: 1, guard: 1 } }
+          ]
+        },
+        {
+          q: '被需要的时候，你？',
+          opts: [
+            { t: '很安心，说明我对ta重要', w: { dep: 3, tsun: 1, utsu: 1, tsuki: 1 } },
+            { t: '自然地接过，这我很擅长', w: { guard: 2, clear: 1, tsun: 1 } },
+            { t: '会帮，但会看自己还剩多少', w: { clear: 2, tsuki: 2, buoy: 1 } },
+            { t: '怕自己做不好，又不敢拒绝', w: { utsu: 4, jirai: 2 } }
+          ]
+        },
+        {
+          q: '你对待关系的节奏更像？',
+          opts: [
+            { t: '起得快，停得也快', w: { flirt: 4 } },
+            { t: '不快不慢，随时能调', w: { buoy: 3, clear: 2, deep: 1, dep: 1 } },
+            { t: '慢热，但一旦开始就不停', w: { grav: 4 } },
+            { t: '忽快忽慢，我自己也说不准', w: { denpa: 4 } }
+          ]
+        },
+        {
+          q: '别人对你的第一印象常是？',
+          opts: [
+            { t: '安静，有点难接近', w: { deep: 3 } },
+            { t: '温柔，但隔着一层', w: { tsuki: 2 } },
+            { t: '可靠，很好说话', w: { guard: 3 } },
+            { t: '有点敏感，看不出在想什么', w: { utsu: 2 } }
+          ]
+        }
+      ];
+
+      var COMPAT = {
+        grav:  { grav: 71, buoy: 54, denpa: 54, deep: 77, tsuki: 39, jirai: 41, utsu: 56, tsun: 58, clear: 74, guard: 79, dep: 73, flirt: 24 },
+        buoy:  { grav: 54, buoy: 92, denpa: 65, deep: 55, tsuki: 82, jirai: 49, utsu: 50, tsun: 43, clear: 68, guard: 69, dep: 52, flirt: 73 },
+        denpa: { grav: 54, buoy: 65, denpa: 76, deep: 75, tsuki: 56, jirai: 54, utsu: 44, tsun: 52, clear: 59, guard: 52, dep: 55, flirt: 69 },
+        deep:  { grav: 77, buoy: 55, denpa: 75, deep: 75, tsuki: 67, jirai: 47, utsu: 58, tsun: 62, clear: 65, guard: 75, dep: 52, flirt: 46 },
+        tsuki: { grav: 39, buoy: 82, denpa: 56, deep: 67, tsuki: 63, jirai: 43, utsu: 52, tsun: 53, clear: 86, guard: 81, dep: 56, flirt: 69 },
+        jirai: { grav: 41, buoy: 49, denpa: 54, deep: 47, tsuki: 43, jirai: 38, utsu: 48, tsun: 51, clear: 43, guard: 64, dep: 61, flirt: 31 },
+        utsu:  { grav: 56, buoy: 50, denpa: 44, deep: 58, tsuki: 52, jirai: 48, utsu: 70, tsun: 48, clear: 54, guard: 90, dep: 63, flirt: 27 },
+        tsun:  { grav: 58, buoy: 43, denpa: 52, deep: 62, tsuki: 53, jirai: 51, utsu: 48, tsun: 58, clear: 58, guard: 65, dep: 62, flirt: 22 },
+        clear: { grav: 74, buoy: 68, denpa: 59, deep: 65, tsuki: 86, jirai: 43, utsu: 54, tsun: 58, clear: 92, guard: 65, dep: 46, flirt: 44 },
+        guard: { grav: 79, buoy: 69, denpa: 52, deep: 75, tsuki: 81, jirai: 64, utsu: 90, tsun: 65, clear: 65, guard: 80, dep: 92, flirt: 30 },
+        dep:   { grav: 73, buoy: 52, denpa: 55, deep: 52, tsuki: 56, jirai: 61, utsu: 63, tsun: 62, clear: 46, guard: 92, dep: 66, flirt: 42 },
+        flirt: { grav: 24, buoy: 73, denpa: 69, deep: 46, tsuki: 69, jirai: 31, utsu: 27, tsun: 22, clear: 44, guard: 30, dep: 42, flirt: 60 }
+      };
+
+      var LETTERS = ['A', 'B', 'C', 'D'];
+      var curIdx = 0;
+      var answers = new Array(QUESTIONS.length).fill(null);
+      var currentResult = null;
+      var toastTimer = null;
+
+      var topCountEl = document.getElementById('topCount');
+      var dimListEl = document.getElementById('dimList');
+      var introHistEl = document.getElementById('introHist');
+      var pbarEl = document.getElementById('pbar');
+      var ppctEl = document.getElementById('ppct');
+      var qnumEl = document.getElementById('qnum');
+      var qtextEl = document.getElementById('qtext');
+      var optsEl = document.getElementById('opts');
+      var prevBtn = document.getElementById('prevBtn');
+      var nextBtn = document.getElementById('nextBtn');
+      var resNavEl = document.getElementById('resNav');
+      var resHeroEl = document.getElementById('resHero');
+      var resCardsEl = document.getElementById('resCards');
+      var resBarsEl = document.getElementById('resBars');
+      var resComboEl = document.getElementById('resCombo');
+      var resPairEl = document.getElementById('resPair');
+      var hcountEl = document.getElementById('hcount');
+      var hlistEl = document.getElementById('hlist');
+      var dimModalEl = document.getElementById('dimModal');
+      var toastEl = document.getElementById('toast');
+
+      function getDimName(k, gender) {
+        var d = DIM_MAP[k];
+        if (!d) return '';
+        if (k === 'utsu' && gender === 'M') return d.maleName;
+        return d.name;
+      }
+
+      function hexToRgb(hex) {
+        var c = hex.replace('#', '');
+        return [
+          parseInt(c.substring(0, 2), 16),
+          parseInt(c.substring(2, 4), 16),
+          parseInt(c.substring(4, 6), 16)
+        ];
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2000);
+      }
+
+      function loadHistory() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveHistory(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 50)));
+        } catch (e) {}
+      }
+
+      function formatTime(ts) {
+        var d = new Date(ts);
+        var mm = String(d.getMonth() + 1).padStart(2, '0');
+        var dd = String(d.getDate()).padStart(2, '0');
+        var hh = String(d.getHours()).padStart(2, '0');
+        var mi = String(d.getMinutes()).padStart(2, '0');
+        return mm + '/' + dd + ' ' + hh + ':' + mi;
+      }
+
+      function clearResultTheme() {
+        document.body.classList.remove('on-result', 'on-quiz');
+        document.body.style.removeProperty('--r-theme');
+        document.body.style.removeProperty('--r-wash');
+        document.body.style.removeProperty('--r-wash-2');
+      }
+
+      function showScreen(id) {
+        var screens = document.querySelectorAll('.screen');
+        for (var i = 0; i < screens.length; i++) {
+          screens[i].classList.toggle('on', screens[i].id === id);
+        }
+        window.scrollTo(0, 0);
+      }
+
+      function renderIntroHist() {
+        var list = loadHistory();
+        if (list.length > 0) {
+          introHistEl.innerHTML = '<button class="linkbtn" id="introHistLink" type="button">查看过往结果（' + list.length + ' 次）</button>';
+          document.getElementById('introHistLink').addEventListener('click', function () {
+            openHistoryScreen();
+          });
+        } else {
+          introHistEl.innerHTML = '';
+        }
+      }
+
+      function openIntroScreen() {
+        clearResultTheme();
+        topCountEl.textContent = '21 题 / 约 4 分钟';
+        renderIntroHist();
+        showScreen('screen-intro');
+      }
+
+      function openDimModal(dim) {
+        document.getElementById('dimDot').style.background = dim.color;
+        document.getElementById('dimName').textContent = dim.name;
+        document.getElementById('dimEn').textContent = dim.en;
+        document.getElementById('dimTag').textContent = dim.tag;
+        document.getElementById('dimDesc').textContent = dim.desc;
+        dimModalEl.classList.add('on');
+        dimModalEl.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeDimModal() {
+        dimModalEl.classList.remove('on');
+        dimModalEl.setAttribute('aria-hidden', 'true');
+      }
+
+      function renderCoverDims() {
+        var html = '';
+        DIMS.forEach(function (d, idx) {
+          html += '<div class="dimchip" role="button" tabindex="0" data-idx="' + idx + '" aria-label="' + d.name + '介绍">' +
+            '<span class="dot" style="background:' + d.color + '"></span>' +
+            '<span class="n">' + d.coverName + '</span>' +
+            '<span class="arrow">›</span>' +
+          '</div>';
+        });
+        dimListEl.innerHTML = html;
+        var chips = dimListEl.querySelectorAll('.dimchip');
+        for (var i = 0; i < chips.length; i++) {
+          (function (chip) {
+            var d = DIMS[Number(chip.getAttribute('data-idx'))];
+            chip.addEventListener('click', function () {
+              openDimModal(d);
+            });
+            chip.addEventListener('keydown', function (ev) {
+              if (ev.key === 'Enter' || ev.key === ' ') {
+                ev.preventDefault();
+                openDimModal(d);
+              }
+            });
+          })(chips[i]);
+        }
+      }
+
+      function updateProgress() {
+        var answered = 0;
+        for (var i = 0; i < answers.length; i++) {
+          if (answers[i] !== null) answered++;
+        }
+        var pct = Math.round((answered / QUESTIONS.length) * 100);
+        pbarEl.style.width = pct + '%';
+        ppctEl.textContent = pct + '%';
+      }
+
+      function renderQuestion() {
+        var item = QUESTIONS[curIdx];
+        topCountEl.textContent = (curIdx + 1) + ' / ' + QUESTIONS.length;
+        qnumEl.textContent = 'QUESTION ' + String(curIdx + 1).padStart(2, '0');
+        qtextEl.textContent = item.q;
+
+        var html = '';
+        for (var i = 0; i < item.opts.length; i++) {
+          var isOn = answers[curIdx] === i;
+          html += '<button class="opt' + (isOn ? ' on' : '') + '" type="button" data-opt="' + i + '">' +
+            '<span class="idx">' + LETTERS[i] + '</span>' +
+            '<span>' + item.opts[i].t + '</span>' +
+          '</button>';
+        }
+        optsEl.innerHTML = html;
+
+        var optBtns = optsEl.querySelectorAll('.opt');
+        for (var j = 0; j < optBtns.length; j++) {
+          optBtns[j].addEventListener('click', function () {
+            var chosen = Number(this.getAttribute('data-opt'));
+            answers[curIdx] = chosen;
+            for (var m = 0; m < optBtns.length; m++) {
+              optBtns[m].classList.toggle('on', m === chosen);
+            }
+            nextBtn.disabled = false;
+            updateProgress();
+          });
+        }
+
+        prevBtn.disabled = curIdx === 0;
+        nextBtn.disabled = answers[curIdx] === null;
+        nextBtn.textContent = curIdx === QUESTIONS.length - 1 ? '看结果' : '下一题';
+        updateProgress();
+      }
+
+      function startNewQuiz() {
+        answers = new Array(QUESTIONS.length).fill(null);
+        curIdx = 0;
+        clearResultTheme();
+        document.body.classList.add('on-quiz');
+        showScreen('screen-quiz');
+        renderQuestion();
+      }
+
+      function computeResult() {
+        var gender = answers[0] === 0 ? 'M' : 'F';
+        var scores = {};
+        DIMS.forEach(function (d) { scores[d.k] = 0; });
+
+        for (var i = 1; i < QUESTIONS.length; i++) {
+          var ans = answers[i];
+          if (ans === null) continue;
+          var w = QUESTIONS[i].opts[ans].w || {};
+          for (var k in w) {
+            if (Object.prototype.hasOwnProperty.call(w, k)) {
+              scores[k] += w[k];
+            }
+          }
+        }
+
+        var total = 0;
+        DIMS.forEach(function (d) { total += scores[d.k]; });
+
+        var pcts = {};
+        if (total <= 0) {
+          DIMS.forEach(function (d, idx) { pcts[d.k] = idx < 4 ? 9 : 8; });
+        } else {
+          var raw = {};
+          var sumFloor = 0;
+          DIMS.forEach(function (d) {
+            raw[d.k] = (scores[d.k] * 100) / total;
+            pcts[d.k] = Math.floor(raw[d.k]);
+            sumFloor += pcts[d.k];
+          });
+          var rem = 100 - sumFloor;
+          var byRem = DIMS.slice().sort(function (a, b) {
+            var ra = raw[a.k] - pcts[a.k];
+            var rb = raw[b.k] - pcts[b.k];
+            if (Math.abs(rb - ra) > 1e-9) return rb - ra;
+            if (scores[b.k] !== scores[a.k]) return scores[b.k] - scores[a.k];
+            return a.order - b.order;
+          });
+          for (var r = 0; r < rem; r++) {
+            pcts[byRem[r].k] += 1;
+          }
+        }
+
+        var ranked = DIMS.map(function (d) {
+          return {
+            k: d.k,
+            pct: pcts[d.k],
+            score: scores[d.k],
+            order: d.order
+          };
+        }).sort(function (a, b) {
+          if (b.pct !== a.pct) return b.pct - a.pct;
+          if (b.score !== a.score) return b.score - a.score;
+          return a.order - b.order;
+        });
+
+        var pairList = DIMS.map(function (d) {
+          var acc = 0;
+          DIMS.forEach(function (src) {
+            acc += pcts[src.k] * COMPAT[src.k][d.k];
+          });
+          return {
+            k: d.k,
+            val: Math.round(acc / 100),
+            raw: acc / 100,
+            order: d.order
+          };
+        });
+
+        var bestMatch = pairList.slice().sort(function (a, b) {
+          if (b.val !== a.val) return b.val - a.val;
+          if (Math.abs(b.raw - a.raw) > 1e-9) return b.raw - a.raw;
+          return a.order - b.order;
+        })[0];
+
+        var worstMatch = pairList.slice().sort(function (a, b) {
+          if (a.val !== b.val) return a.val - b.val;
+          if (Math.abs(a.raw - b.raw) > 1e-9) return a.raw - b.raw;
+          return b.order - a.order;
+        })[0];
+
+        return {
+          ts: Date.now(),
+          gender: gender,
+          ranked: ranked.map(function (x) { return { k: x.k, pct: x.pct }; }),
+          best: { k: bestMatch.k, val: bestMatch.val },
+          worst: { k: worstMatch.k, val: worstMatch.val }
+        };
+      }
+
+      function getPairComment(val) {
+        if (val >= 75) return '大方向一致，小地方磨一磨就顺了。';
+        if (val >= 60) return '能相处，但总要有人先低头。';
+        if (val >= 45) return '差异明显，靠双方的自觉维持。';
+        return '两套逻辑互相拉扯，越靠近越消耗。';
+      }
+
+      function renderResult(res, fromHistory) {
+        currentResult = res;
+        var g = res.gender || 'F';
+        var top1 = res.ranked[0];
+        var top2 = res.ranked[1];
+        var top3 = res.ranked[2];
+        var mainDim = DIM_MAP[top1.k];
+        var aux1Dim = DIM_MAP[top2.k];
+        var mainName = getDimName(top1.k, g);
+        var aux1Name = getDimName(top2.k, g);
+        var aux2Name = getDimName(top3.k, g);
+
+        clearResultTheme();
+        document.body.classList.add('on-result');
+        var rgb = hexToRgb(mainDim.color);
+        document.body.style.setProperty('--r-theme', mainDim.color);
+        document.body.style.setProperty('--r-wash', 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',0.08)');
+        document.body.style.setProperty('--r-wash-2', 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',0.035)');
+        topCountEl.textContent = '21 / 21';
+
+        if (fromHistory) {
+          resNavEl.innerHTML = '<button id="backHistBtn" type="button">← 返回测试记录</button>';
+          document.getElementById('backHistBtn').addEventListener('click', function () {
+            openHistoryScreen();
+          });
+        } else {
+          resNavEl.innerHTML = '';
+        }
+
+        resHeroEl.innerHTML =
+          '<div class="kicker">你的情感人设 · 主人格</div>' +
+          '<div class="main">' +
+            '<h2 class="serif" style="color:' + mainDim.color + '">' + mainName + '</h2>' +
+            '<span class="num">' + top1.pct + '<span style="font-size:15px;color:#84818C">%</span></span>' +
+          '</div>' +
+          '<p class="tagline">' + mainDim.tag + '　·　' + mainDim.en + '</p>' +
+          '<div class="aux">' +
+            '<span class="c"><b>辅人格一</b>' + aux1Name + ' ' + top2.pct + '%</span>' +
+            '<span class="c"><b>辅人格二</b>' + aux2Name + ' ' + top3.pct + '%</span>' +
+          '</div>';
+
+        var cardsHtml = '';
+        for (var i = 0; i < 3; i++) {
+          var item = res.ranked[i];
+          var d = DIM_MAP[item.k];
+          var nm = getDimName(item.k, g);
+          var roleTxt = i === 0 ? '主人格' : '辅人格';
+          cardsHtml +=
+            '<div class="card">' +
+              '<div class="head">' +
+                '<span class="dot" style="background:' + d.color + '"></span>' +
+                '<b>' + nm + '</b>' +
+                '<em>' + roleTxt + ' · ' + item.pct + '%</em>' +
+              '</div>' +
+              '<p>' + d.desc + '</p>' +
+            '</div>';
+        }
+        resCardsEl.innerHTML = cardsHtml;
+
+        var barsHtml = '';
+        res.ranked.forEach(function (item) {
+          var d = DIM_MAP[item.k];
+          var nm = getDimName(item.k, g);
+          barsHtml +=
+            '<div class="row" data-k="' + d.k + '">' +
+              '<div class="line1">' +
+                '<span class="nm">' + nm + '</span>' +
+                '<span class="hint">' + d.en + '</span>' +
+                '<span class="vv">' + item.pct + '%</span>' +
+              '</div>' +
+              '<div class="track"><i style="width:' + item.pct + '%;background:' + d.color + '"></i></div>' +
+              '<div class="more">' + d.desc + '</div>' +
+            '</div>';
+        });
+        resBarsEl.innerHTML = barsHtml;
+
+        var rows = resBarsEl.querySelectorAll('.row');
+        for (var r = 0; r < rows.length; r++) {
+          rows[r].addEventListener('click', function () {
+            this.classList.toggle('open');
+          });
+        }
+
+        resComboEl.innerHTML =
+          '<p>你以「' + mainName + '」的方式靠近一个人，带着「' + aux1Name + '」的底色。前者决定你怎么给出去，后者决定你怎么收回来。</p>' +
+          '<p>' + mainDim.tag + '；' + aux1Dim.tag + '。当这两种倾向叠在一起，你会同时想靠近，又本能地给自己留一条退路——这不是矛盾，这是你的自我保护方式。</p>' +
+          '<p>参考占比：' + mainName + ' ' + top1.pct + '%　/　' + aux1Name + ' ' + top2.pct + '%　/　' + aux2Name + ' ' + top3.pct + '%。</p>';
+
+        var bestDim = DIM_MAP[res.best.k];
+        var worstDim = DIM_MAP[res.worst.k];
+        var bestName = getDimName(res.best.k, g);
+        var worstName = getDimName(res.worst.k, g);
+
+        resPairEl.innerHTML =
+          '<div class="pair">' +
+            '<div class="lab">最适配 · BEST MATCH</div>' +
+            '<div class="nmline">' +
+              '<span class="dot" style="background:' + bestDim.color + '"></span>' +
+              '<b>' + bestName + '</b>' +
+              '<span class="v">' + res.best.val + '%</span>' +
+            '</div>' +
+            '<div class="track"><i style="width:' + res.best.val + '%;background:' + bestDim.color + '"></i></div>' +
+            '<p>' + getPairComment(res.best.val) + '</p>' +
+          '</div>' +
+          '<div class="pair">' +
+            '<div class="lab">最难磨合 · HARD Friction</div>' +
+            '<div class="nmline">' +
+              '<span class="dot" style="background:' + worstDim.color + '"></span>' +
+              '<b>' + worstName + '</b>' +
+              '<span class="v">' + res.worst.val + '%</span>' +
+            '</div>' +
+            '<div class="track"><i style="width:' + res.worst.val + '%;background:' + worstDim.color + '"></i></div>' +
+            '<p>' + getPairComment(res.worst.val) + '</p>' +
+          '</div>';
+
+        showScreen('screen-result');
+      }
+
+      function openHistoryScreen() {
+        clearResultTheme();
+        topCountEl.textContent = '21 / 21';
+        var list = loadHistory();
+        hcountEl.textContent = list.length + ' 条';
+
+        if (list.length === 0) {
+          hlistEl.innerHTML = '<div class="empty">还没有记录。做完一次测试，结果会自动保存在这里。</div>';
+        } else {
+          var html = '';
+          list.forEach(function (rec, idx) {
+            var g = rec.gender || 'F';
+            var t1 = rec.ranked[0];
+            var t2 = rec.ranked[1];
+            var t3 = rec.ranked[2];
+            var d1 = DIM_MAP[t1.k];
+            var n1 = getDimName(t1.k, g);
+            var n2 = getDimName(t2.k, g);
+            var n3 = getDimName(t3.k, g);
+            html +=
+              '<button class="hitem" data-i="' + idx + '" type="button">' +
+                '<span class="dt">' + formatTime(rec.ts) + '</span>' +
+                '<span class="dot" style="background:' + d1.color + '"></span>' +
+                '<span class="nm">' + n1 + '</span>' +
+                '<span class="pc">' + n1 + ' ' + t1.pct + '%　' + n2 + ' ' + t2.pct + '%　' + n3 + ' ' + t3.pct + '%</span>' +
+              '</button>';
+          });
+          hlistEl.innerHTML = html;
+          var items = hlistEl.querySelectorAll('.hitem');
+          for (var i = 0; i < items.length; i++) {
+            items[i].addEventListener('click', function () {
+              var index = Number(this.getAttribute('data-i'));
+              var targetRec = loadHistory()[index];
+              if (targetRec) renderResult(targetRec, true);
+            });
+          }
+        }
+        showScreen('screen-history');
+      }
+
+      function buildCopyText(res) {
+        var g = res.gender || 'F';
+        var t1 = res.ranked[0];
+        var t2 = res.ranked[1];
+        var t3 = res.ranked[2];
+        var n1 = getDimName(t1.k, g);
+        var n2 = getDimName(t2.k, g);
+        var n3 = getDimName(t3.k, g);
+        var d1 = DIM_MAP[t1.k];
+
+        var lines = [
+          '【情感人设 · 十二系】',
+          '主人格：' + n1 + ' ' + t1.pct + '%（' + d1.tag + '）',
+          '辅人格：' + n2 + ' ' + t2.pct + '% / ' + n3 + ' ' + t3.pct + '%',
+          '',
+          '十二维占比：'
+        ];
+        var dimParts = res.ranked.map(function (it) {
+          return getDimName(it.k, g) + ' ' + it.pct + '%';
+        });
+        lines.push(dimParts.join(' · '));
+        lines.push('');
+        lines.push('最适配：' + getDimName(res.best.k, g) + ' ' + res.best.val + '%');
+        lines.push('最难磨合：' + getDimName(res.worst.k, g) + ' ' + res.worst.val + '%');
+        return lines.join('\n');
+      }
+
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('已复制到剪贴板');
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('已复制到剪贴板');
+        } catch (e) {
+          showToast('复制失败，请手动截图或复制');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // 事件绑定
+      document.getElementById('startBtn').addEventListener('click', startNewQuiz);
+
+      prevBtn.addEventListener('click', function () {
+        if (curIdx > 0) {
+          curIdx--;
+          renderQuestion();
+        }
+      });
+
+      nextBtn.addEventListener('click', function () {
+        if (answers[curIdx] === null) return;
+        if (curIdx < QUESTIONS.length - 1) {
+          curIdx++;
+          renderQuestion();
+        } else {
+          var res = computeResult();
+          var list = loadHistory();
+          list.unshift(res);
+          saveHistory(list);
+          renderResult(res, false);
+        }
+      });
+
+      document.getElementById('histBtn').addEventListener('click', openHistoryScreen);
+      document.getElementById('againBtn').addEventListener('click', openIntroScreen);
+      document.getElementById('copyBtn').addEventListener('click', function () {
+        if (currentResult) copyTextToClipboard(buildCopyText(currentResult));
+      });
+
+      document.getElementById('clearHistBtn').addEventListener('click', function () {
+        if (window.confirm('清空全部测试记录？删除后无法恢复。')) {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          openHistoryScreen();
+          showToast('已清空');
+        }
+      });
+
+      document.getElementById('newTestBtn').addEventListener('click', startNewQuiz);
+
+      document.getElementById('dimClose').addEventListener('click', closeDimModal);
+      dimModalEl.addEventListener('click', function (ev) {
+        if (ev.target === dimModalEl) closeDimModal();
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && dimModalEl.classList.contains('on')) {
+          closeDimModal();
+        }
+      });
+
+      // 初始化
+      renderCoverDims();
+      renderIntroHist();
+    })();
+  </script>
+</body>
+</html>
