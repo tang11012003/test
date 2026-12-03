@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:title" content="亲密距离 · 八种依恋形态测试">
+  <title>亲密距离 · 八种依恋形态测试</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23242220'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23EFECE6' stroke-width='1.8'/%3E%3Ccircle cx='19' cy='13' r='2.8' fill='%238E4A59'/%3E%3C/svg%3E">
+  <style>
+    :root{
+      --paper:#EFECE6;
+      --paper-2:#E5E0D8;
+      --ink:#242220;
+      --ink-2:#4C4843;
+      --ink-3:#87817A;
+      --line:#D5CFC6;
+      --accent:#5B6E7D;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;padding:0}
+    body{
+      background:var(--paper);
+      color:var(--ink);
+      font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+      font-size:16px;
+      line-height:1.7;
+      min-height:100vh;
+    }
+    .serif{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"PingFang SC",serif}
+    .wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+    .topbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:26px}
+    .topbar .brandline{display:flex;align-items:baseline;gap:7px;min-width:0}
+    .topbar .brand{font-size:13px;letter-spacing:.15em;color:var(--ink-3)}
+    .topbar .barsig{font-size:12.5px;letter-spacing:.12em;color:var(--ink-3);display:none;white-space:nowrap}
+    body.on-result .topbar .barsig{display:inline}
+    .topbar .count{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+    /* ---------- 封面 ---------- */
+    .cover h1{font-size:clamp(28px,7vw,42px);line-height:1.22;margin:6px 0 12px;letter-spacing:.02em;font-weight:600}
+    .cover h1 small{display:block;font-size:13px;letter-spacing:.24em;color:var(--ink-3);font-weight:400;margin-bottom:12px;font-family:"PingFang SC",sans-serif}
+    .cover .lead{color:var(--ink-2);font-size:15px;max-width:36em;margin:0 0 20px;line-height:1.8}
+    .disc{display:inline-block;font-size:11.5px;letter-spacing:.08em;color:var(--ink-3);border:1px solid var(--line);background:#FAF8F5;padding:5px 11px;border-radius:2px;margin:0 0 18px;line-height:1.6}
+    .dims{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    @media(min-width:560px){.dims{grid-template-columns:repeat(4,1fr)}}
+    .dimchip{border:1px solid var(--line);border-radius:3px;padding:10px 11px 9px;background:var(--paper-2);display:flex;align-items:center;gap:8px;cursor:pointer;transition:.18s;user-select:none}
+    .dimchip:hover{border-color:var(--accent);background:#FFFFFF}
+    .dimchip:active{transform:translateY(1px)}
+    .dimchip .n{font-size:14px;font-weight:600;letter-spacing:.04em}
+    .dimchip .arrow{margin-left:auto;font-size:12px;line-height:1;color:var(--ink-3);opacity:.6}
+    .dimhint{font-size:11.5px;letter-spacing:.05em;color:var(--ink-3);margin:9px 0 0}
+    .rule{height:1px;background:var(--line);margin:22px 0}
+    .note{font-size:13px;color:var(--ink-3);margin-top:18px;line-height:1.8}
+    .dot{width:7px;height:7px;border-radius:50%;flex:none}
+
+    .dimmodal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(36,34,32,.46);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+    .dimmodal.on{display:flex}
+    .dimcard{width:100%;max-width:430px;max-height:80vh;overflow:auto;background:var(--paper);border:1px solid rgba(36,34,32,.12);border-radius:14px;padding:26px 24px 24px;position:relative;box-shadow:0 18px 50px rgba(36,34,32,.18)}
+    .dimcard .dclose{position:absolute;right:10px;top:8px;border:0;background:none;font-size:20px;line-height:1;color:var(--ink-3);cursor:pointer;padding:6px}
+    .dimcard .dclose:hover{color:var(--ink)}
+    .dimcard .dtop{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding-right:26px}
+    .dimcard .dname{font-size:25px;font-weight:600;letter-spacing:.06em}
+    .dimcard .den{font-size:10.5px;letter-spacing:.26em;color:var(--ink-3);margin:0 0 14px}
+    .dimcard .dtag{font-size:13px;letter-spacing:.04em;color:var(--accent);margin:0 0 10px;font-weight:500}
+    .dimcard .dtext{font-size:14.5px;line-height:1.95;color:var(--ink-2);margin:0}
+
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      min-height:52px;padding:0 30px;border:none;border-radius:3px;
+      background:var(--ink);color:var(--paper);font-size:16px;letter-spacing:.08em;
+      font-family:inherit;cursor:pointer;transition:transform .18s ease,background .18s ease;
+    }
+    .btn:hover{background:#000}
+    .btn:active{transform:translateY(1px)}
+    .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);min-height:46px;padding:0 22px;font-size:14px}
+    .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+    .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+    /* ---------- 答题 ---------- */
+    .progress{display:flex;align-items:center;gap:14px;margin-bottom:30px}
+    .progress .bar{flex:1;height:3px;background:var(--line);position:relative;overflow:hidden}
+    .progress .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);transition:width .35s ease}
+    .progress .pct{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+    .qnum{font-size:12px;letter-spacing:.2em;color:var(--ink-3);margin-bottom:10px}
+    .qtext{font-size:clamp(20px,5.4vw,26px);line-height:1.45;font-weight:600;margin:0 0 26px;letter-spacing:.01em;min-height:2.6em}
+    .opts{display:flex;flex-direction:column;gap:10px}
+    .opt{
+      display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+      padding:15px 16px;min-height:60px;border:1px solid var(--line);border-radius:3px;
+      background:#FAF8F5;color:var(--ink);font-family:inherit;font-size:15px;line-height:1.55;
+      cursor:pointer;transition:border-color .16s,background .16s;
+    }
+    .opt .idx{font-family:"Songti SC",Georgia,serif;font-size:15px;color:var(--ink-3);flex:none;width:1.2em;padding-top:1px}
+    .opt:hover{border-color:var(--ink-3);background:#fff}
+    .opt.on{border-color:var(--accent);background:#fff;box-shadow:inset 3px 0 0 var(--accent)}
+    .opt.on .idx{color:var(--accent);font-weight:700}
+    .sign{text-align:right;margin:14px 2px 0;font-size:11px;letter-spacing:.12em;color:rgba(36,34,32,.32);user-select:none}
+    .qfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px}
+    .linkbtn{background:none;border:none;color:var(--ink-3);font-family:inherit;font-size:14px;cursor:pointer;padding:10px 0;min-height:44px}
+    .linkbtn:hover{color:var(--ink)}
+    .linkbtn:disabled{opacity:.35;cursor:default}
+
+    /* ---------- 结果 ---------- */
+    .res-hero{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:22px 0 24px;margin-bottom:26px}
+    .res-hero .kicker{font-size:12px;letter-spacing:.22em;color:var(--ink-3);margin-bottom:14px}
+    .res-hero .main{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px}
+    .res-hero .main h2{font-size:clamp(30px,8.6vw,46px);margin:0;font-weight:600;letter-spacing:.02em;line-height:1.15}
+    .res-hero .main .num{font-family:Georgia,"Songti SC",serif;font-size:clamp(22px,6vw,32px);color:var(--accent);font-variant-numeric:tabular-nums}
+    .res-hero .tagline{color:var(--ink-2);font-size:15px;margin:12px 0 0}
+    .aux{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .aux .c{border:1px solid var(--line);border-radius:2px;padding:5px 10px;font-size:13px;color:var(--ink-2);background:var(--paper-2)}
+    .aux .c b{font-weight:600;color:var(--ink);margin-right:6px}
+
+    .sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:34px 0 14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+    .sec-title h3{font-size:15px;letter-spacing:.14em;margin:0;font-weight:600}
+    .sec-title span{font-size:12px;color:var(--ink-3)}
+
+    /* 双轴坐标图 */
+    .quad-box{border:1px solid var(--line);border-radius:3px;background:#FAF8F5;padding:18px 16px 16px}
+    .quad-top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+    .quad-metrics{display:flex;gap:18px;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+    .quad-metrics b{font-family:Georgia,"Songti SC",serif;font-size:16px;color:var(--ink);margin-left:5px}
+    .quad-zone{font-size:12px;letter-spacing:.08em;color:var(--ink-3)}
+    .quad-svg-wrap{max-width:340px;margin:0 auto}
+    .quad-svg-wrap svg{display:block;width:100%;height:auto}
+    .quad-cap{font-size:12.5px;color:var(--ink-3);text-align:center;margin:10px 0 0;line-height:1.7}
+
+    .card{border:1px solid var(--line);border-radius:3px;padding:16px 16px 15px;margin-bottom:10px;background:#FAF8F5}
+    .card .head{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+    .card .head .dot{width:8px;height:8px}
+    .card .head b{font-size:16px;letter-spacing:.03em}
+    .card .head em{font-style:normal;font-size:12px;color:var(--ink-3);margin-left:auto;font-variant-numeric:tabular-nums}
+    .card p{margin:0;font-size:14px;line-height:1.85;color:var(--ink-2)}
+
+    .bars{display:flex;flex-direction:column;gap:0}
+    .row{border-bottom:1px solid var(--line);padding:11px 0;cursor:pointer}
+    .row .line1{display:flex;align-items:baseline;gap:10px}
+    .row .nm{font-size:15px;font-weight:600;letter-spacing:.03em}
+    .row .hint{font-size:11px;color:var(--ink-3);margin-left:6px}
+    .row .vv{margin-left:auto;font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+    .row .track{height:4px;background:var(--paper-2);margin-top:8px;position:relative;border-radius:2px;overflow:hidden}
+    .row .track i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;transition:width .5s cubic-bezier(.22,1,.36,1)}
+    .row .more{font-size:13px;color:var(--ink-2);line-height:1.8;margin-top:9px;display:none}
+    .row.open .more{display:block}
+
+    .combo{border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px;border-radius:2px;background:#FAF8F5}
+    .combo p{margin:0 0 10px;font-size:15px;line-height:1.85;color:var(--ink)}
+    .combo p:last-child{margin:0;font-size:13.5px;color:var(--ink-2)}
+
+    body.on-result{
+      --r-theme:var(--accent);
+      --r-wash:rgba(91,110,125,.08);
+      --r-wash-2:rgba(91,110,125,.035);
+      background:linear-gradient(180deg,var(--r-wash) 0,var(--r-wash-2) 340px,var(--paper) 680px);
+    }
+    body.on-result .res-hero{border-top-color:var(--r-theme)}
+    body.on-result .res-hero .num{color:var(--r-theme)}
+    body.on-result .res-hero .aux .c{border-color:var(--r-wash-2);background:#FAF8F5}
+    body.on-result .sec-title h3{color:var(--r-theme)}
+    body.on-result .combo{border-left-color:var(--r-theme)}
+    body.on-result .card:first-child{border-top:2px solid var(--r-theme)}
+
+    .pairgrid{display:grid;grid-template-columns:1fr;gap:10px}
+    @media(min-width:560px){.pairgrid{grid-template-columns:repeat(2,1fr)}}
+    .pair{border:1px solid var(--line);background:#FAF8F5;padding:16px;border-radius:3px}
+    .pair .lab{font-size:11px;letter-spacing:.16em;color:var(--ink-3);margin-bottom:10px}
+    .pair .nmline{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+    .pair .nmline .dot{width:8px;height:8px;align-self:center}
+    .pair .nmline b{font-size:20px;letter-spacing:.03em;font-weight:600}
+    .pair .nmline .v{font-family:Georgia,"Songti SC",serif;font-size:20px;margin-left:auto;font-variant-numeric:tabular-nums}
+    .pair .track{height:4px;background:var(--paper-2);margin-top:11px;border-radius:2px;overflow:hidden}
+    .pair .track i{display:block;height:100%;border-radius:2px}
+    .pair p{margin:10px 0 0;font-size:13px;line-height:1.75;color:var(--ink-2)}
+
+    .disclaimer{font-size:12px;line-height:1.85;color:var(--ink-3);border-top:1px dashed var(--line);margin:22px 0 0;padding-top:14px}
+    .endfoot{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+    .toast{
+      position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(14px);
+      background:var(--ink);color:var(--paper);font-size:14px;padding:10px 18px;border-radius:3px;
+      opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:20;max-width:86vw;text-align:center;
+    }
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    .resnav{margin-bottom:16px}
+    .resnav:empty{display:none}
+    .resnav button{background:none;border:none;color:var(--ink-3);font-family:inherit;font-size:13.5px;cursor:pointer;padding:8px 0;min-height:44px}
+    .resnav button:hover{color:var(--ink)}
+    .hitem{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:15px 2px;font-family:inherit;cursor:pointer}
+    .hitem .dt{font-size:12px;color:var(--ink-3);min-width:88px;font-variant-numeric:tabular-nums;line-height:1.4}
+    .hitem .nm{font-size:15px;font-weight:600;letter-spacing:.03em}
+    .hitem .pc{font-size:12.5px;color:var(--ink-3);margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;line-height:1.5}
+    .hitem:hover{background:#FAF8F5}
+    .empty{padding:34px 12px;text-align:center;color:var(--ink-3);font-size:14px;border-bottom:1px solid var(--line);line-height:1.9}
+    .hcount{font-size:12px;color:var(--ink-3)}
+    .screen{display:none}
+    .screen.on{display:block}
+    #introHist{margin-top:6px}
+    #introHist:empty{display:none}
+    .foot-brand{text-align:center;font-size:11px;letter-spacing:.08em;color:var(--ink-3);opacity:.68;padding:28px 16px 8px}
+
+    @media(max-width:400px){
+      .wrap{padding:22px 16px 56px}
+      .card{padding:14px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brandline">
+        <span class="brand serif">亲密距离 · 八种依恋形态</span>
+        <span class="barsig serif">· @夜航猫</span>
+      </div>
+      <div class="count" id="topCount">20 题 / 约 3 分钟</div>
+    </div>
+
+    <!-- 封面 -->
+    <section class="screen on" id="screen-intro">
+      <div class="cover">
+        <h1 class="serif"><small>INTIMACY ATLAS · 夜航猫</small>你在爱里怎么靠近，又怎么后退？</h1>
+        <p class="lead">钟摆、孤岛、潮汐、灯塔、刺猬、候鸟、追光、栖木——以依恋理论中的「焦虑敏感度 × 回避防御度」为底色，测出你在亲密关系里的真实距离与八维配比。</p>
+        <p class="disc">仅供娱乐与自我觉察 · 不构成任何心理或医学诊断</p>
+        <div class="dims" id="dimList"></div>
+        <p class="dimhint">点击任意一种形态，可提前查看解读</p>
+        <div class="rule"></div>
+        <button class="btn" id="startBtn" type="button">开始测试</button>
+        <div id="introHist"></div>
+        <p class="note">全部题目与计分均在浏览器本地完成，不上传任何个人数据。人在不同关系阶段会有不同的防御反应，结果仅代表你当下的亲密状态。</p>
+      </div>
+    </section>
+
+    <!-- 答题 -->
+    <section class="screen" id="screen-quiz">
+      <div class="progress">
+        <div class="bar"><i id="pbar" style="width:0%"></i></div>
+        <span class="pct" id="ppct">0%</span>
+      </div>
+      <div class="qnum" id="qnum">QUESTION 01</div>
+      <h2 class="qtext serif" id="qtext"></h2>
+      <div class="opts" id="opts"></div>
+      <div class="sign">@夜航猫</div>
+      <div class="qfoot">
+        <button class="linkbtn" id="prevBtn" type="button" disabled>上一题</button>
+        <button class="btn" id="nextBtn" type="button" disabled>下一题</button>
+      </div>
+    </section>
+
+    <!-- 结果 -->
+    <section class="screen" id="screen-result">
+      <div class="resnav" id="resNav"></div>
+      <div class="res-hero" id="resHero"></div>
+
+      <div class="sec-title"><h3>主辅依恋形态</h3><span>TOP 3</span></div>
+      <div id="resCards"></div>
+
+      <div class="sec-title"><h3>亲密关系坐标</h3><span>ANXIETY × AVOIDANCE</span></div>
+      <div class="quad-box" id="resQuad"></div>
+
+      <div class="sec-title"><h3>八维占比分布</h3><span>点开看解读</span></div>
+      <div class="bars" id="resBars"></div>
+
+      <div class="sec-title"><h3>距离机制解读</h3><span>APPROACH × RETREAT</span></div>
+      <div class="combo" id="resCombo"></div>
+
+      <div class="sec-title"><h3>关系磨合参考</h3><span>最契合 / 最易内耗</span></div>
+      <div class="pairgrid" id="resPair"></div>
+      <p class="note" style="margin:12px 0 0">契合度由你的八维占比与各形态的边界节拍折算，只描述磨合成本高低，不代表感情深浅。</p>
+      <p class="disclaimer">本测试基于依恋维度概念进行文学化创作，结果仅供日常自我观察与娱乐交流，不构成任何心理学评估或现实决策依据。</p>
+
+      <div class="endfoot">
+        <button class="btn ghost" id="histBtn" type="button">查看过往结果</button>
+        <button class="btn ghost" id="againBtn" type="button">重新测一次</button>
+        <button class="btn ghost" id="copyBtn" type="button">复制结果文字</button>
+      </div>
+    </section>
+
+    <!-- 历史记录 -->
+    <section class="screen" id="screen-history">
+      <div class="cover">
+        <h1 class="serif" style="font-size:clamp(24px,6.4vw,34px)"><small>HISTORY</small>过往测试结果</h1>
+        <p class="lead">记录只保存在当前设备的浏览器本地，不会上传。更换设备或清理缓存后会自动清空。</p>
+      </div>
+      <div class="sec-title"><h3>全部记录</h3><span class="hcount" id="hcount">0 条</span></div>
+      <div id="hlist"></div>
+      <div class="endfoot">
+        <button class="btn ghost" id="clearHistBtn" type="button">清空记录</button>
+        <button class="btn" id="newTestBtn" type="button">重新测一次</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="foot-brand">夜航猫 · 亲密距离观测档案</div>
+
+  <!-- 形态介绍弹窗 -->
+  <div class="dimmodal" id="dimModal" aria-hidden="true">
+    <div class="dimcard" role="dialog" aria-modal="true" aria-labelledby="dimName">
+      <button class="dclose" id="dimClose" type="button" aria-label="关闭">×</button>
+      <div class="dtop">
+        <span class="dot" id="dimDot"></span>
+        <span class="dname serif" id="dimName"></span>
+      </div>
+      <p class="den" id="dimEn"></p>
+      <p class="dtag" id="dimTag"></p>
+      <p class="dtext" id="dimDesc"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) {
+        history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
+      }
+
+      var STORAGE_KEY = 'nightcat_intimacy_8_v1';
+
+      // ax: 回避指数基准 (0..100), ay: 焦虑指数基准 (0..100)
+      var DIMS = [
+        {
+          k: 'pendulum',
+          name: '钟摆系',
+          en: 'PENDULUM',
+          color: '#8E4A59',
+          ax: 78,
+          ay: 84,
+          tag: '极度渴望靠近，一旦当真又本能后退',
+          giveWay: '带着反复确认与自我拉扯去试探靠近',
+          retreatWay: '在对方真正走近时抢先退回安全线后',
+          desc: '你在心里把靠近演练过很多遍，可当对方真的朝你走近一步，你的警报器却最先响起。你既怕没人懂你的孤独，又怕被人看穿软肋后失去主动权。于是在冷热之间反复摇摆——推开往往不是因为不爱，而是太怕被先放弃，干脆自己先按下暂停键。'
+        },
+        {
+          k: 'island',
+          name: '孤岛系',
+          en: 'ISLAND',
+          color: '#3D5A6C',
+          ax: 84,
+          ay: 24,
+          tag: '允许你靠岸停泊，但核心腹地从不开放',
+          giveWay: '用克制、礼貌且不越界的方式提供陪伴',
+          retreatWay: '在情绪过载时关门独处、切断外界讯号',
+          desc: '你习惯了自己消化所有风浪，哪怕在最亲密的关系里，也必须保留一块谁都不能踏足的自留地。你很少查岗、不爱纠缠，遇到低谷第一反应是躲起来自己修好自己。你并非没有真心，只是打心底觉得“靠自己最稳妥”，一旦对方索要毫无保留的透明度，你就会感到窒息。'
+        },
+        {
+          k: 'tide',
+          name: '潮汐系',
+          en: 'TIDAL',
+          color: '#B26448',
+          ax: 22,
+          ay: 86,
+          tag: '情绪随对方的引力涨落，很怕被留在岸上',
+          giveWay: '毫无保留地交付热情、挂念与即时回应',
+          retreatWay: '在感知到冷淡时陷入反复猜测与不安',
+          desc: '你在感情里装有一套极精密的雷达：对方回复慢了半小时、句尾少了一个语气词，都能在你心里掀起一场涨潮。你愿意把最好的耐心和偏爱都给出去，只求换来同样笃定的回应。不是你天生粘人，而是你的安全感像写在沙上的字，需要对方常常确认才不会被冲淡。'
+        },
+        {
+          k: 'lighthouse',
+          name: '灯塔系',
+          en: 'LIGHTHOUSE',
+          color: '#A67C46',
+          ax: 20,
+          ay: 20,
+          tag: '在场且从容，能照亮别人也不迷失自己',
+          giveWay: '坦诚表达心意，在场但不捆绑对方',
+          retreatWay: '用摊开沟通代替冷战，给彼此留出呼吸感',
+          desc: '你不害怕承认喜欢，也不会把短暂的沉默脑补成变心的证据。对方需要时你能稳稳接住，对方忙碌时你也能安然过好自己的生活。你相信分歧可以放在桌面上好好讲，不必靠试探或冷脸证明重要——这种难得的笃定感，往往是一段关系里最让人安心的锚点。'
+        },
+        {
+          k: 'hedgehog',
+          name: '刺猬系',
+          en: 'HEDGEHOG',
+          color: '#6D5B7B',
+          ax: 64,
+          ay: 72,
+          tag: '想拥抱却先亮出尖刺，用嘴硬掩饰怕输',
+          giveWay: '用别扭的关心和口是心非的细节去靠近',
+          retreatWay: '一旦自尊受挫就立刻冷脸说反话自保',
+          desc: '你越是在意一个人，摆出来的姿态反而越生硬。心里明明盼着对方主动来哄一句，嘴上说出口的却是“随便你”“我无所谓”。你总忍不住用冷淡或推开去测试对方的底线，好像只有确认对方被你的刺扎了一下还不肯走，你才敢相信自己真的被偏爱着。'
+        },
+        {
+          k: 'migratory',
+          name: '候鸟系',
+          en: 'MIGRATORY',
+          color: '#4E827F',
+          ax: 74,
+          ay: 38,
+          tag: '季风来时热烈相拥，气压变低便准时抽身',
+          giveWay: '营造轻盈愉悦的氛围，让相处毫无负担',
+          retreatWay: '察觉到沉重捆绑或情绪消耗时悄然抽离',
+          desc: '你很擅长创造让人心动的轻松氛围，状态合拍时温柔又有趣。但你对沉重的责任捆绑、密集的情绪索取和死板的承诺天生敏感——只要关系开始变得紧绷压抑，你的本能不是留在原地硬磨，而是收起翅膀，飞往下一片没有压力的水域。'
+        },
+        {
+          k: 'chaser',
+          name: '追光系',
+          en: 'CHASER',
+          color: '#C47D52',
+          ax: 30,
+          ay: 72,
+          tag: '习惯把对方放在高处，用力证明自己值得被爱',
+          giveWay: '主动迁就与兜底，习惯把对方的感受排在前面',
+          retreatWay: '把委屈咽回肚子里，害怕提要求会让人厌烦',
+          desc: '一旦认定一个人，你的重心就会不自觉地倾斜过去，习惯替对方着想、配合对方的步调。你潜意识里总觉得“只要我再懂事一点、再周到一点，关系就会长久”，却常常在妥协里藏起了自己的需求。你给出去的赤诚太满，最怕的却是满腔真心落了空。'
+        },
+        {
+          k: 'greenhouse',
+          name: '栖木系',
+          en: 'SANCTUARY',
+          color: '#5E745E',
+          ax: 38,
+          ay: 34,
+          tag: '慢热但长情，要在足够安全的温度里才肯抽芽',
+          giveWay: '循序渐进地打开边界，用细节积累长久信任',
+          retreatWay: '在没确认安全前保持温和的观察距离',
+          desc: '你很少一上来就交出全部底牌，也很难被快餐式的热烈攻势打动。你需要时间看清一个人的言行是否一致，一寸一寸地放下戒心。可一旦把谁划进自己人范围，你的韧性与长情远超旁人想象——不贪恋大起大落的戏剧感，只看重细水长流、彼此都在的日常。'
+        }
+      ];
+
+      var DIM_MAP = {};
+      DIMS.forEach(function (d, i) {
+        d.order = i;
+        DIM_MAP[d.k] = d;
+      });
+
+      var QUESTIONS = [
+        {
+          q: '刚对一个人产生好感，对方也开始频繁找你聊天时，你的真实反应更接近？',
+          opts: [
+            { t: '很开心，会忍不住一直看手机等ta的下一条消息', w: { tide: 3, chaser: 1 } },
+            { t: '心里暗喜，但一旦对方突然表现得太热切，我反而有点想躲', w: { pendulum: 4, hedgehog: 1 } },
+            { t: '顺其自然地聊，舒服就多聊两句，不急着推进到下一步', w: { lighthouse: 3, greenhouse: 2 } },
+            { t: '享受刚认识的新鲜劲，但会刻意控制频率，不想变成每天打卡', w: { migratory: 3, island: 2 } }
+          ]
+        },
+        {
+          q: '平时秒回的伴侣今天隔了四个小时还没回消息，但你看到ta刚赞了别人的动态：',
+          opts: [
+            { t: '心里瞬间发沉，反复翻前面的聊天记录，想自己是不是哪句说得不对', w: { tide: 4, chaser: 1 } },
+            { t: '一股火夹着委屈往上涌，等ta找来时故意冷淡回几个字刺ta一下', w: { hedgehog: 4, pendulum: 1 } },
+            { t: '直接问一句“忙完啦？刚刚看到你在线”，不自己瞎猜', w: { lighthouse: 4 } },
+            { t: '其实无所谓，不用时刻报备，正好我也有自己的事要做', w: { island: 3, migratory: 2 } }
+          ]
+        },
+        {
+          q: '当你工作或生活里受了很大的委屈、情绪跌到谷底时，面对喜欢的人你会？',
+          opts: [
+            { t: '先把门关上自己消化干净，等情绪平复了再像没事人一样出现', w: { island: 4, greenhouse: 1 } },
+            { t: '很想被ta抱一下，可ta真问起来，嘴上却硬撑着说“没事不用管我”', w: { hedgehog: 3, pendulum: 2 } },
+            { t: '会主动跟ta倾诉，哪怕只是听ta安慰几句也能快点缓过来', w: { lighthouse: 3, tide: 2 } },
+            { t: '怕自己的负能量让ta觉得烦，尽量报喜不报忧，自己偷偷咽下去', w: { chaser: 4 } }
+          ]
+        },
+        {
+          q: '如果对方深情地对你说“以后我们一直在一起，你就是我的全部”，你的第一感受是？',
+          opts: [
+            { t: '鼻子发酸，觉得终于被坚定选择了，恨不得把心都掏给ta', w: { tide: 3, chaser: 2 } },
+            { t: '感动只有三秒，紧接着冒出一丝慌张，觉得这话太重、我可能接不住', w: { migratory: 3, pendulum: 2 } },
+            { t: '听听就好，比起嘴上的山盟海誓，我更看重接下来一年半载怎么做', w: { greenhouse: 4, island: 1 } },
+            { t: '觉得很温暖，但也希望我们既是伴侣，又各自拥有独立的生活重心', w: { lighthouse: 4 } }
+          ]
+        },
+        {
+          q: '两个人发生比较激烈的争执，气氛僵住的时候，你通常会？',
+          opts: [
+            { t: '极其难受，哪怕不完全是我的错，也想先低头把关系哄好再说', w: { chaser: 4, tide: 1 } },
+            { t: '立刻退回壳里不想说话，觉得再吵下去只会消耗彼此，不如静一静', w: { island: 3, migratory: 2 } },
+            { t: '越吵越容易说狠话，甚至脱口而出“那就散了吧”，说完自己又后悔', w: { hedgehog: 3, pendulum: 3 } },
+            { t: '先让情绪降温半小时，再找对方把刚才卡住的点一条条理清楚', w: { lighthouse: 3, greenhouse: 2 } }
+          ]
+        },
+        {
+          q: '关于「查看手机、共享定位、随时交代行踪」这件事，你的真实边界是？',
+          opts: [
+            { t: '如果对方主动给，我会安心很多；一旦遮遮掩掩我就会开始多想', w: { tide: 4 } },
+            { t: '非常排斥，再亲密也得留有私密空间，被盯着会让我本能想逃', w: { island: 4, migratory: 2 } },
+            { t: '嘴上绝不主动要，但心里会暗暗观察ta愿不愿意对我坦诚', w: { hedgehog: 3, greenhouse: 2 } },
+            { t: '没必要刻意查，基本的信任有了，偶有好奇大方问一句就行', w: { lighthouse: 4 } }
+          ]
+        },
+        {
+          q: '在一段正在升温的暧昧或恋爱里，什么瞬间最容易让你突然「下头」或后退？',
+          opts: [
+            { t: '本来还在暧昧拉扯，对方突然开始用伴侣身份管束我、要求我改这改那', w: { migratory: 4, island: 1 } },
+            { t: '一旦察觉我好像比ta陷得更深，我就会恐慌，赶紧逼自己冷下来', w: { pendulum: 4, hedgehog: 1 } },
+            { t: '发现我付出了很多细节，对方却习以为常、连基本的回应都很敷衍', w: { chaser: 3, greenhouse: 2 } },
+            { t: '对方言行不一、满嘴跑火车，让我觉得这个人根本靠不住', w: { greenhouse: 3, lighthouse: 2 } }
+          ]
+        },
+        {
+          q: '当你在意的人夸奖、偏爱你的时候，你心底最隐秘的声音往往是？',
+          opts: [
+            { t: '“ta现在喜欢我，只是因为还没看到我阴暗糟糕的那一面吧”', w: { pendulum: 4, chaser: 1 } },
+            { t: '表面风轻云淡甚至损ta两句，其实嘴角压都压不住，记在心里很久', w: { hedgehog: 4 } },
+            { t: '坦然收下这份喜欢，并且也很自然地夸回去', w: { lighthouse: 4 } },
+            { t: '既开心又有一点点负担，怕以后达不到ta期待的样子会让ta失望', w: { chaser: 3, tide: 2 } }
+          ]
+        },
+        {
+          q: '周末有整整两天假期，你最理想的伴侣相处密度是？',
+          opts: [
+            { t: '最好两天都腻在一起，一起吃饭看电影发呆，分开就会觉得空落落的', w: { tide: 4, chaser: 1 } },
+            { t: '约一天好好见面，另一天各自宅家或找朋友，留足独处充电的时间', w: { greenhouse: 3, lighthouse: 2 } },
+            { t: '看当周心情，想见就临时约，不想出门哪怕不见面也完全自在', w: { migratory: 3, island: 3 } },
+            { t: '我想见ta，但总等ta先开口约我；ta如果不提，我宁可憋着也不主动说', w: { hedgehog: 4, pendulum: 1 } }
+          ]
+        },
+        {
+          q: '如果你需要开口麻烦伴侣帮你一个不算小的忙，你会怎么想？',
+          opts: [
+            { t: '能自己花钱或花力气搞定的事，绝不开口欠人情，哪怕是伴侣也一样', w: { island: 4 } },
+            { t: '自然地开口请ta帮忙，以后ta需要我的时候我也全力顶上', w: { lighthouse: 4, greenhouse: 1 } },
+            { t: '犹豫很久才敢提，只要对方露出一丝为难，我就立刻说“算了我自己来”', w: { chaser: 3, hedgehog: 2 } },
+            { t: '其实很希望ta能主动看出来并帮我分担，这会让我觉得自己被放在心上', w: { tide: 3, greenhouse: 1 } }
+          ]
+        },
+        {
+          q: '当感情过了最初的热恋期，慢慢进入平淡日常时，你的状态通常是？',
+          opts: [
+            { t: '松了一口气，不用再紧绷着找话题，这种踏实安稳的默契最舒服', w: { greenhouse: 4, lighthouse: 2 } },
+            { t: '容易患得患失，总觉得对方没以前爱我了，想搞点动静试探ta还在不在乎', w: { tide: 3, hedgehog: 2 } },
+            { t: '新鲜感褪去后容易觉得乏味或倦怠，心思慢慢飘回自己的世界里', w: { migratory: 4, island: 1 } },
+            { t: '一边贪恋习惯后的熟悉感，一边又隐隐怀疑这段关系到底能不能走到最后', w: { pendulum: 3, chaser: 1 } }
+          ]
+        },
+        {
+          q: '回顾你过去的喜欢，最常困住你的那种内耗是？',
+          opts: [
+            { t: '太习惯委曲求全，总是替对方的冷淡找借口，最后把自己消耗空了', w: { chaser: 4, tide: 1 } },
+            { t: '渴望深刻灵魂共鸣，真有人走近了又嫌麻烦、嫌束缚，把人越推越远', w: { pendulum: 4, island: 1 } },
+            { t: '自尊心太强，明明在乎得要命，却永远在赌气争谁更不在乎', w: { hedgehog: 4 } },
+            { t: '抽离得太快，稍微觉得不对劲或者太累就想撤退，很难深扎下去', w: { migratory: 4 } }
+          ]
+        },
+        {
+          q: '如果伴侣因为其他异性朋友没把握好分寸让你不舒服了，你会？',
+          opts: [
+            { t: '直接指出哪件事越界了、为什么我不舒服，看对方愿不愿意调整', w: { lighthouse: 4, greenhouse: 1 } },
+            { t: '心里酸得不行，反复盘问细节，就算解释了也很难彻底放心', w: { tide: 4 } },
+            { t: '表面半句不提，心里默默给ta扣分，扣到一定程度直接冷掉走人', w: { island: 3, migratory: 2, greenhouse: 1 } },
+            { t: '阴阳怪气刺ta几句，或者干脆冷着脸不理人，等ta自己悟出来哄我', w: { hedgehog: 4 } }
+          ]
+        },
+        {
+          q: '在亲密关系里，「先说我想你 / 先表达脆弱」对你来说意味着什么？',
+          opts: [
+            { t: '再自然不过的日常表达，想念了就直说，不觉得谁先开口谁就输了', w: { lighthouse: 4 } },
+            { t: '像把软肋递到对方手里，万一没得到同等热度的回应，我会羞耻很久', w: { pendulum: 3, hedgehog: 3 } },
+            { t: '我常常是先开口的那个，但也因此总觉得自己处于更被动的位置', w: { tide: 2, chaser: 3 } },
+            { t: '很少说出口，比起黏腻的情话，我更习惯用实际行动去表达在意', w: { island: 3, greenhouse: 2 } }
+          ]
+        },
+        {
+          q: '对方突然很认真地想和你深聊彼此的童年创伤或内心软肋，你会？',
+          opts: [
+            { t: '耐心倾听ta的部分，但轮到讲我自己时，只会挑已经结痂的轻描淡写带过', w: { island: 3, migratory: 2 } },
+            { t: '如果已经足够信任ta，我会愿意慢慢打开，这种深度连接让我觉得珍贵', w: { greenhouse: 4, lighthouse: 2 } },
+            { t: '那一刻会觉得距离拉得很近，甚至忍不住把平时藏着的不安都倒出来', w: { tide: 3, chaser: 2 } },
+            { t: '聊的时候很投入，聊完第二天早上醒来却有点后悔昨晚暴露了太多', w: { pendulum: 4 } }
+          ]
+        },
+        {
+          q: '当一段关系不得不走向结束（分手或断联）的时候，你的表现往往是？',
+          opts: [
+            { t: '哪怕理智知道不合适，还是会反复挣扎挽留，戒断期漫长又难熬', w: { tide: 3, chaser: 3 } },
+            { t: '转身时看着比谁都干脆决绝，但其实会在夜里反复反刍很久，只是绝不回头', w: { hedgehog: 2, pendulum: 2, greenhouse: 2 } },
+            { t: '一旦想通了就迅速切断联系、恢复独处秩序，很少拖泥带水', w: { island: 3, migratory: 3 } },
+            { t: '认真告别，难过一阵子把情绪理顺后，带着经验平静地往前走', w: { lighthouse: 4 } }
+          ]
+        },
+        {
+          q: '你心底最向往的「被爱方式」，其实是哪一种？',
+          opts: [
+            { t: '事事有回应，永远不用我猜，在所有选择里坚定地偏向我', w: { tide: 3, chaser: 2 } },
+            { t: '看穿我的嘴硬和防备，在我往后退的时候没有转身走掉，而是稳稳拉住我', w: { pendulum: 3, hedgehog: 3 } },
+            { t: '懂我的欲言又止，尊重我的独处边界，靠得很近却从不让人觉得拥挤', w: { island: 3, greenhouse: 2 } },
+            { t: '像两个并肩看风景的旅伴，相处松弛愉快，谁也不用背负谁的人生', w: { migratory: 4, lighthouse: 1 } }
+          ]
+        },
+        {
+          q: '朋友或前任评价起你在感情里的样子，最常出现的一句话会是？',
+          opts: [
+            { t: '“你太懂事、太会替别人想了，有时候看着都替你心疼。”', w: { chaser: 4 } },
+            { t: '“平时挺独立的，怎么一谈起恋爱就像变了个人，情绪起伏这么大。”', w: { tide: 2, pendulum: 3 } },
+            { t: '“感觉你好像谁都不需要，很难真正走近你心里去。”', w: { island: 4, migratory: 2 } },
+            { t: '“和你相处挺踏实的，情绪稳定，有事能好好商量。”', w: { lighthouse: 3, greenhouse: 3 } }
+          ]
+        },
+        {
+          q: '如果把你在爱里的心防比作一扇门，它更像？',
+          opts: [
+            { t: '虚掩着的门：一直留着缝等那个人推门进来，风一吹就跟着响', w: { tide: 3, chaser: 2 } },
+            { t: '装了弹簧锁的门：推开一点又自动弹回去，连我自己都控制不好力道', w: { pendulum: 4, hedgehog: 2 } },
+            { t: '厚重的木门：敲很久、确认门外真的没有危险，才会慢慢打开', w: { greenhouse: 4, island: 2 } },
+            { t: '透光的玻璃移门：看得见风景，来去自由，但随时可以拉上隔音', w: { migratory: 3, lighthouse: 2 } }
+          ]
+        },
+        {
+          q: '测到这里，如果诚实面对此刻的自己，你对亲密关系的真实态度是？',
+          opts: [
+            { t: '依然渴望一段深深绑定、彼此兜底的亲密，哪怕知道可能会受一点伤', w: { tide: 2, chaser: 2, lighthouse: 2 } },
+            { t: '很想谈一场不分手的恋爱，可一想到要重新磨合交底，又觉得好累', w: { pendulum: 3, greenhouse: 2 } },
+            { t: '一个人待着太舒服了，除非遇到极其契合的人，否则不想打破现在的平静', w: { island: 3, migratory: 3 } },
+            { t: '怕自己又重蹈覆辙地别扭内耗，总想等自己变得更好更稳了再去爱', w: { hedgehog: 3, chaser: 2 } }
+          ]
+        }
+      ];
+
+      var COMPAT = {
+        pendulum:   { pendulum: 42, island: 34, tide: 38, lighthouse: 84, hedgehog: 44, migratory: 32, chaser: 58, greenhouse: 78 },
+        island:     { pendulum: 34, island: 68, tide: 28, lighthouse: 78, hedgehog: 38, migratory: 74, chaser: 36, greenhouse: 84 },
+        tide:       { pendulum: 38, island: 28, tide: 52, lighthouse: 88, hedgehog: 45, migratory: 26, chaser: 66, greenhouse: 79 },
+        lighthouse: { pendulum: 84, island: 78, tide: 88, lighthouse: 92, hedgehog: 82, migratory: 74, chaser: 86, greenhouse: 90 },
+        hedgehog:   { pendulum: 44, island: 38, tide: 45, lighthouse: 82, hedgehog: 40, migratory: 35, chaser: 64, greenhouse: 77 },
+        migratory:  { pendulum: 32, island: 74, tide: 26, lighthouse: 74, hedgehog: 35, migratory: 76, chaser: 33, greenhouse: 66 },
+        chaser:     { pendulum: 58, island: 36, tide: 66, lighthouse: 86, hedgehog: 64, migratory: 33, chaser: 60, greenhouse: 82 },
+        greenhouse: { pendulum: 78, island: 84, tide: 79, lighthouse: 90, hedgehog: 77, migratory: 66, chaser: 82, greenhouse: 88 }
+      };
+
+      var LETTERS = ['A', 'B', 'C', 'D'];
+      var curIdx = 0;
+      var answers = new Array(QUESTIONS.length).fill(null);
+      var currentResult = null;
+      var toastTimer = null;
+
+      var topCountEl = document.getElementById('topCount');
+      var dimListEl = document.getElementById('dimList');
+      var introHistEl = document.getElementById('introHist');
+      var pbarEl = document.getElementById('pbar');
+      var ppctEl = document.getElementById('ppct');
+      var qnumEl = document.getElementById('qnum');
+      var qtextEl = document.getElementById('qtext');
+      var optsEl = document.getElementById('opts');
+      var prevBtn = document.getElementById('prevBtn');
+      var nextBtn = document.getElementById('nextBtn');
+      var resNavEl = document.getElementById('resNav');
+      var resHeroEl = document.getElementById('resHero');
+      var resCardsEl = document.getElementById('resCards');
+      var resQuadEl = document.getElementById('resQuad');
+      var resBarsEl = document.getElementById('resBars');
+      var resComboEl = document.getElementById('resCombo');
+      var resPairEl = document.getElementById('resPair');
+      var hcountEl = document.getElementById('hcount');
+      var hlistEl = document.getElementById('hlist');
+      var dimModalEl = document.getElementById('dimModal');
+      var toastEl = document.getElementById('toast');
+
+      function hexToRgb(hex) {
+        var c = hex.replace('#', '');
+        return [
+          parseInt(c.substring(0, 2), 16),
+          parseInt(c.substring(2, 4), 16),
+          parseInt(c.substring(4, 6), 16)
+        ];
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2000);
+      }
+
+      function loadHistory() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveHistory(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 50)));
+        } catch (e) {}
+      }
+
+      function formatTime(ts) {
+        var d = new Date(ts);
+        var mm = String(d.getMonth() + 1).padStart(2, '0');
+        var dd = String(d.getDate()).padStart(2, '0');
+        var hh = String(d.getHours()).padStart(2, '0');
+        var mi = String(d.getMinutes()).padStart(2, '0');
+        return mm + '/' + dd + ' ' + hh + ':' + mi;
+      }
+
+      function clearResultTheme() {
+        document.body.classList.remove('on-result', 'on-quiz');
+        document.body.style.removeProperty('--r-theme');
+        document.body.style.removeProperty('--r-wash');
+        document.body.style.removeProperty('--r-wash-2');
+      }
+
+      function showScreen(id) {
+        var screens = document.querySelectorAll('.screen');
+        for (var i = 0; i < screens.length; i++) {
+          screens[i].classList.toggle('on', screens[i].id === id);
+        }
+        window.scrollTo(0, 0);
+      }
+
+      function renderIntroHist() {
+        var list = loadHistory();
+        if (list.length > 0) {
+          introHistEl.innerHTML = '<button class="linkbtn" id="introHistLink" type="button">查看过往结果（' + list.length + ' 次）</button>';
+          document.getElementById('introHistLink').addEventListener('click', openHistoryScreen);
+        } else {
+          introHistEl.innerHTML = '';
+        }
+      }
+
+      function openIntroScreen() {
+        clearResultTheme();
+        topCountEl.textContent = '20 题 / 约 3 分钟';
+        renderIntroHist();
+        showScreen('screen-intro');
+      }
+
+      function openDimModal(dim) {
+        document.getElementById('dimDot').style.background = dim.color;
+        document.getElementById('dimName').textContent = dim.name;
+        document.getElementById('dimEn').textContent = dim.en;
+        document.getElementById('dimTag').textContent = dim.tag;
+        document.getElementById('dimDesc').textContent = dim.desc;
+        dimModalEl.classList.add('on');
+        dimModalEl.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeDimModal() {
+        dimModalEl.classList.remove('on');
+        dimModalEl.setAttribute('aria-hidden', 'true');
+      }
+
+      function renderCoverDims() {
+        var html = '';
+        DIMS.forEach(function (d, idx) {
+          html += '<div class="dimchip" role="button" tabindex="0" data-idx="' + idx + '" aria-label="' + d.name + '解读">' +
+            '<span class="dot" style="background:' + d.color + '"></span>' +
+            '<span class="n">' + d.name + '</span>' +
+            '<span class="arrow">›</span>' +
+          '</div>';
+        });
+        dimListEl.innerHTML = html;
+        var chips = dimListEl.querySelectorAll('.dimchip');
+        for (var i = 0; i < chips.length; i++) {
+          (function (chip) {
+            var d = DIMS[Number(chip.getAttribute('data-idx'))];
+            chip.addEventListener('click', function () { openDimModal(d); });
+            chip.addEventListener('keydown', function (ev) {
+              if (ev.key === 'Enter' || ev.key === ' ') {
+                ev.preventDefault();
+                openDimModal(d);
+              }
+            });
+          })(chips[i]);
+        }
+      }
+
+      function updateProgress() {
+        var answered = 0;
+        for (var i = 0; i < answers.length; i++) {
+          if (answers[i] !== null) answered++;
+        }
+        var pct = Math.round((answered / QUESTIONS.length) * 100);
+        pbarEl.style.width = pct + '%';
+        ppctEl.textContent = pct + '%';
+      }
+
+      function renderQuestion() {
+        var item = QUESTIONS[curIdx];
+        topCountEl.textContent = (curIdx + 1) + ' / ' + QUESTIONS.length;
+        qnumEl.textContent = 'QUESTION ' + String(curIdx + 1).padStart(2, '0');
+        qtextEl.textContent = item.q;
+
+        var html = '';
+        for (var i = 0; i < item.opts.length; i++) {
+          var isOn = answers[curIdx] === i;
+          html += '<button class="opt' + (isOn ? ' on' : '') + '" type="button" data-opt="' + i + '">' +
+            '<span class="idx">' + LETTERS[i] + '</span>' +
+            '<span>' + item.opts[i].t + '</span>' +
+          '</button>';
+        }
+        optsEl.innerHTML = html;
+
+        var optBtns = optsEl.querySelectorAll('.opt');
+        for (var j = 0; j < optBtns.length; j++) {
+          optBtns[j].addEventListener('click', function () {
+            var chosen = Number(this.getAttribute('data-opt'));
+            answers[curIdx] = chosen;
+            for (var m = 0; m < optBtns.length; m++) {
+              optBtns[m].classList.toggle('on', m === chosen);
+            }
+            nextBtn.disabled = false;
+            updateProgress();
+          });
+        }
+
+        prevBtn.disabled = curIdx === 0;
+        nextBtn.disabled = answers[curIdx] === null;
+        nextBtn.textContent = curIdx === QUESTIONS.length - 1 ? '看结果' : '下一题';
+        updateProgress();
+      }
+
+      function startNewQuiz() {
+        answers = new Array(QUESTIONS.length).fill(null);
+        curIdx = 0;
+        clearResultTheme();
+        document.body.classList.add('on-quiz');
+        showScreen('screen-quiz');
+        renderQuestion();
+      }
+
+      function computeResult() {
+        var scores = {};
+        DIMS.forEach(function (d) { scores[d.k] = 0; });
+
+        for (var i = 0; i < QUESTIONS.length; i++) {
+          var ans = answers[i];
+          if (ans === null) continue;
+          var w = QUESTIONS[i].opts[ans].w || {};
+          for (var k in w) {
+            if (Object.prototype.hasOwnProperty.call(w, k)) {
+              scores[k] += w[k];
+            }
+          }
+        }
+
+        var total = 0;
+        DIMS.forEach(function (d) { total += scores[d.k]; });
+
+        var pcts = {};
+        if (total <= 0) {
+          DIMS.forEach(function (d, idx) { pcts[d.k] = idx < 4 ? 13 : 12; });
+        } else {
+          var raw = {};
+          var sumFloor = 0;
+          DIMS.forEach(function (d) {
+            raw[d.k] = (scores[d.k] * 100) / total;
+            pcts[d.k] = Math.floor(raw[d.k]);
+            sumFloor += pcts[d.k];
+          });
+          var rem = 100 - sumFloor;
+          var byRem = DIMS.slice().sort(function (a, b) {
+            var ra = raw[a.k] - pcts[a.k];
+            var rb = raw[b.k] - pcts[b.k];
+            if (Math.abs(rb - ra) > 1e-9) return rb - ra;
+            if (scores[b.k] !== scores[a.k]) return scores[b.k] - scores[a.k];
+            return a.order - b.order;
+          });
+          for (var r = 0; r < rem; r++) {
+            pcts[byRem[r].k] += 1;
+          }
+        }
+
+        // 计算焦虑指数与回避指数 (0..100)
+        var avoSum = 0;
+        var anxSum = 0;
+        DIMS.forEach(function (d) {
+          avoSum += pcts[d.k] * d.ax;
+          anxSum += pcts[d.k] * d.ay;
+        });
+        var avoIdx = Math.max(8, Math.min(94, Math.round(avoSum / 100)));
+        var anxIdx = Math.max(8, Math.min(94, Math.round(anxSum / 100)));
+
+        var ranked = DIMS.map(function (d) {
+          return { k: d.k, pct: pcts[d.k], score: scores[d.k], order: d.order };
+        }).sort(function (a, b) {
+          if (b.pct !== a.pct) return b.pct - a.pct;
+          if (b.score !== a.score) return b.score - a.score;
+          return a.order - b.order;
+        });
+
+        var pairList = DIMS.map(function (d) {
+          var acc = 0;
+          DIMS.forEach(function (src) {
+            acc += pcts[src.k] * COMPAT[src.k][d.k];
+          });
+          return { k: d.k, val: Math.round(acc / 100), raw: acc / 100, order: d.order };
+        });
+
+        var bestMatch = pairList.slice().sort(function (a, b) {
+          if (b.val !== a.val) return b.val - a.val;
+          if (Math.abs(b.raw - a.raw) > 1e-9) return b.raw - a.raw;
+          return a.order - b.order;
+        })[0];
+
+        var worstMatch = pairList.slice().sort(function (a, b) {
+          if (a.val !== b.val) return a.val - b.val;
+          if (Math.abs(a.raw - b.raw) > 1e-9) return a.raw - b.raw;
+          return b.order - a.order;
+        })[0];
+
+        return {
+          ts: Date.now(),
+          avo: avoIdx,
+          anx: anxIdx,
+          ranked: ranked.map(function (x) { return { k: x.k, pct: x.pct }; }),
+          best: { k: bestMatch.k, val: bestMatch.val },
+          worst: { k: worstMatch.k, val: worstMatch.val }
+        };
+      }
+
+      function getQuadZoneName(avo, anx) {
+        if (anx >= 50 && avo >= 50) return '迷雾拉扯象限（高敏 × 高防御）';
+        if (anx >= 50 && avo < 50) return '引力追逐象限（高敏 × 低防御）';
+        if (anx < 50 && avo >= 50) return '独立静默象限（低敏 × 高防御）';
+        return '安稳停泊象限（低敏 × 低防御）';
+      }
+
+      function getPairComment(val, isBest) {
+        if (isBest) {
+          if (val >= 82) return '一方的笃定刚好能接住另一方的试探，相处起来既有回应又不显拥挤。';
+          if (val >= 72) return '亲密节拍比较合拍，只要在关键节点把需求说开，关系会越处越稳。';
+          return '彼此都能理解对方的防御习惯，留出一点耐心就能找到舒服的距离。';
+        }
+        if (val <= 36) return '一个越不安越想抓紧，另一个越紧绷越想后退，容易陷入追逃循环。';
+        if (val <= 46) return '对亲密浓度的需求错位明显，需要很强的自我觉察才能避免互相消耗。';
+        return '在沟通节奏上偶有错频，遇到分歧时别急着冷处理或下定论。';
+      }
+
+      function buildQuadrantSvg(avo, anx, color) {
+        // 画布 280x280，坐标绘图区 x: 32..248 (宽216), y: 28..244 (高216)
+        // x 轴：回避指数 0(左) -> 100(右)
+        // y 轴：焦虑指数 100(上) -> 0(下)
+        var px = Math.round(32 + (avo / 100) * 216);
+        var py = Math.round(244 - (anx / 100) * 216);
+
+        var refDots = '';
+        DIMS.forEach(function (d) {
+          var dx = Math.round(32 + (d.ax / 100) * 216);
+          var dy = Math.round(244 - (d.ay / 100) * 216);
+          var labelY = d.ay > 75 ? (dy + 12) : (dy - 6);
+          refDots += '<circle cx="' + dx + '" cy="' + dy + '" r="2.6" fill="#C2BBB0" />' +
+            '<text x="' + dx + '" y="' + labelY + '" text-anchor="middle" font-size="8.5" fill="#9E978E">' + d.name.slice(0, 2) + '</text>';
+        });
+
+        return '<svg viewBox="0 0 280 272" xmlns="http://www.w3.org/2000/svg" aria-label="亲密关系双轴坐标图">' +
+          '<rect x="32" y="28" width="216" height="216" fill="#F5F2EC" stroke="#D5CFC6" stroke-width="1" rx="2"/>' +
+          '<line x1="140" y1="28" x2="140" y2="244" stroke="#CCC5BA" stroke-width="1" stroke-dasharray="3,3"/>' +
+          '<line x1="32" y1="136" x2="248" y2="136" stroke="#CCC5BA" stroke-width="1" stroke-dasharray="3,3"/>' +
+          '<text x="40" y="43" text-anchor="start" font-size="9" fill="#B0A99F" letter-spacing="1">引力追逐</text>' +
+          '<text x="240" y="43" text-anchor="end" font-size="9" fill="#B0A99F" letter-spacing="1">迷雾拉扯</text>' +
+          '<text x="40" y="237" text-anchor="start" font-size="9" fill="#B0A99F" letter-spacing="1">安稳停泊</text>' +
+          '<text x="240" y="237" text-anchor="end" font-size="9" fill="#B0A99F" letter-spacing="1">独立静默</text>' +
+          refDots +
+          '<text x="140" y="17" text-anchor="middle" font-size="10" fill="#7D7770" letter-spacing="1.2">焦虑敏感 ↑</text>' +
+          '<text x="140" y="262" text-anchor="middle" font-size="10" fill="#7D7770" letter-spacing="1.2">情绪平稳 ↓</text>' +
+          '<text x="24" y="139" text-anchor="end" font-size="9.5" fill="#7D7770">亲近</text>' +
+          '<text x="256" y="139" text-anchor="start" font-size="9.5" fill="#7D7770">防御</text>' +
+          '<circle cx="' + px + '" cy="' + py + '" r="11" fill="' + color + '" fill-opacity="0.18"/>' +
+          '<circle cx="' + px + '" cy="' + py + '" r="5" fill="' + color + '" stroke="#FFFFFF" stroke-width="1.6"/>' +
+        '</svg>';
+      }
+
+      function renderResult(res, fromHistory) {
+        currentResult = res;
+        var top1 = res.ranked[0];
+        var top2 = res.ranked[1];
+        var top3 = res.ranked[2];
+        var mainDim = DIM_MAP[top1.k];
+        var aux1Dim = DIM_MAP[top2.k];
+        var aux2Dim = DIM_MAP[top3.k];
+
+        clearResultTheme();
+        document.body.classList.add('on-result');
+        var rgb = hexToRgb(mainDim.color);
+        document.body.style.setProperty('--r-theme', mainDim.color);
+        document.body.style.setProperty('--r-wash', 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',0.085)');
+        document.body.style.setProperty('--r-wash-2', 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',0.035)');
+        topCountEl.textContent = '20 / 20';
+
+        if (fromHistory) {
+          resNavEl.innerHTML = '<button id="backHistBtn" type="button">← 返回测试记录</button>';
+          document.getElementById('backHistBtn').addEventListener('click', openHistoryScreen);
+        } else {
+          resNavEl.innerHTML = '';
+        }
+
+        resHeroEl.innerHTML =
+          '<div class="kicker">你的亲密距离 · 主导形态</div>' +
+          '<div class="main">' +
+            '<h2 class="serif" style="color:' + mainDim.color + '">' + mainDim.name + '</h2>' +
+            '<span class="num">' + top1.pct + '<span style="font-size:15px;color:#87817A">%</span></span>' +
+          '</div>' +
+          '<p class="tagline">' + mainDim.tag + '　·　' + mainDim.en + '</p>' +
+          '<div class="aux">' +
+            '<span class="c"><b>次主导一</b>' + aux1Dim.name + ' ' + top2.pct + '%</span>' +
+            '<span class="c"><b>次主导二</b>' + aux2Dim.name + ' ' + top3.pct + '%</span>' +
+          '</div>';
+
+        var cardsHtml = '';
+        for (var i = 0; i < 3; i++) {
+          var item = res.ranked[i];
+          var d = DIM_MAP[item.k];
+          var roleTxt = i === 0 ? '主导形态' : '次生形态';
+          cardsHtml +=
+            '<div class="card">' +
+              '<div class="head">' +
+                '<span class="dot" style="background:' + d.color + '"></span>' +
+                '<b>' + d.name + '</b>' +
+                '<em>' + roleTxt + ' · ' + item.pct + '%</em>' +
+              '</div>' +
+              '<p>' + d.desc + '</p>' +
+            '</div>';
+        }
+        resCardsEl.innerHTML = cardsHtml;
+
+        var avo = typeof res.avo === 'number' ? res.avo : mainDim.ax;
+        var anx = typeof res.anx === 'number' ? res.anx : mainDim.ay;
+        resQuadEl.innerHTML =
+          '<div class="quad-top">' +
+            '<div class="quad-metrics">' +
+              '<span>焦虑敏感度<b>' + anx + '%</b></span>' +
+              '<span>回避防御度<b>' + avo + '%</b></span>' +
+            '</div>' +
+            '<span class="quad-zone">' + getQuadZoneName(avo, anx) + '</span>' +
+          '</div>' +
+          '<div class="quad-svg-wrap">' + buildQuadrantSvg(avo, anx, mainDim.color) + '</div>' +
+          '<p class="quad-cap">圆点代表你此刻在「亲近渴求」与「自我保护」之间的真实落点</p>';
+
+        var barsHtml = '';
+        res.ranked.forEach(function (item) {
+          var d = DIM_MAP[item.k];
+          barsHtml +=
+            '<div class="row" data-k="' + d.k + '">' +
+              '<div class="line1">' +
+                '<span class="nm">' + d.name + '</span>' +
+                '<span class="hint">' + d.en + '</span>' +
+                '<span class="vv">' + item.pct + '%</span>' +
+              '</div>' +
+              '<div class="track"><i style="width:' + item.pct + '%;background:' + d.color + '"></i></div>' +
+              '<div class="more">' + d.desc + '</div>' +
+            '</div>';
+        });
+        resBarsEl.innerHTML = barsHtml;
+
+        var rows = resBarsEl.querySelectorAll('.row');
+        for (var r = 0; r < rows.length; r++) {
+          rows[r].addEventListener('click', function () {
+            this.classList.toggle('open');
+          });
+        }
+
+        resComboEl.innerHTML =
+          '<p>你在关系里习惯以「' + mainDim.name + '」的姿态伸出手，骨子里又藏着「' + aux1Dim.name + '」的防御习惯。前者决定了你在心动时如何' + mainDim.giveWay + '，后者则决定了你在不安时如何' + aux1Dim.retreatWay + '。</p>' +
+          '<p>' + mainDim.tag + '；同时，' + aux1Dim.tag + '。这两种力量交织在一起，让你既向往真正被接住的亲密，又时刻替自己留着退回安全区的余地。</p>' +
+          '<p>核心构成：' + mainDim.name + ' ' + top1.pct + '%　/　' + aux1Dim.name + ' ' + top2.pct + '%　/　' + aux2Dim.name + ' ' + top3.pct + '%（焦虑度 ' + anx + '% · 回避度 ' + avo + '%）。</p>';
+
+        var bestDim = DIM_MAP[res.best.k];
+        var worstDim = DIM_MAP[res.worst.k];
+
+        resPairEl.innerHTML =
+          '<div class="pair">' +
+            '<div class="lab">最契合 · BEST HARMONY</div>' +
+            '<div class="nmline">' +
+              '<span class="dot" style="background:' + bestDim.color + '"></span>' +
+              '<b>' + bestDim.name + '</b>' +
+              '<span class="v">' + res.best.val + '%</span>' +
+            '</div>' +
+            '<div class="track"><i style="width:' + res.best.val + '%;background:' + bestDim.color + '"></i></div>' +
+            '<p>' + getPairComment(res.best.val, true) + '</p>' +
+          '</div>' +
+          '<div class="pair">' +
+            '<div class="lab">最易内耗 · HIGH FRICTION</div>' +
+            '<div class="nmline">' +
+              '<span class="dot" style="background:' + worstDim.color + '"></span>' +
+              '<b>' + worstDim.name + '</b>' +
+              '<span class="v">' + res.worst.val + '%</span>' +
+            '</div>' +
+            '<div class="track"><i style="width:' + res.worst.val + '%;background:' + worstDim.color + '"></i></div>' +
+            '<p>' + getPairComment(res.worst.val, false) + '</p>' +
+          '</div>';
+
+        showScreen('screen-result');
+      }
+
+      function openHistoryScreen() {
+        clearResultTheme();
+        topCountEl.textContent = '20 / 20';
+        var list = loadHistory();
+        hcountEl.textContent = list.length + ' 条';
+
+        if (list.length === 0) {
+          hlistEl.innerHTML = '<div class="empty">还没有记录。做完一次测试，结果会自动保存在这里。</div>';
+        } else {
+          var html = '';
+          list.forEach(function (rec, idx) {
+            var t1 = rec.ranked[0];
+            var t2 = rec.ranked[1];
+            var t3 = rec.ranked[2];
+            var d1 = DIM_MAP[t1.k];
+            var d2 = DIM_MAP[t2.k];
+            var d3 = DIM_MAP[t3.k];
+            html +=
+              '<button class="hitem" data-i="' + idx + '" type="button">' +
+                '<span class="dt">' + formatTime(rec.ts) + '</span>' +
+                '<span class="dot" style="background:' + d1.color + '"></span>' +
+                '<span class="nm">' + d1.name + '</span>' +
+                '<span class="pc">' + d1.name + ' ' + t1.pct + '%　' + d2.name + ' ' + t2.pct + '%　' + d3.name + ' ' + t3.pct + '%</span>' +
+              '</button>';
+          });
+          hlistEl.innerHTML = html;
+          var items = hlistEl.querySelectorAll('.hitem');
+          for (var i = 0; i < items.length; i++) {
+            items[i].addEventListener('click', function () {
+              var index = Number(this.getAttribute('data-i'));
+              var targetRec = loadHistory()[index];
+              if (targetRec) renderResult(targetRec, true);
+            });
+          }
+        }
+        showScreen('screen-history');
+      }
+
+      function buildCopyText(res) {
+        var t1 = res.ranked[0];
+        var t2 = res.ranked[1];
+        var t3 = res.ranked[2];
+        var d1 = DIM_MAP[t1.k];
+        var d2 = DIM_MAP[t2.k];
+        var d3 = DIM_MAP[t3.k];
+
+        var lines = [
+          '【亲密距离 · 八种依恋形态｜@夜航猫】',
+          '主导形态：' + d1.name + ' ' + t1.pct + '%（' + d1.tag + '）',
+          '次生形态：' + d2.name + ' ' + t2.pct + '% / ' + d3.name + ' ' + t3.pct + '%',
+          '双轴指数：焦虑敏感度 ' + res.anx + '% · 回避防御度 ' + res.avo + '%',
+          '',
+          '八维占比：',
+          res.ranked.map(function (it) { return DIM_MAP[it.k].name + ' ' + it.pct + '%'; }).join(' · '),
+          '',
+          '最契合：' + DIM_MAP[res.best.k].name + ' ' + res.best.val + '%',
+          '最易内耗：' + DIM_MAP[res.worst.k].name + ' ' + res.worst.val + '%'
+        ];
+        return lines.join('\n');
+      }
+
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('已复制到剪贴板');
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('已复制到剪贴板');
+        } catch (e) {
+          showToast('复制失败，请手动截图');
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById('startBtn').addEventListener('click', startNewQuiz);
+
+      prevBtn.addEventListener('click', function () {
+        if (curIdx > 0) {
+          curIdx--;
+          renderQuestion();
+        }
+      });
+
+      nextBtn.addEventListener('click', function () {
+        if (answers[curIdx] === null) return;
+        if (curIdx < QUESTIONS.length - 1) {
+          curIdx++;
+          renderQuestion();
+        } else {
+          var res = computeResult();
+          var list = loadHistory();
+          list.unshift(res);
+          saveHistory(list);
+          renderResult(res, false);
+        }
+      });
+
+      document.getElementById('histBtn').addEventListener('click', openHistoryScreen);
+      document.getElementById('againBtn').addEventListener('click', openIntroScreen);
+      document.getElementById('copyBtn').addEventListener('click', function () {
+        if (currentResult) copyTextToClipboard(buildCopyText(currentResult));
+      });
+
+      document.getElementById('clearHistBtn').addEventListener('click', function () {
+        if (window.confirm('清空全部测试记录？删除后无法恢复。')) {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          openHistoryScreen();
+          showToast('已清空');
+        }
+      });
+
+      document.getElementById('newTestBtn').addEventListener('click', startNewQuiz);
+
+      document.getElementById('dimClose').addEventListener('click', closeDimModal);
+      dimModalEl.addEventListener('click', function (ev) {
+        if (ev.target === dimModalEl) closeDimModal();
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && dimModalEl.classList.contains('on')) {
+          closeDimModal();
+        }
+      });
+
+      renderCoverDims();
+      renderIntroHist();
+    })();
+  </script>
+</body>
+</html>
