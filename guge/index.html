@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:title" content="股格测试 · 测测你是哪一派股民">
+  <title>股格测试 · 你是哪一派股民？</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2313171D'/%3E%3Cpath d='M6 22 L13 15 L18 19 L26 9' fill='none' stroke='%23E84A4A' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='26' cy='9' r='2.5' fill='%23E84A4A'/%3E%3C/svg%3E">
+  <style>
+    :root{
+      --bg:#0F1318;
+      --panel:#171C24;
+      --panel-2:#1E2530;
+      --ink:#EDEFF3;
+      --ink-2:#A9B2C0;
+      --ink-3:#6E7887;
+      --line:#28313F;
+      --up:#E84A4A;
+      --up-soft:rgba(232,74,74,.14);
+      --down:#22B36B;
+      --down-soft:rgba(34,179,107,.14);
+      --gold:#E5B34B;
+      --gold-soft:rgba(229,179,75,.14);
+      --accent:#E84A4A;
+      --accent-soft:rgba(232,74,74,.14);
+    }
+    body.light-mode{
+      --bg:#F2F4F7;
+      --panel:#FFFFFF;
+      --panel-2:#F7F8FA;
+      --ink:#1B2028;
+      --ink-2:#4B5462;
+      --ink-3:#858F9E;
+      --line:#E2E6ED;
+      --up:#D93838;
+      --up-soft:rgba(217,56,56,.09);
+      --down:#199A59;
+      --down-soft:rgba(25,154,89,.09);
+      --gold:#C68B1C;
+      --gold-soft:rgba(198,139,28,.10);
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;padding:0}
+    body{
+      background:var(--bg);
+      color:var(--ink);
+      font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+      font-size:15.5px;
+      line-height:1.68;
+      min-height:100vh;
+      transition:background .2s,color .2s;
+    }
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DIN Alternate",monospace;font-variant-numeric:tabular-nums}
+    .wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+
+    /* 顶部行情状态栏 */
+    .topbar{
+      display:flex;justify-content:space-between;align-items:center;gap:10px;
+      padding:10px 14px;margin-bottom:20px;background:var(--panel);
+      border:1px solid var(--line);border-radius:10px;
+    }
+    .tb-left{display:flex;align-items:center;gap:8px;min-width:0}
+    .tb-dot{width:8px;height:8px;border-radius:50%;background:var(--up);box-shadow:0 0 8px var(--up);flex:none}
+    .tb-title{font-size:13.5px;font-weight:700;letter-spacing:.05em;white-space:nowrap}
+    .tb-sig{font-size:12px;color:var(--ink-3);white-space:nowrap}
+    .tb-right{display:flex;align-items:center;gap:10px;flex:none}
+    .tb-meta{font-size:12px;color:var(--ink-3)}
+    .mode-btn{
+      border:1px solid var(--line);background:var(--panel-2);color:var(--ink-2);
+      font-size:11.5px;padding:4px 9px;border-radius:6px;cursor:pointer;font-family:inherit;
+    }
+    .mode-btn:hover{border-color:var(--ink-3);color:var(--ink)}
+
+    .screen{display:none}
+    .screen.on{display:block}
+
+    /* ---------- 封面 ---------- */
+    .hero-box{
+      background:var(--panel);border:1px solid var(--line);border-radius:14px;
+      padding:26px 22px 24px;position:relative;overflow:hidden;
+    }
+    .hero-ticker{
+      display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--ink-3);
+      padding-bottom:14px;margin-bottom:18px;border-bottom:1px dashed var(--line);
+    }
+    .hero-ticker span b.r{color:var(--up)}
+    .hero-ticker span b.g{color:var(--down)}
+    .hero-kicker{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--up);background:var(--up-soft);padding:3px 9px;border-radius:4px;margin-bottom:10px}
+    .hero-box h1{font-size:clamp(25px,6.4vw,35px);line-height:1.25;margin:0 0 12px;font-weight:800;letter-spacing:.01em}
+    .hero-lead{font-size:14.5px;color:var(--ink-2);margin:0 0 18px;line-height:1.8}
+    .compliance-tag{
+      display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-3);
+      background:var(--panel-2);border:1px solid var(--line);padding:5px 11px;border-radius:6px;margin-bottom:20px;
+    }
+
+    .sec-caption{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-3);margin:4px 0 10px;font-weight:600}
+    .board-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+    @media(min-width:560px){.board-grid{grid-template-columns:repeat(4,1fr)}}
+    .stock-chip{
+      background:var(--panel-2);border:1px solid var(--line);border-radius:9px;
+      padding:11px 12px;text-align:left;cursor:pointer;transition:.16s;font-family:inherit;color:var(--ink);
+    }
+    .stock-chip:hover{border-color:var(--up);transform:translateY(-1px)}
+    .stock-chip .sc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+    .stock-chip .sc-name{font-size:15px;font-weight:700}
+    .stock-chip .sc-tag{font-size:10.5px;padding:1px 5px;border-radius:3px;font-weight:700}
+    .stock-chip .sc-code{font-size:11px;color:var(--ink-3)}
+    .stock-chip .sc-sub{font-size:11.5px;color:var(--ink-2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+    .hidden-hint{
+      margin-top:10px;padding:9px 12px;border-radius:8px;border:1px dashed var(--line);
+      background:var(--panel-2);font-size:12px;color:var(--gold);display:flex;align-items:center;gap:8px;
+    }
+
+    .cta-bar{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      min-height:48px;padding:0 28px;border:none;border-radius:8px;
+      background:var(--up);color:#fff;font-size:15.5px;font-weight:700;letter-spacing:.05em;
+      font-family:inherit;cursor:pointer;transition:.18s;
+    }
+    .btn:hover{filter:brightness(1.08)}
+    .btn:active{transform:translateY(1px)}
+    .btn.ghost{background:var(--panel-2);color:var(--ink);border:1px solid var(--line);min-height:44px;padding:0 18px;font-size:14px;font-weight:600}
+    .btn.ghost:hover{border-color:var(--ink-2)}
+    .btn:disabled{opacity:.38;cursor:not-allowed;transform:none;filter:none}
+    .linkbtn{background:none;border:none;color:var(--ink-3);font-family:inherit;font-size:13.5px;cursor:pointer;padding:8px 4px}
+    .linkbtn:hover{color:var(--ink)}
+    .linkbtn:disabled{opacity:.35;cursor:default}
+
+    /* ---------- 答题页 ---------- */
+    .quiz-panel{
+      background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px 20px 22px;
+    }
+    .progress{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+    .progress .bar{flex:1;height:6px;background:var(--panel-2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+    .progress .bar i{display:block;height:100%;width:0;background:var(--up);border-radius:999px;transition:width .3s ease}
+    .progress .pct{font-size:12.5px;font-weight:700;color:var(--ink-3);min-width:44px;text-align:right}
+    .q-kicker{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--gold);background:var(--gold-soft);padding:3px 9px;border-radius:4px;margin-bottom:12px}
+    .qtext{font-size:clamp(18px,4.8vw,22px);line-height:1.5;font-weight:700;margin:0 0 22px;min-height:2.8em}
+    .opts{display:flex;flex-direction:column;gap:10px}
+    .opt{
+      display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+      padding:14px 15px;border:1.5px solid var(--line);border-radius:10px;
+      background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:14.5px;line-height:1.6;
+      cursor:pointer;transition:.15s;
+    }
+    .opt .idx{
+      width:24px;height:24px;border-radius:5px;background:var(--panel);border:1px solid var(--line);
+      display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;
+      color:var(--ink-3);flex:none;margin-top:1px;
+    }
+    .opt:hover{border-color:var(--ink-3)}
+    .opt.on{border-color:var(--up);background:var(--up-soft)}
+    .opt.on .idx{background:var(--up);border-color:var(--up);color:#fff}
+    .q-sign{text-align:right;font-size:11px;color:var(--ink-3);opacity:.6;margin-top:14px;user-select:none}
+    .qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+
+    /* ---------- 结果页（交易软件个股详情风） ---------- */
+    .resnav{margin-bottom:12px}
+    .resnav:empty{display:none}
+
+    /* 1. 顶部个股行情卡 */
+    .quote-card{
+      background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);
+      border-radius:14px;padding:22px 20px 20px;margin-bottom:14px;position:relative;overflow:hidden;
+    }
+    .rare-banner{
+      background:linear-gradient(90deg, rgba(32,201,151,.22), rgba(229,179,75,.20));
+      border:1px solid rgba(32,201,151,.45);color:var(--gold);
+      font-size:12px;font-weight:700;padding:6px 12px;border-radius:6px;margin-bottom:14px;
+      display:inline-flex;align-items:center;gap:6px;
+    }
+    .qc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+    .qc-title-block{}
+    .qc-meta{font-size:11.5px;color:var(--ink-3);letter-spacing:.08em;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+    .qc-badge{padding:1px 6px;border-radius:3px;font-size:10.5px;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+    .qc-name{font-size:clamp(30px,8vw,42px);font-weight:800;line-height:1.12;margin:0;letter-spacing:.02em}
+    .qc-style{font-size:13px;color:var(--ink-2);margin-top:6px;font-weight:600}
+    .qc-price-block{text-align:right;margin-left:auto}
+    .qc-pct{font-size:clamp(26px,6.8vw,36px);font-weight:800;color:var(--accent);line-height:1.1}
+    .qc-pct-sub{font-size:11.5px;color:var(--ink-3);margin-top:4px}
+
+    .qc-slogan{
+      margin:16px 0 14px;padding:12px 14px;background:var(--panel-2);
+      border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+      font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.7;
+    }
+    .qc-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+    .qc-tag{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:5px}
+    .qc-subline{
+      padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink-2);
+      display:flex;flex-wrap:wrap;gap:14px;
+    }
+    .qc-subline b{color:var(--ink)}
+
+    /* 通用面板 */
+    .pbox{
+      background:var(--panel);border:1px solid var(--line);border-radius:14px;
+      padding:20px;margin-bottom:14px;
+    }
+    .phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+    .phead h3{margin:0;font-size:15.5px;font-weight:700;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+    .phead h3::before{content:"";width:4px;height:14px;border-radius:2px;background:var(--accent);display:inline-block}
+    .phead span{font-size:11px;color:var(--ink-3);letter-spacing:.1em;font-weight:600}
+
+    /* 2. 四维雷达图 + 双向盘面条 */
+    .radar-grid{display:grid;grid-template-columns:1fr;gap:18px;align-items:center}
+    @media(min-width:600px){.radar-grid{grid-template-columns:.92fr 1.08fr}}
+    .radar-wrap{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:12px}
+    .radar-wrap svg{display:block;width:100%;max-width:240px;margin:0 auto;height:auto}
+    .axis-list{display:flex;flex-direction:column;gap:14px}
+    .ax-row{}
+    .ax-top{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px}
+    .ax-l,.ax-r{color:var(--ink-2);font-weight:600}
+    .ax-win{color:var(--accent);font-weight:700}
+    .ax-mid{font-size:11px;color:var(--ink-3)}
+    .ax-bar{height:8px;background:var(--panel-2);border-radius:999px;overflow:hidden;display:flex;position:relative;border:1px solid var(--line)}
+    .ax-bar i{height:100%}
+    .ax-mark{position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--panel);transform:translateX(-50%)}
+
+    /* 3. 股市生存星级 + 深度画像 */
+    .rating-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px}
+    @media(min-width:540px){.rating-grid{grid-template-columns:repeat(4,1fr)}}
+    .rate-cell{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+    .rate-cell .rk{font-size:11.5px;color:var(--ink-3);margin-bottom:4px}
+    .rate-cell .rv{font-size:13px;color:var(--gold);letter-spacing:1px}
+    .desc-p{margin:0 0 10px;font-size:14.2px;line-height:1.85;color:var(--ink-2)}
+    .desc-p:last-child{margin:0}
+
+    /* 4. 经典操作名场面 */
+    .scene-list{display:flex;flex-direction:column;gap:10px}
+    .scene-item{
+      display:flex;gap:12px;align-items:flex-start;padding:12px 14px;
+      background:var(--panel-2);border:1px solid var(--line);border-radius:9px;
+    }
+    .scene-tag{
+      font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;
+      background:var(--accent-soft);color:var(--accent);flex:none;margin-top:2px;
+    }
+    .scene-item p{margin:0;font-size:14px;line-height:1.72;color:var(--ink)}
+
+    /* 5. 炒股搭子与反向雷区 */
+    .duo-grid{display:grid;grid-template-columns:1fr;gap:10px}
+    @media(min-width:560px){.duo-grid{grid-template-columns:repeat(2,1fr)}}
+    .duo-card{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:14px 15px}
+    .duo-card.good{border-left:3px solid var(--up)}
+    .duo-card.bad{border-left:3px solid var(--down)}
+    .duo-lab{font-size:11px;font-weight:700;letter-spacing:.08em;margin-bottom:6px}
+    .duo-card.good .duo-lab{color:var(--up)}
+    .duo-card.bad .duo-lab{color:var(--down)}
+    .duo-nm{font-size:16px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+    .duo-nm span{font-size:11.5px;color:var(--ink-3);font-weight:500}
+    .duo-card p{margin:0;font-size:13px;line-height:1.7;color:var(--ink-2)}
+
+    .risk-tip{
+      margin-top:12px;padding:12px 14px;border-radius:9px;background:var(--gold-soft);
+      border:1px solid rgba(229,179,75,.28);font-size:13.5px;line-height:1.75;color:var(--ink);
+    }
+    .risk-tip b{color:var(--gold)}
+
+    /* 6. 成分占比折叠表 */
+    .comp-row{border-bottom:1px solid var(--line);padding:10px 0;cursor:pointer}
+    .comp-row:last-child{border-bottom:none}
+    .comp-top{display:flex;align-items:center;gap:8px}
+    .comp-code{font-size:11px;color:var(--ink-3)}
+    .comp-nm{font-size:14px;font-weight:700}
+    .comp-st{font-size:11.5px;color:var(--ink-3)}
+    .comp-v{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+    .comp-track{height:5px;background:var(--panel-2);border-radius:999px;margin-top:7px;overflow:hidden}
+    .comp-track i{display:block;height:100%;border-radius:999px}
+    .comp-more{display:none;margin-top:8px;font-size:13px;color:var(--ink-2);line-height:1.75}
+    .comp-row.open .comp-more{display:block}
+
+    .endfoot{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:20px 0}
+
+    /* 7. 先文字、后收款码赞赏卡 */
+    .tip-card{
+      background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 20px;
+      display:flex;gap:20px;align-items:center;
+    }
+    .tip-body{min-width:0;flex:1}
+    .tip-kicker{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--gold);background:var(--gold-soft);padding:2px 8px;border-radius:4px;margin-bottom:8px}
+    .tip-title{font-size:16px;font-weight:700;color:var(--ink);margin:0 0 8px}
+    .tip-p1{font-size:13.8px;line-height:1.8;color:var(--ink-2);margin:0 0 8px}
+    .tip-p2{font-size:12.5px;line-height:1.75;color:var(--ink-3);margin:0}
+    .tip-qr-col{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px}
+    .tip-qr-box{
+      width:154px;height:154px;background:#fff;border:1px solid var(--line);
+      border-radius:12px;padding:8px;
+    }
+    .tip-qr-box img{
+      display:block;width:100%;height:100%;object-fit:contain;border-radius:6px;
+      -webkit-touch-callout:default !important;
+      -webkit-user-select:auto !important;
+      user-select:auto !important;
+      pointer-events:auto !important;
+    }
+    .tip-qr-hint{font-size:11.5px;color:var(--gold);font-weight:600}
+    .tip-save-btn{
+      font-size:11.5px;color:var(--ink-2);text-decoration:none;border:1px solid var(--line);
+      background:var(--panel-2);padding:3px 10px;border-radius:999px;
+    }
+    @media(max-width:540px){
+      .tip-card{flex-direction:column;text-align:center;padding:20px 16px}
+      .tip-qr-box{width:168px;height:168px}
+      .comp-st{display:none}
+    }
+
+    .disclaimer{font-size:11.5px;line-height:1.8;color:var(--ink-3);margin:16px 4px 0;text-align:center}
+
+    /* 历史记录 */
+    .hitem{
+      display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+      background:var(--panel-2);border:1px solid var(--line);border-radius:10px;
+      padding:13px 14px;margin-bottom:8px;font-family:inherit;color:var(--ink);cursor:pointer;
+    }
+    .hitem:hover{border-color:var(--up)}
+    .hitem .dt{font-size:12px;color:var(--ink-3);min-width:82px}
+    .hitem .nm{font-size:15px;font-weight:700}
+    .hitem .pc{margin-left:auto;font-size:12.5px;color:var(--ink-2)}
+    .empty{padding:36px 12px;text-align:center;color:var(--ink-3);font-size:14px}
+
+    /* 弹窗 */
+    .dimmodal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
+    .dimmodal.on{display:flex}
+    .dimcard{width:100%;max-width:430px;max-height:82vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;position:relative;color:var(--ink)}
+    .dimcard .dclose{position:absolute;right:12px;top:10px;border:0;background:none;font-size:22px;color:var(--ink-3);cursor:pointer;padding:6px}
+    .dimcard .dcode{font-size:11.5px;color:var(--ink-3);margin-bottom:4px}
+    .dimcard .dname{font-size:24px;font-weight:800;margin:0 0 6px}
+    .dimcard .dstyle{display:inline-block;font-size:12px;padding:3px 9px;border-radius:4px;background:var(--panel-2);border:1px solid var(--line);color:var(--ink-2);margin-bottom:14px}
+    .dimcard .dquote{font-size:14px;font-weight:600;color:var(--gold);margin:0 0 10px;line-height:1.7}
+    .dimcard .dtext{font-size:14px;line-height:1.85;color:var(--ink-2);margin:0}
+
+    .toast{
+      position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(14px);
+      background:var(--up);color:#fff;font-size:13.5px;font-weight:600;padding:10px 18px;border-radius:8px;
+      opacity:0;pointer-events:none;transition:.25s;z-index:90;
+    }
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .foot-brand{text-align:center;font-size:11.5px;color:var(--ink-3);opacity:.7;margin-top:24px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="tb-left">
+        <span class="tb-dot"></span>
+        <span class="tb-title">股格终端 · 股民人格测试</span>
+        <span class="tb-sig">· @夜航猫</span>
+      </div>
+      <div class="tb-right">
+        <span class="tb-meta mono" id="topCount">18 题</span>
+        <button class="mode-btn" id="modeBtn" type="button">☀ 浅色盘</button>
+      </div>
+    </div>
+
+    <!-- 封面 -->
+    <section class="screen on" id="screen-intro">
+      <div class="hero-box">
+        <div class="hero-ticker mono">
+          <span>情绪指数 <b class="r">+8.88%</b></span>
+          <span>嘴硬指数 <b class="r">+99.9%</b></span>
+          <span>冷静定力 <b class="g">-12.4%</b></span>
+        </div>
+        <span class="hero-kicker">INVESTOR PERSONA · 股格自检</span>
+        <h1>打开交易软件那一刻，你是哪一派股民？</h1>
+        <p class="hero-lead">有人上午打板下午吃面，有人买完卸软件一躺三年，有人五万块买出三十七只票。基于行为金融学四大心理维度，测出你的真实「股格」成分、操作名场面与炒股搭子。</p>
+        <div class="compliance-tag">⚠️ 纯属股民性格娱乐测试 · 全程不涉及任何个股推荐或投资建议</div>
+
+        <div class="sec-caption"><span>八大常规股格（点击可看盘面特征）</span><span>另有 1 款隐藏稀有股格</span></div>
+        <div class="board-grid" id="dimList"></div>
+        <div class="hidden-hint">🌱 <b>隐藏彩蛋：</b>当答题呈现出极度真实的「追涨杀跌矛盾体」时，将触发稀有隐藏款【天选韭菜】。</div>
+
+        <div class="cta-bar">
+          <button class="btn" id="startBtn" type="button">开盘测试 →</button>
+          <div id="introHist"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 答题 -->
+    <section class="screen" id="screen-quiz">
+      <div class="quiz-panel">
+        <div class="progress">
+          <div class="bar"><i id="pbar"></i></div>
+          <span class="pct mono" id="ppct">0%</span>
+        </div>
+        <span class="q-kicker mono" id="qnum">TRADE 01 / 18</span>
+        <h2 class="qtext" id="qtext"></h2>
+        <div class="opts" id="opts"></div>
+        <div class="q-sign">@夜航猫 · 股格观测终端</div>
+        <div class="qfoot">
+          <button class="linkbtn" id="prevBtn" type="button" disabled>← 上一题</button>
+          <button class="btn" id="nextBtn" type="button" disabled>下一题</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 结果页 -->
+    <section class="screen" id="screen-result">
+      <div class="resnav" id="resNav"></div>
+
+      <!-- 1. 顶部个股行情主卡 -->
+      <div class="quote-card" id="resHero"></div>
+
+      <!-- 2. 四维雷达图 + 双向指标 -->
+      <div class="pbox">
+        <div class="phead"><h3>四维操盘基因雷达</h3><span class="mono">4D TRADING RADAR</span></div>
+        <div class="radar-grid" id="resRadar"></div>
+      </div>
+
+      <!-- 3. 股市生存星级与深度画像 -->
+      <div class="pbox">
+        <div class="phead"><h3>盘面风格深度复盘</h3><span class="mono">PROFILE REVIEW</span></div>
+        <div class="rating-grid" id="resRates"></div>
+        <div id="resDesc"></div>
+      </div>
+
+      <!-- 4. 真实操作名场面 -->
+      <div class="pbox">
+        <div class="phead"><h3>你的经典操作名场面</h3><span class="mono">CLASSIC MOVES</span></div>
+        <div class="scene-list" id="resScenes"></div>
+      </div>
+
+      <!-- 5. 炒股搭子与风控锦囊 -->
+      <div class="pbox">
+        <div class="phead"><h3>炒股搭子与风控锦囊</h3><span class="mono">PARTNER &amp; RISK TIP</span></div>
+        <div class="duo-grid" id="resDuo"></div>
+        <div class="risk-tip" id="resTip"></div>
+      </div>
+
+      <!-- 6. 八大股格成分明细 -->
+      <div class="pbox">
+        <div class="phead"><h3>你的股格持仓成分明细</h3><span>点击展开解读</span></div>
+        <div id="resBars"></div>
+      </div>
+
+      <div class="endfoot">
+        <button class="btn ghost" id="histBtn" type="button">历史交割单</button>
+        <button class="btn ghost" id="againBtn" type="button">重新测一次</button>
+        <button class="btn" id="copyBtn" type="button">复制股格战报</button>
+      </div>
+
+      <!-- 7. 先文字、后收款码赞赏区 -->
+      <div class="tip-card">
+        <div class="tip-body">
+          <span class="tip-kicker">NIGHT SHIFT · 深夜复盘室</span>
+          <h4 class="tip-title">祝你持仓长红，少吃面多吃肉 📈</h4>
+          <p class="tip-p1">如果刚才那几条「操作名场面」让你笑着拍了大腿，说明咱们在盘面上淋过同一种雨。这里所有的测试都永久免费开放；如果你喜欢这次体验，欢迎随心投喂一点猫粮，支持夜航猫继续肝更好玩的新题🐈‍⬛</p>
+          <p class="tip-p2">💡 <b>点单特权：</b>打赏时可顺手留言写下<b>「你最想测的下一个新主题」</b>，每一条我都会认真看，优先安排进下周开发排期！</p>
+        </div>
+        <div class="tip-qr-col">
+          <div class="tip-qr-box">
+            <img src="../assets/reward-qr.jpg" alt="夜航猫赞赏二维码（长按保存或识别）">
+          </div>
+          <span class="tip-qr-hint">长按图片保存或直接识别</span>
+          <a class="tip-save-btn" href="../assets/reward-qr.jpg" download="夜航猫赞赏码.jpg">点击保存图片</a>
+        </div>
+      </div>
+
+      <p class="disclaimer">免责声明：本测试纯属股民性格与行为习惯趣味调侃，不涉及任何证券分析、个股推荐或投资建议。市场有风险，决策需独立。</p>
+    </section>
+
+    <!-- 历史记录 -->
+    <section class="screen" id="screen-history">
+      <div class="pbox">
+        <div class="phead"><h3>历史测评交割单</h3><span class="mono" id="hcount">0 笔</span></div>
+        <p style="font-size:13px;color:var(--ink-3);margin:0 0 14px">记录仅保存在当前浏览器本地，不上传服务器。</p>
+        <div id="hlist"></div>
+        <div class="endfoot" style="justify-content:flex-start;margin-bottom:0">
+          <button class="btn ghost" id="clearHistBtn" type="button">清空交割单</button>
+          <button class="btn" id="newTestBtn" type="button">重新开盘测试</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="foot-brand">夜航猫 · 股格观测终端（纯娱乐测试）</div>
+  </div>
+
+  <!-- 股格预览弹窗 -->
+  <div class="dimmodal" id="dimModal" aria-hidden="true">
+    <div class="dimcard" role="dialog" aria-modal="true" aria-labelledby="dimName">
+      <button class="dclose" id="dimClose" type="button" aria-label="关闭">×</button>
+      <div class="dcode mono" id="dimCode"></div>
+      <h3 class="dname" id="dimName"></h3>
+      <div class="dstyle" id="dimStyle"></div>
+      <p class="dquote" id="dimQuote"></p>
+      <p class="dtext" id="dimDesc"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) {
+        history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
+      }
+
+      var STORAGE_KEY = 'nightcat_guge_v1';
+      var THEME_KEY = 'nightcat_guge_light';
+
+      // 四维基准 (0..100):
+      // atk: 进攻仓位度(高=梭哈进攻, 低=分散防守)
+      // res: 研究逻辑度(高=硬核研究, 低=盘感跟风)
+      // spd: 换手短线度(高=短线快刀, 低=长线卧倒)
+      // emo: 情绪上头度(高=上头操作, 低=冷静执行)
+      var TYPES = [
+        {
+          k: 'daban',
+          code: 'SH·888001',
+          badge: '涨停敢死队',
+          name: '打板侠',
+          style: '短线追涨 · 高频快刀',
+          color: '#E84A4A',
+          atk: 84, res: 38, spd: 94, emo: 72,
+          quote: '“上午排单杀进涨停板，下午炸板含泪吃大面——持股周期比一顿午饭还短。”',
+          tags: ['#集合竞价战神', '#哪里热闹去哪里', '#一天不交易手痒'],
+          rates: [
+            { k: '拔刀手速', v: '★★★★★' },
+            { k: '盯盘强度', v: '★★★★★' },
+            { k: '持仓耐心', v: '★☆☆☆☆' },
+            { k: '心脏抗压', v: '★★★★☆' }
+          ],
+          desc: [
+            '你天生为盘面波动而生，分时图上那根突然拉起的直线就是你的冲锋号。什么三年分红、十年慢牛在你眼里都太磨叽，你只关心今天谁是全场最靓的龙头、封单还有几万手。',
+            '抓对节奏时你确实能体验日内大肉的爽感；但遇到震荡假突破时，上午追高、次日核按钮割肉也是家常便饭，一年下来给券商贡献的手续费够买部新手机。'
+          ],
+          scenes: [
+            '9:25 集合竞价比上班打卡还准时，眼睛死死盯着涨幅榜前排生怕错过大肉。',
+            '慢悠悠涨的票根本看不上，非要等拉到 +8% 快封板了才觉得“确定性来了”猛冲进去。',
+            '嘴上喊着“明天不红就无情断板”，真吃了一碗大面又开始连夜翻龙虎榜找安慰。'
+          ],
+          ally: { name: '研报控', code: 'SH·888006', txt: 'ta帮你排掉基本面暴雷股，你教ta什么叫盘面情绪择时，胜率直接高一截。' },
+          trap: { name: '梭哈王', code: 'SH·888005', txt: '一个敢指龙头、一个敢满仓干，赚钱时两人包场庆功，亏钱时天台风大。' },
+          tip: '短线快刀的命门在于「退潮期管住手」。行情冷清的时候强行天天出手，很容易把主升浪赚来的利润一笔笔磨回去。'
+        },
+        {
+          k: 'tangping',
+          code: 'SH·888002',
+          badge: '时间玫瑰派',
+          name: '躺平派',
+          style: '价值长持 · 佛系吃息',
+          color: '#D9A441',
+          atk: 34, res: 74, spd: 12, emo: 16,
+          quote: '“买完顺手把交易密码忘了，三年后想起来登上去一看，居然跑赢了九成天天盯盘的人。”',
+          tags: ['#股息收租公', '#任尔东西南北风', '#券商最讨厌的客户'],
+          rates: [
+            { k: '持仓定力', v: '★★★★★' },
+            { k: '心态稳度', v: '★★★★★' },
+            { k: '盯盘频率', v: '★☆☆☆☆' },
+            { k: '短线爆发', v: '★★☆☆☆' }
+          ],
+          desc: [
+            '在热火朝天的股市里，你活得像个得道高僧。别人每天为两个点的振幅一惊一乍，你甚至连今天大盘是红是绿都懒得看，只在跌出性价比的时候慢悠悠捡一点筹码，然后继续该上班上班、该睡觉睡觉。',
+            '你不奢望一夜暴富，只相信均值回归与时间的复利。券商经纪人最头疼你这种客户——开户三年，佣金总共没贡献二十块钱。'
+          ],
+          scenes: [
+            '身边朋友天天讨论热点题材，你淡定喝口茶：“哦，我那只票拿了两年半了，今年分红刚到账。”',
+            '暴跌日全群哀嚎，你打开软件看了一眼觉得挺便宜，补了两手又把软件划掉了。',
+            '偶尔唯一拍大腿的瞬间：坐了一轮过山车涨上去没卖，又原封不动坐了回来。'
+          ],
+          ally: { name: '研报控', code: 'SH·888006', txt: '你们一个挖护城河、一个坐得住冷板凳，凑在一起就是长线价值双剑合璧。' },
+          trap: { name: '打板侠', code: 'SH·888001', txt: 'ta嫌你一年赚得不够塞牙缝，你嫌ta天天上蹿下跳心脏受不了，完全聊不到一个频道。' },
+          tip: '躺平最大的前提是「标的底子真硬」。如果是行业逻辑已经彻底变坏的票，盲目死拿就容易从价值投资变成装死守寡。'
+        },
+        {
+          k: 'zhuangsi',
+          code: 'SH·888003',
+          badge: '被动长线股东',
+          name: '装死党',
+          style: '被套卧倒 · 眼不见为净',
+          color: '#22B36B',
+          atk: 46, res: 30, spd: 18, emo: 76,
+          quote: '“只要我不打开交易软件，浮亏就不算真亏；本来只想做个T，硬生生熬成了长期股东。”',
+          tags: ['#物理防御大师', '#回本就卖立flag', '#卸载App保平安'],
+          rates: [
+            { k: '抗套耐力', v: '★★★★★' },
+            { k: '自我安慰', v: '★★★★★' },
+            { k: '止损果断', v: '★☆☆☆☆' },
+            { k: '解套执念', v: '★★★★★' }
+          ],
+          desc: [
+            '你原本也是奔着短线快钱进场的，奈何每次买完遇到回调，跌 5% 舍不得割，跌 15% 下不去手，跌到 30% 干脆心一横开启「鸵鸟防御模式」：直接把软件塞进手机最偏僻的文件夹，眼不见心不烦。',
+            '你用最佛系的姿态掩盖最痛的账面，心里只有一个朴素的愿望：“哪怕再给我一次回本的机会，我发誓一秒钟都不多留！”（虽然真回本那天往往又觉得还能涨。）'
+          ],
+          scenes: [
+            '行情好的时候每天打开账户八遍，一旦开始连跌，连续两个月假装手机里没装过这个 App。',
+            '朋友问你股票怎么样了，你云淡风轻：“放着呢，当留给以后嫁妆/养老了。”',
+            '好不容易苦熬一年终于解套，刚激动地清仓卖掉，下周它直接开启主升浪连拉大阳线。'
+          ],
+          ally: { name: '撒网派', code: 'SH·888004', txt: 'ta好歹东方不亮西方亮，能分你一点红盘截图缓解你的绿光焦虑。' },
+          trap: { name: '抄作业', code: 'SH·888008', txt: '一个负责高位抄来毒作业，一个负责接盘后死扛到底，堪称深套流水线。' },
+          tip: '装死虽然能保住一时的心情，但救不了资金效率。买进前先想好“跌破哪里说明我看错了”，小错认输才不会被大坑困住几年。'
+        },
+        {
+          k: 'sawang',
+          code: 'SH·888004',
+          badge: '野生ETF基金经理',
+          name: '撒网派',
+          style: '百股齐放 · 雨露均沾',
+          color: '#3B8EEA',
+          atk: 16, res: 54, spd: 46, emo: 38,
+          quote: '“三万本金买出二十八只票，每天打开持仓红红绿绿像逛早市，一个人活成了沪深300。”',
+          tags: ['#自建宽基指数', '#每只买一手尝鲜', '#绝不把鸡蛋放一筐'],
+          rates: [
+            { k: '分散抗震', v: '★★★★★' },
+            { k: '猎奇广度', v: '★★★★★' },
+            { k: '单票暴击', v: '★☆☆☆☆' },
+            { k: '翻牌纠结', v: '★★★★☆' }
+          ],
+          desc: [
+            '你对市场充满了博爱的探索欲：消费想配一点，科技怕踏空也买一手，医药跌多了捡两百股，连冷门板块都要留个观察仓。你的持仓列表长得一屏根本截不完，每天必有一两只大涨哄你开心，也必有一两只大跌扯平收益。',
+            '大盘暴跌时你稳如泰山，大盘暴涨时你也精准完美地复刻了指数涨幅——忙活大半年一看总收益，跟买余额宝差不了多少，但情绪体验极其丰富。'
+          ],
+          scenes: [
+            '不管群里聊什么热门题材，你都能一拍大腿：“巧了！这板块我也有两百股观察仓！”',
+            '抓到一只翻倍牛股激动坏了，点开详情一看：当时只试探性买了一手，净赚顿火锅钱。',
+            '每次下决心清理杂毛票集中仓位，清完三只又忍不住新加了五只进自选。'
+          ],
+          ally: { name: '落袋党', code: 'SH·888007', txt: '你们都信奉稳字当头，每天互相晒几十块钱的小红包，快乐简单又纯粹。' },
+          trap: { name: '梭哈王', code: 'SH·888005', txt: 'ta看你的持仓像看超市小票，你看ta的满仓单吊像看高空走钢丝，互相血压升高。' },
+          tip: '适度分散（3～5只不同方向）叫风控，买成二十多只杂货铺就叫精力失焦了。试着把最看懂的票留下来，砍掉凑热闹的边角料。'
+        },
+        {
+          k: 'suoha',
+          code: 'SH·888005',
+          badge: '重仓猛士',
+          name: '梭哈王',
+          style: '满仓单吊 · 气势拉满',
+          color: '#F03E3E',
+          atk: 96, res: 46, spd: 68, emo: 86,
+          quote: '“分仓是留给没信心的人的，看准了直接一把推满——不是账户翻倍，就是关灯吃面。”',
+          tags: ['#永远满仓热泪盈眶', '#空仓比亏钱难受', '#肾上腺素流派'],
+          rates: [
+            { k: '进攻火力', v: '★★★★★' },
+            { k: '胆魄指数', v: '★★★★★' },
+            { k: '防守留白', v: '★☆☆☆☆' },
+            { k: '刺激程度', v: '★★★★★' }
+          ],
+          desc: [
+            '在你的字典里从来没有“一成仓试水”这回事——既然看好，为什么不满上？账户里哪怕剩五百块可用资金，你都得凑一手低价股把它填满才睡得着。你追求的就是重仓押中主升浪时那种势如破竹的快感。',
+            '顺风局里你是朋友圈最耀眼的股神；可一旦遇上黑天鹅或判断失误，没有任何后手余地的满仓回撤也足够让你喝一壶狠的。'
+          ],
+          scenes: [
+            '刚发誓“这次清仓休息半个月”，结果空仓还没熬过第二天上午十点，又满上了。',
+            '看中一只票三分钟内直接全仓干进去，买完才慢悠悠打开资料看这家公司到底是干嘛的。',
+            '账面浮盈时已经在看车看表算复利，三天后倒亏回去又默默点起了拼好饭。'
+          ],
+          ally: { name: '落袋党', code: 'SH·888007', txt: '你需要一个在旁边拽着你衣角喊“差不多收手吧”的刹车片，能帮你保住大半胜利果实。' },
+          trap: { name: '打板侠', code: 'SH·888001', txt: '满仓叠加上高频打板，波动率直接突破大气层，心脏不够大真玩不起。' },
+          tip: '盈亏同源是市场最冷酷的铁律。哪怕九次满仓大赚，只要一次极端行情没留退路就可能归零——永远给账户留二三成呼吸余地。'
+        },
+        {
+          k: 'yanbao',
+          code: 'SH·888006',
+          badge: '硬核基本面派',
+          name: '研报控',
+          style: '逻辑拆解 · 数据考据',
+          color: '#8A63D2',
+          atk: 52, res: 95, spd: 34, emo: 22,
+          quote: '“财报附注翻到第八十页、产能算到小数点后两位，结果一买进去发现市场在炒谐音梗。”',
+          tags: ['#人形Wind终端', '#无逻辑不下嘴', '#常被情绪票气笑'],
+          rates: [
+            { k: '研究功底', v: '★★★★★' },
+            { k: '独立判断', v: '★★★★★' },
+            { k: '盲目跟风', v: '★☆☆☆☆' },
+            { k: '被市场气笑', v: '★★★★☆' }
+          ],
+          desc: [
+            '你是股民群体里罕见的硬核技术流：买票前必查营收增速、毛利率、现金流和机构持仓，连高管履历和行业研报都要扒拉三遍。没想通底层逻辑的票，哪怕涨上天你也绝不凑热闹去接最后一棒。',
+            '你的功底让你成功避开了绝大多数财务暴雷坑；但偶尔最让你破防的是——你精挑细选的绩优好股纹丝不动，隔壁亏损股却因为名字吉利连拉五个涨停。'
+          ],
+          scenes: [
+            '周末别人刷短视频，你在家里画思维导图算明年估值PE合不合理。',
+            '看到群友凭感觉乱买垃圾股居然赚了大钱，嘴上不说，心里暗暗陷入哲学沉思。',
+            '有时候对自己的逻辑过于自信，明明市场趋势已经走坏了，还在硬扛着跟市场讲道理。'
+          ],
+          ally: { name: '躺平派', code: 'SH·888002', txt: '你负责精准选出好苗子，ta教你用耐心等待市场定价纠偏，绝配。' },
+          trap: { name: '抄作业', code: 'SH·888008', txt: '你辛辛苦苦讲了半小时行业逻辑，ta只回一句“别整虚的，直接给代码明天涨不涨”。' },
+          tip: '基本面决定价值底线，但短期价格往往由资金和情绪投票决定。尊重市场当下的水温，别拿正确的长期逻辑去硬刚短期的逆风。'
+        },
+        {
+          k: 'luodai',
+          code: 'SH·888007',
+          badge: '卖飞艺术家',
+          name: '落袋党',
+          style: '见好就收 · 积小胜派',
+          color: '#E67E22',
+          atk: 26, res: 48, spd: 76, emo: 60,
+          quote: '“赚三个点就紧张得手心冒汗赶紧落袋，然后含泪目送它一路翻倍，大腿拍青。”',
+          tags: ['#跑得比兔子还快', '#牛股点火器', '#亏能扛赚不能扛'],
+          rates: [
+            { k: '止盈手速', v: '★★★★★' },
+            { k: '小赚胜率', v: '★★★★☆' },
+            { k: '拿牛格局', v: '★☆☆☆☆' },
+            { k: '卖飞心痛度', v: '★★★★★' }
+          ],
+          desc: [
+            '你深谙“到手的钱才叫钱”，账面只要一翻红、赚够一顿大餐钱，你的手指就会不受控制地悬在卖出键上，生怕下一秒利润回吐变成竹篮打水。在震荡市里，你靠着积少成多往往过得相当滋润。',
+            '但最折磨你的永远不是亏钱，而是「踏空与卖飞」——邪门的是，好多大牛股在你手里磨蹭半个月不涨，你刚赚 4% 清仓下车，它第二天就开始一飞冲天。'
+          ],
+          scenes: [
+            '被套 15% 的时候心如止水稳得很，一旦红了 3% 就坐立不安每隔两分钟看一眼盘。',
+            '卖完一只票必须立刻把它删出自选，否则看着它继续暴涨比自己亏钱还难受十倍。',
+            '十次操作八次都在小赚，结果唯一一次没跑掉的深套把前面八次赚的鸡腿全吐回去了。'
+          ],
+          ally: { name: '梭哈王', code: 'SH·888005', txt: '你的谨慎刚好中和ta的上头，ta的格局也能帮你把大肉多拿两天。' },
+          trap: { name: '装死党', code: 'SH·888003', txt: '赚钱跑得快 + 亏钱死扛不割一旦合体，就会变成经典的“赚小钱亏大钱”。' },
+          tip: '想治“一卖就飞”，不用逼自己全仓死拿，试试「分批止盈法」：到目标先卖一半锁住好心情，剩下一半设好保本线让利润自己飞一会儿。'
+        },
+        {
+          k: 'chaozuoye',
+          code: 'SH·888008',
+          badge: '全网情报员',
+          name: '抄作业',
+          style: '群聊雷达 · 热点跟风',
+          color: '#22B8CF',
+          atk: 60, res: 15, spd: 72, emo: 82,
+          quote: '“我自己没有观点，但我有八个交流群；别人吃肉我刚看见截图，我一冲进去刚好洗碗。”',
+          tags: ['#神秘代码收集者', '#听风就是雨', '#评论区求带选手'],
+          rates: [
+            { k: '消息灵通', v: '★★★★★' },
+            { k: '跟风果断', v: '★★★★★' },
+            { k: '独立定力', v: '★☆☆☆☆' },
+            { k: '玄学信仰', v: '★★★★☆' }
+          ],
+          desc: [
+            '你的手机就是一台全天候运转的消息雷达：微信群、小红书、短视频评论区、朋友饭局小道消息，到处都有你的眼线。你自己懒得啃枯燥的财报，最喜欢简单直接的一句“发个代码，跟一手”。',
+            '行情风口刚起时，你敏锐的跟风嗅觉偶尔真能蹭上顺风车；但麻烦在于——借来的作业只写了“怎么买”，等跌下来群里没人吭声的时候，你完全不知道该走还是该留。'
+          ],
+          scenes: [
+            '群里有人甩出一张大赚截图，你三秒钟内已经在搜索框敲好了前四位代码。',
+            '同时关注了五个风格相反的博主，一个喊满仓牛回、一个喊连夜快跑，把你整不会了。',
+            '自己研究半天不敢买，结果听理发店小哥随口提了一嘴，当场激情下单。'
+          ],
+          ally: { name: '研报控', code: 'SH·888006', txt: '抱紧身边真正懂研究、还不藏私的老司机大腿，至少不会抄到暴雷退市作业。' },
+          trap: { name: '装死党', code: 'SH·888003', txt: '听说来的消息票一旦套住直接装死，最容易在山顶站岗吹冷风。' },
+          tip: '当一个“绝密好消息”连买菜阿姨和短视频评论区都知道的时候，往往已经是席散买单的时刻了。自己能看懂的钱，拿在手里才踏实。'
+        }
+      ];
+
+      // 隐藏稀有款：天选韭菜
+      var HIDDEN_JIUCAI = {
+        k: 'jiucai',
+        isRare: true,
+        code: 'ST·000000',
+        badge: 'SSR 隐藏稀有股格',
+        name: '天选韭菜',
+        style: '反向明灯 · 凭实力左右挨巴掌',
+        color: '#20C997',
+        atk: 72, res: 24, spd: 74, emo: 92,
+        quote: '“一买就跳水，一割就起飞，空仓它暴涨，满仓它回调——主力仿佛在我手机上装了摄像头！”',
+        tags: ['#人形反向指标', '#追涨杀跌集大成者', '#凭实力亏掉牛市赚的钱'],
+        rates: [
+          { k: '反向精准度', v: '★★★★★' },
+          { k: '情绪戏份', v: '★★★★★' },
+          { k: '抗揍恢复力', v: '★★★★★' },
+          { k: '玄学体质', v: '★★★★★' }
+        ],
+        desc: [
+          '恭喜你触发了全站触发率极低的隐藏款！你的答题轨迹完美集齐了「高位按捺不住冲进去 + 赚点蚊子肉就慌忙跑路 + 一旦深套又死扛装死 + 实在熬不住割在地板上」四大名著级动作。',
+          '虽然战绩时常让你怀疑人生，但你身上有着股民最可爱的乐观生命力：周五下午发誓销户退圈，周日晚上看到利好消息又开始摩拳擦掌准备周一再战！'
+        ],
+        scenes: [
+          '看准一只票犹豫五天不敢买，看着它天天涨终于第6天咬牙冲进去，当天精准喜提阶段最高点。',
+          '赚两百块开心得像股神附体，亏两千块自动切换成长期价值投资者。',
+          '身边朋友纷纷表示：“下次你买哪只提前在群里吼一声，我们好精准避雷反买！”'
+        ],
+        ally: { name: '躺平派', code: 'SH·888002', txt: '赶紧让躺平派把你的交易按钮焊死，少折腾一半操作，你的收益率立马原地起飞。' },
+        trap: { name: '抄作业', code: 'SH·888008', txt: '你们俩凑一块儿互相递消息，能把震荡市玩成双人跳水锦标赛。' },
+        tip: '破除“监控魔咒”其实只需要反着自己的情绪来一次：全网狂热想冲的时候强迫自己等三天，全网绝望想割肉的时候关掉手机睡一觉。'
+      };
+
+      var TYPE_MAP = { jiucai: HIDDEN_JIUCAI };
+      TYPES.forEach(function (t, i) {
+        t.order = i;
+        TYPE_MAP[t.k] = t;
+      });
+
+      // 18 道真实盘面情境题（jc: 矛盾韭菜特征分）
+      var QUESTIONS = [
+        {
+          q: '早上 9:15 集合竞价刚开始，你通常处于什么状态？',
+          opts: [
+            { t: '准时打开涨幅榜和自选股，盯着竞价红绿柱随时准备挂单出击', w: { daban: 4, suoha: 1 } },
+            { t: '还在睡梦中或刷牙通勤，反正9:20前都是假挂单，开盘半小时再看', w: { yanbao: 3, sawang: 2 } },
+            { t: '早就忘了今天周几开不开盘，几个月都不一定登一次软件', w: { tangping: 4, zhuangsi: 2 } },
+            { t: '先点开交流群看看大神们今天早上都在喊什么热门方向', w: { chaozuoye: 4 } }
+          ]
+        },
+        {
+          q: '上午刚买进一只看好的票，到下午收盘倒亏了 -5%，你的第一反应是？',
+          opts: [
+            { t: '短线预期走坏了，第二天早盘不反包直接按纪律砍掉换票', w: { daban: 3, luodai: 2 } },
+            { t: '只要基本面逻辑没变，跌下来正好分批逢低补一点', w: { yanbao: 3, tangping: 2 } },
+            { t: '心里咯噔一下，默默关掉软件不看了，等哪天涨回来再说', w: { zhuangsi: 4 }, jc: 1 },
+            { t: '不服气！直接把剩下的钱全补进去摊薄成本，跟主力硬刚到底', w: { suoha: 4 }, jc: 1 }
+          ]
+        },
+        {
+          q: '反过来：买进的一只票两天顺顺利利涨了 +6%，这时候你会？',
+          opts: [
+            { t: '手心已经开始冒汗了，赶紧先落袋为安，赚到兜里的才叫钱', w: { luodai: 4 }, jc: 1 },
+            { t: '才 6% 塞牙缝都不够！势头这么猛，继续格局甚至顺势加仓猛干', w: { suoha: 3, daban: 2 } },
+            { t: '离我算的目标估值还早着呢，不动如山继续拿着吃波段', w: { tangping: 3, yanbao: 3 } },
+            { t: '去群里搜搜别人怎么看，有人喊见顶我就跑，有人喊翻倍我就留', w: { chaozuoye: 4 }, jc: 1 }
+          ]
+        },
+        {
+          q: '打开你的持仓界面，平时里面大概躺着几只股票/基金？',
+          opts: [
+            { t: '就 1～2 只！看准了集中火力重拳出击，绝不分散兵力', w: { suoha: 4, daban: 1 } },
+            { t: '3～5 只左右，核心仓位配好，进可攻退可守', w: { yanbao: 3, tangping: 2 } },
+            { t: '10 只往上！科技消费医药红利全雨露均沾，划两屏都截不完', w: { sawang: 5 } },
+            { t: '有几只深套两年的陈年老票垫底装死，剩点零钱在外面瞎折腾', w: { zhuangsi: 3, luodai: 2 }, jc: 1 }
+          ]
+        },
+        {
+          q: '微信群或评论区突然有人神神秘秘发了一串代码说“内部大消息，速上”，你会？',
+          opts: [
+            { t: '先冲一手跟上再说！万一真是大妖股，晚两分钟封板买不进了', w: { chaozuoye: 4, daban: 1 }, jc: 1 },
+            { t: '先加进自选或者买两百股小小参与一下，亏也亏不到哪去', w: { sawang: 3, chaozuoye: 2 } },
+            { t: '立刻去翻这公司财报、主营业务和K线位置，看不明白绝不下嘴', w: { yanbao: 4 } },
+            { t: '内心毫无波澜甚至想笑，这种消息传到我耳朵里大概率是找人接盘', w: { tangping: 4 } }
+          ]
+        },
+        {
+          q: '如果手头有一只票不知不觉已经被深套了 -30%，你通常会怎么处理？',
+          opts: [
+            { t: '我的字典里压根没有 -30%，早在跌破 -8% 的时候就已经割肉走人了', w: { daban: 3, luodai: 3 } },
+            { t: '彻底躺平装死！反正不卖就不算实亏，留着跟它耗到下轮牛市', w: { zhuangsi: 5 }, jc: 1 },
+            { t: '重新审视公司有没有烂掉，如果只是错杀就留着，逻辑坏了再痛也砍', w: { yanbao: 4 } },
+            { t: '每天打开骂两句，实在跌到崩溃那天含泪割肉（然后看着它探底回升）', w: { chaozuoye: 2, zhuangsi: 2 }, jc: 2 }
+          ]
+        },
+        {
+          q: '你平时决定买一只票，最核心的拍板理由往往是？',
+          opts: [
+            { t: '业绩增速稳、估值低或者股息率高，算过赔率心里有底', w: { yanbao: 4, tangping: 2 } },
+            { t: '风口最热、成交量爆表、图形突破，资金都在往里冲', w: { daban: 4, suoha: 1 } },
+            { t: '信得过的朋友/大V强烈推荐，或者名字代码看着特别吉利顺眼', w: { chaozuoye: 4 }, jc: 1 },
+            { t: '跌多了看着便宜，每个顺眼的行业龙头都挑一点铺开买', w: { sawang: 4 } }
+          ]
+        },
+        {
+          q: '当你卖掉一只赚了 4% 的股票，结果接下来一周它连拉三个涨停板：',
+          opts: [
+            { t: '心如刀割拍断大腿！越看越气，甚至脑子一热在更高位又追了回来', w: { luodai: 3, daban: 2 }, jc: 2 },
+            { t: '卖飞是我的日常保留节目，赶紧删出自选眼不见为净，找下一只', w: { luodai: 4 } },
+            { t: '我很少这么早卖，一般要么拿到逻辑兑现，要么坐完过山车也不撒手', w: { tangping: 4 } },
+            { t: '还好我当时只卖了一半，底仓还留着百来股继续蹭点汤喝', w: { sawang: 3, yanbao: 1 } }
+          ]
+        },
+        {
+          q: '关于「空仓等待机会」这件事，你的真实极限是多久？',
+          opts: [
+            { t: '不超过半天！账户里有闲钱就像蚂蚁在爬，下午两点半前必买进去', w: { suoha: 4, daban: 2 }, jc: 1 },
+            { t: '随时有底仓铺着，从来不完全空仓，也从来不单票梭哈', w: { sawang: 3, tangping: 2 } },
+            { t: '行情看不懂的时候空仓一两个月都行，没确定性机会绝不硬做', w: { yanbao: 3, luodai: 2 } },
+            { t: '我想空仓也没法空啊，满手都是前两年留下的老股东纪念品', w: { zhuangsi: 4 } }
+          ]
+        },
+        {
+          q: '周末休市不开盘的两天，你一般会干嘛？',
+          opts: [
+            { t: '浑身不得劲，刷遍各大财经号和群消息，预判周一哪个题材要爆', w: { daban: 3, chaozuoye: 3 } },
+            { t: '安安静静翻几份财报和行业数据，更新一下自己的观察股票池', w: { yanbao: 4 } },
+            { t: '终于不用看绿油油的数字了！彻底把股票抛在脑后愉快度周末', w: { zhuangsi: 3, luodai: 2 } },
+            { t: '休不休市对我生活毫无影响，平时工作日我也照样不看盘', w: { tangping: 4 } }
+          ]
+        },
+        {
+          q: '突然遇到全市场普涨的大牛市行情，身边人都在晒收益，你会？',
+          opts: [
+            { t: '肾上腺素飙升！把压箱底的私房钱全搬进来满仓猛干弹性最大的票', w: { suoha: 4, daban: 2 }, jc: 1 },
+            { t: '太好了！我铺的二十多只票终于全线飘红，稳稳跟着喝大汤', w: { sawang: 4 } },
+            { t: '激动地天天看距离回本还差百分之几，一解套立马清仓溜之大吉', w: { zhuangsi: 3, luodai: 3 }, jc: 1 },
+            { t: '越热闹越警惕，趁着人声鼎沸把估值涨泡沫的仓位分批兑现', w: { yanbao: 3, tangping: 2 } }
+          ]
+        },
+        {
+          q: '遇到全市场泥沙俱下的大跌日，满屏飘绿的时候，你的真实状态是？',
+          opts: [
+            { t: '直接锁屏退出软件！今天谁跟我提股票我跟谁急', w: { zhuangsi: 4 } },
+            { t: '手起刀落先把破位的砍了避险，保住本金等企稳再接回来', w: { luodai: 3, daban: 2 } },
+            { t: '跌红了眼反而激发斗志，重仓杀进去博一个绝地大长腿反弹', w: { suoha: 4 }, jc: 1 },
+            { t: '翻翻收藏夹里平时嫌贵的好公司，看哪只终于跌到了舒服的击球区', w: { tangping: 3, yanbao: 3 } }
+          ]
+        },
+        {
+          q: '如果现在给你 10 万块闲钱建仓，你最自然的仓位分配法是？',
+          opts: [
+            { t: '直接 10 万一把怼进最看好的那 1 只票里，要赢就赢大的', w: { suoha: 5 } },
+            { t: '分成 10～15 份，每个看好的板块各买几千块，主打稳健不踏空', w: { sawang: 5 } },
+            { t: '挑 2～3 只研究透的票分批买，留两万现金防备极端行情补仓', w: { yanbao: 3, tangping: 2 } },
+            { t: '先拿三万跟着群里热点玩短线，结果套住了再把剩下七万补成重仓', w: { chaozuoye: 3, zhuangsi: 2 }, jc: 2 }
+          ]
+        },
+        {
+          q: '回顾你过去最惨痛的一次亏钱经历，罪魁祸首通常是？',
+          opts: [
+            { t: '高位听风就是雨冲进去接盘，山顶站岗吹冷风', w: { chaozuoye: 3, daban: 2 }, jc: 1 },
+            { t: '在单只票上仓位押得太重，一个利空直接把半年利润全干没了', w: { suoha: 4 } },
+            { t: '明明一开始只亏三五个点，死活不肯认错止损，最后拖成了深套腰斩', w: { zhuangsi: 4 }, jc: 1 },
+            { t: '其实没怎么大亏过，就是每次大牛股都在起飞前被我赚俩小钱卖飞了', w: { luodai: 4 } }
+          ]
+        },
+        {
+          q: '看到财报季密密麻麻几十页的年报/季报 PDF，你的真实反应是？',
+          opts: [
+            { t: '直接翻核心财务指标、扣非净利润和现金流，挑重点啃得津津有味', w: { yanbao: 5 } },
+            { t: '太长不看！直接搜别人总结好的三句话省流版，或者看明天高开低开', w: { chaozuoye: 3, daban: 2 } },
+            { t: '只扫一眼今年分红派息多少钱、大股东有没有减持就够了', w: { tangping: 4 } },
+            { t: '持仓票太多了根本看不过来，随缘开盲盒，不暴雷就行', w: { sawang: 4 } }
+          ]
+        },
+        {
+          q: '朋友聚餐聊起股票，你在饭桌上的角色通常是？',
+          opts: [
+            { t: '掏出手机竖着耳朵记笔记：“快说说代码多少？周一还能进吗？”', w: { chaozuoye: 4 } },
+            { t: '滔滔不绝分析宏观周期、行业壁垒和估值逻辑的气氛担当', w: { yanbao: 4 } },
+            { t: '摆摆手苦笑：“别提了，还在里面躺着等解套呢，喝酒喝酒！”', w: { zhuangsi: 4 } },
+            { t: '专讲惊心动魄的传奇故事：“上周那只连板妖股我抓到了，可惜卖早了！”', w: { daban: 3, luodai: 2 } }
+          ]
+        },
+        {
+          q: '在盘面交易里，有没有哪件「玄学小习惯」你其实偷偷干过？',
+          opts: [
+            { t: '盈利绝对不能截图发朋友圈，每次一得瑟截图，第二天必大跌！', w: { suoha: 2, daban: 2 }, jc: 1 },
+            { t: '买之前看一眼代码数字顺不顺、名字带不带东方/玄学祥瑞', w: { chaozuoye: 3, sawang: 2 }, jc: 1 },
+            { t: '故意把软件图标藏起来不看，坚信“只要我不盯盘它就会偷偷涨”', w: { zhuangsi: 3, luodai: 2 } },
+            { t: '完全不信玄学，涨跌全是筹码供需与企业基本面的客观结果', w: { yanbao: 3, tangping: 3 } }
+          ]
+        },
+        {
+          q: '最后一题：如果用一句话总结你炒股至今最大的感悟，最贴切的是？',
+          opts: [
+            { t: '风浪越大鱼越贵，人生难得几回搏，干就完了！', w: { suoha: 3, daban: 3 } },
+            { t: '慢就是快，少折腾、拿住好资产比什么花哨技术都管用', w: { tangping: 4, yanbao: 2 } },
+            { t: '不求暴富，每天赚点买菜奶茶钱、别让我深套就已经很知足了', w: { luodai: 3, sawang: 3 } },
+            { t: '股市专治各种不服——我现在唯一的梦想就是先把本金拿回来！', w: { zhuangsi: 3, chaozuoye: 2 }, jc: 2 }
+          ]
+        }
+      ];
+
+      var LETTERS = ['A', 'B', 'C', 'D'];
+      var curIdx = 0;
+      var answers = new Array(QUESTIONS.length).fill(null);
+      var currentResult = null;
+      var toastTimer = null;
+
+      var topCountEl = document.getElementById('topCount');
+      var modeBtnEl = document.getElementById('modeBtn');
+      var dimListEl = document.getElementById('dimList');
+      var introHistEl = document.getElementById('introHist');
+      var pbarEl = document.getElementById('pbar');
+      var ppctEl = document.getElementById('ppct');
+      var qnumEl = document.getElementById('qnum');
+      var qtextEl = document.getElementById('qtext');
+      var optsEl = document.getElementById('opts');
+      var prevBtn = document.getElementById('prevBtn');
+      var nextBtn = document.getElementById('nextBtn');
+      var resNavEl = document.getElementById('resNav');
+      var dimModalEl = document.getElementById('dimModal');
+      var toastEl = document.getElementById('toast');
+
+      function applyColorMode(isLight) {
+        document.body.classList.toggle('light-mode', isLight);
+        modeBtnEl.textContent = isLight ? '☾ 暗夜盘' : '☀ 浅色盘';
+        try { localStorage.setItem(THEME_KEY, isLight ? '1' : '0'); } catch (e) {}
+      }
+
+      modeBtnEl.addEventListener('click', function () {
+        applyColorMode(!document.body.classList.contains('light-mode'));
+      });
+
+      try {
+        if (localStorage.getItem(THEME_KEY) === '1') applyColorMode(true);
+      } catch (e) {}
+
+      function hexToRgb(hex) {
+        var c = hex.replace('#', '');
+        return [
+          parseInt(c.substring(0, 2), 16),
+          parseInt(c.substring(2, 4), 16),
+          parseInt(c.substring(4, 6), 16)
+        ];
+      }
+
+      function setAccent(color) {
+        var rgb = hexToRgb(color);
+        document.documentElement.style.setProperty('--accent', color);
+        document.documentElement.style.setProperty('--accent-soft', 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',0.14)');
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2000);
+      }
+
+      function loadHistory() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveHistory(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 50)));
+        } catch (e) {}
+      }
+
+      function formatTime(ts) {
+        var d = new Date(ts);
+        var mm = String(d.getMonth() + 1).padStart(2, '0');
+        var dd = String(d.getDate()).padStart(2, '0');
+        var hh = String(d.getHours()).padStart(2, '0');
+        var mi = String(d.getMinutes()).padStart(2, '0');
+        return mm + '/' + dd + ' ' + hh + ':' + mi;
+      }
+
+      function showScreen(id) {
+        var screens = document.querySelectorAll('.screen');
+        for (var i = 0; i < screens.length; i++) {
+          screens[i].classList.toggle('on', screens[i].id === id);
+        }
+        window.scrollTo(0, 0);
+      }
+
+      function renderIntroHist() {
+        var list = loadHistory();
+        if (list.length > 0) {
+          introHistEl.innerHTML = '<button class="linkbtn" id="introHistLink" type="button">查看历史交割单（' + list.length + ' 笔）</button>';
+          document.getElementById('introHistLink').addEventListener('click', openHistoryScreen);
+        } else {
+          introHistEl.innerHTML = '';
+        }
+      }
+
+      function openIntroScreen() {
+        setAccent('#E84A4A');
+        topCountEl.textContent = '18 题';
+        renderIntroHist();
+        showScreen('screen-intro');
+      }
+
+      function openDimModal(t) {
+        document.getElementById('dimCode').textContent = t.code + ' · ' + t.badge;
+        var nm = document.getElementById('dimName');
+        nm.textContent = t.name;
+        nm.style.color = t.color;
+        document.getElementById('dimStyle').textContent = t.style;
+        document.getElementById('dimQuote').textContent = t.quote;
+        document.getElementById('dimDesc').textContent = t.desc[0];
+        dimModalEl.classList.add('on');
+        dimModalEl.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeDimModal() {
+        dimModalEl.classList.remove('on');
+        dimModalEl.setAttribute('aria-hidden', 'true');
+      }
+
+      function renderCoverDims() {
+        var html = '';
+        TYPES.forEach(function (t, idx) {
+          var rgb = hexToRgb(t.color);
+          var bgSoft = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',0.15)';
+          html += '<button class="stock-chip" type="button" data-idx="' + idx + '">' +
+            '<div class="sc-top">' +
+              '<span class="sc-name">' + t.name + '</span>' +
+              '<span class="sc-tag" style="color:' + t.color + ';background:' + bgSoft + '">详情</span>' +
+            '</div>' +
+            '<div class="sc-code mono">' + t.code + '</div>' +
+            '<div class="sc-sub">' + t.style + '</div>' +
+          '</button>';
+        });
+        dimListEl.innerHTML = html;
+        var chips = dimListEl.querySelectorAll('.stock-chip');
+        for (var i = 0; i < chips.length; i++) {
+          chips[i].addEventListener('click', function () {
+            openDimModal(TYPES[Number(this.getAttribute('data-idx'))]);
+          });
+        }
+      }
+
+      function updateProgress() {
+        var answered = 0;
+        for (var i = 0; i < answers.length; i++) {
+          if (answers[i] !== null) answered++;
+        }
+        var pct = Math.round((answered / QUESTIONS.length) * 100);
+        pbarEl.style.width = pct + '%';
+        ppctEl.textContent = pct + '%';
+      }
+
+      function renderQuestion() {
+        var item = QUESTIONS[curIdx];
+        topCountEl.textContent = (curIdx + 1) + ' / ' + QUESTIONS.length;
+        qnumEl.textContent = 'TRADE ' + String(curIdx + 1).padStart(2, '0') + ' / ' + QUESTIONS.length;
+        qtextEl.textContent = item.q;
+
+        var html = '';
+        for (var i = 0; i < item.opts.length; i++) {
+          var isOn = answers[curIdx] === i;
+          html += '<button class="opt' + (isOn ? ' on' : '') + '" type="button" data-opt="' + i + '">' +
+            '<span class="idx mono">' + LETTERS[i] + '</span>' +
+            '<span>' + item.opts[i].t + '</span>' +
+          '</button>';
+        }
+        optsEl.innerHTML = html;
+
+        var optBtns = optsEl.querySelectorAll('.opt');
+        for (var j = 0; j < optBtns.length; j++) {
+          optBtns[j].addEventListener('click', function () {
+            var chosen = Number(this.getAttribute('data-opt'));
+            answers[curIdx] = chosen;
+            for (var m = 0; m < optBtns.length; m++) {
+              optBtns[m].classList.toggle('on', m === chosen);
+            }
+            nextBtn.disabled = false;
+            updateProgress();
+          });
+        }
+
+        prevBtn.disabled = curIdx === 0;
+        nextBtn.disabled = answers[curIdx] === null;
+        nextBtn.textContent = curIdx === QUESTIONS.length - 1 ? '收盘看报告' : '下一题';
+        updateProgress();
+      }
+
+      function startNewQuiz() {
+        answers = new Array(QUESTIONS.length).fill(null);
+        curIdx = 0;
+        setAccent('#E84A4A');
+        showScreen('screen-quiz');
+        renderQuestion();
+      }
+
+      function computeResult() {
+        var scores = {};
+        TYPES.forEach(function (t) { scores[t.k] = 0; });
+        var jcScore = 0;
+
+        for (var i = 0; i < QUESTIONS.length; i++) {
+          var ans = answers[i];
+          if (ans === null) continue;
+          var opt = QUESTIONS[i].opts[ans];
+          var w = opt.w || {};
+          for (var k in w) {
+            if (Object.prototype.hasOwnProperty.call(w, k)) {
+              scores[k] += w[k];
+            }
+          }
+          if (opt.jc) jcScore += opt.jc;
+        }
+
+        var total = 0;
+        TYPES.forEach(function (t) { total += scores[t.k]; });
+
+        var pcts = {};
+        if (total <= 0) {
+          TYPES.forEach(function (t, idx) { pcts[t.k] = idx < 4 ? 13 : 12; });
+        } else {
+          var raw = {};
+          var sumFloor = 0;
+          TYPES.forEach(function (t) {
+            raw[t.k] = (scores[t.k] * 100) / total;
+            pcts[t.k] = Math.floor(raw[t.k]);
+            sumFloor += pcts[t.k];
+          });
+          var rem = 100 - sumFloor;
+          var byRem = TYPES.slice().sort(function (a, b) {
+            var ra = raw[a.k] - pcts[a.k];
+            var rb = raw[b.k] - pcts[b.k];
+            if (Math.abs(rb - ra) > 1e-9) return rb - ra;
+            if (scores[b.k] !== scores[a.k]) return scores[b.k] - scores[a.k];
+            return a.order - b.order;
+          });
+          for (var r = 0; r < rem; r++) {
+            pcts[byRem[r].k] += 1;
+          }
+        }
+
+        var atkSum = 0, resSum = 0, spdSum = 0, emoSum = 0;
+        TYPES.forEach(function (t) {
+          atkSum += pcts[t.k] * t.atk;
+          resSum += pcts[t.k] * t.res;
+          spdSum += pcts[t.k] * t.spd;
+          emoSum += pcts[t.k] * t.emo;
+        });
+        var clamp = function (v) { return Math.max(8, Math.min(94, Math.round(v / 100))); };
+        var atk = clamp(atkSum);
+        var resV = clamp(resSum);
+        var spd = clamp(spdSum);
+        var emo = clamp(emoSum);
+
+        var ranked = TYPES.map(function (t) {
+          return { k: t.k, pct: pcts[t.k], score: scores[t.k], order: t.order };
+        }).sort(function (a, b) {
+          if (b.pct !== a.pct) return b.pct - a.pct;
+          if (b.score !== a.score) return b.score - a.score;
+          return a.order - b.order;
+        });
+
+        // 隐藏款触发条件：矛盾韭菜分 >= 10，且各流派分散（无单一门派超过 28%）
+        var triggerHidden = (jcScore >= 10 && ranked[0].pct <= 28);
+
+        return {
+          ts: Date.now(),
+          heroKey: triggerHidden ? 'jiucai' : ranked[0].k,
+          heroPct: triggerHidden ? 99 : ranked[0].pct,
+          atk: atk,
+          res: resV,
+          spd: spd,
+          emo: emo,
+          ranked: ranked.map(function (x) { return { k: x.k, pct: x.pct }; })
+        };
+      }
+
+      function buildRadarSvg(atk, resV, spd, emo, color) {
+        // 4 顶点：上=进攻火力(atk), 右=短线换手(spd), 下=研究功底(resV), 左=冷静定力(100-emo)
+        var calm = 100 - emo;
+        var cx = 120, cy = 115, maxR = 76;
+        var pt = function (val, dx, dy) {
+          var ratio = Math.max(0.15, val / 100);
+          return (cx + dx * maxR * ratio).toFixed(1) + ',' + (cy + dy * maxR * ratio).toFixed(1);
+        };
+        var pTop = pt(atk, 0, -1);
+        var pRight = pt(spd, 1, 0);
+        var pBottom = pt(resV, 0, 1);
+        var pLeft = pt(calm, -1, 0);
+        var poly = [pTop, pRight, pBottom, pLeft].join(' ');
+
+        return '<svg viewBox="0 0 240 230" xmlns="http://www.w3.org/2000/svg" aria-label="四维操盘雷达图">' +
+          '<polygon points="120,39 196,115 120,191 44,115" fill="none" stroke="#5A6577" stroke-opacity="0.35" stroke-width="1"/>' +
+          '<polygon points="120,64 171,115 120,166 69,115" fill="none" stroke="#5A6577" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="2,2"/>' +
+          '<polygon points="120,90 145,115 120,140 95,115" fill="none" stroke="#5A6577" stroke-opacity="0.2" stroke-width="1"/>' +
+          '<line x1="120" y1="39" x2="120" y2="191" stroke="#5A6577" stroke-opacity="0.3" stroke-width="1"/>' +
+          '<line x1="44" y1="115" x2="196" y2="115" stroke="#5A6577" stroke-opacity="0.3" stroke-width="1"/>' +
+          '<polygon points="' + poly + '" fill="' + color + '" fill-opacity="0.26" stroke="' + color + '" stroke-width="2.2"/>' +
+          '<circle cx="' + pTop.split(',')[0] + '" cy="' + pTop.split(',')[1] + '" r="3.5" fill="' + color + '"/>' +
+          '<circle cx="' + pRight.split(',')[0] + '" cy="' + pRight.split(',')[1] + '" r="3.5" fill="' + color + '"/>' +
+          '<circle cx="' + pBottom.split(',')[0] + '" cy="' + pBottom.split(',')[1] + '" r="3.5" fill="' + color + '"/>' +
+          '<circle cx="' + pLeft.split(',')[0] + '" cy="' + pLeft.split(',')[1] + '" r="3.5" fill="' + color + '"/>' +
+          '<text x="120" y="25" text-anchor="middle" font-size="10.5" fill="#9AA5B5" font-weight="600">进攻火力 ' + atk + '</text>' +
+          '<text x="204" y="118" text-anchor="start" font-size="10" fill="#9AA5B5" font-weight="600">短线 ' + spd + '</text>' +
+          '<text x="120" y="212" text-anchor="middle" font-size="10.5" fill="#9AA5B5" font-weight="600">研究功底 ' + resV + '</text>' +
+          '<text x="36" y="118" text-anchor="end" font-size="10" fill="#9AA5B5" font-weight="600">定力 ' + calm + '</text>' +
+        '</svg>';
+      }
+
+      function buildAxisBar(title, leftTxt, leftVal, rightTxt, color) {
+        var rightVal = 100 - leftVal;
+        var lWin = leftVal >= rightVal;
+        return '<div class="ax-row">' +
+          '<div class="ax-top">' +
+            '<span class="ax-l' + (lWin ? ' ax-win' : '') + '">' + leftTxt + ' ' + leftVal + '%</span>' +
+            '<span class="ax-mid">' + title + '</span>' +
+            '<span class="ax-r' + (!lWin ? ' ax-win' : '') + '">' + rightVal + '% ' + rightTxt + '</span>' +
+          '</div>' +
+          '<div class="ax-bar">' +
+            '<i style="width:' + leftVal + '%;background:' + (lWin ? color : 'transparent') + '"></i>' +
+            '<i style="width:' + rightVal + '%;background:' + (!lWin ? color : 'transparent') + '"></i>' +
+            '<span class="ax-mark"></span>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function renderResult(res, fromHistory) {
+        currentResult = res;
+        var mainT = TYPE_MAP[res.heroKey] || TYPE_MAP[res.ranked[0].k];
+        var sub1 = TYPE_MAP[res.ranked[0].k === mainT.k ? res.ranked[1].k : res.ranked[0].k];
+        var sub1Pct = res.ranked[0].k === mainT.k ? res.ranked[1].pct : res.ranked[0].pct;
+        var sub2 = TYPE_MAP[res.ranked[0].k === mainT.k ? res.ranked[2].k : res.ranked[1].k];
+        var sub2Pct = res.ranked[0].k === mainT.k ? res.ranked[2].pct : res.ranked[1].pct;
+
+        setAccent(mainT.color);
+        topCountEl.textContent = '收盘战报';
+
+        if (fromHistory) {
+          resNavEl.innerHTML = '<button class="linkbtn" id="backHistBtn" type="button">← 返回历史交割单</button>';
+          document.getElementById('backHistBtn').addEventListener('click', openHistoryScreen);
+        } else {
+          resNavEl.innerHTML = '';
+        }
+
+        var rareHtml = mainT.isRare
+          ? '<div class="rare-banner">🌱 恭喜解锁隐藏稀有股格（全站触发率约 8.8%）</div>'
+          : '';
+
+        var pctDisplay = mainT.isRare ? 'SSR 隐藏款' : ('+' + res.heroPct + '.0%');
+        var pctLabel = mainT.isRare ? '触发矛盾满级彩蛋' : '主导股格浓度';
+
+        var tagsHtml = mainT.tags.map(function (tg) {
+          return '<span class="qc-tag">' + tg + '</span>';
+        }).join('');
+
+        document.getElementById('resHero').innerHTML =
+          rareHtml +
+          '<div class="qc-head">' +
+            '<div class="qc-title-block">' +
+              '<div class="qc-meta mono"><span>' + mainT.code + '</span><span class="qc-badge">' + mainT.badge + '</span><span>@夜航猫</span></div>' +
+              '<h2 class="qc-name" style="color:' + mainT.color + '">' + mainT.name + '</h2>' +
+              '<div class="qc-style">' + mainT.style + '</div>' +
+            '</div>' +
+            '<div class="qc-price-block">' +
+              '<div class="qc-pct mono">' + pctDisplay + '</div>' +
+              '<div class="qc-pct-sub">' + pctLabel + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="qc-slogan">' + mainT.quote + '</div>' +
+          '<div class="qc-tags">' + tagsHtml + '</div>' +
+          '<div class="qc-subline">' +
+            '<span>副股格成分：<b>' + sub1.name + '（' + sub1Pct + '%）</b></span>' +
+            '<span>潜在操作影子：<b>' + sub2.name + '（' + sub2Pct + '%）</b></span>' +
+          '</div>';
+
+        document.getElementById('resRadar').innerHTML =
+          '<div class="radar-wrap">' + buildRadarSvg(res.atk, res.res, res.spd, res.emo, mainT.color) + '</div>' +
+          '<div class="axis-list">' +
+            buildAxisBar('风险胃口', '重仓进攻', res.atk, '分散防守', mainT.color) +
+            buildAxisBar('决策依据', '硬核研究', res.res, '盘感跟风', mainT.color) +
+            buildAxisBar('持仓周期', '短线快刀', res.spd, '长线卧倒', mainT.color) +
+            buildAxisBar('盘中情绪', '上头冲动', res.emo, '冷静执行', mainT.color) +
+          '</div>';
+
+        document.getElementById('resRates').innerHTML = mainT.rates.map(function (r) {
+          return '<div class="rate-cell"><div class="rk">' + r.k + '</div><div class="rv">' + r.v + '</div></div>';
+        }).join('');
+
+        document.getElementById('resDesc').innerHTML = mainT.desc.map(function (p) {
+          return '<p class="desc-p">' + p + '</p>';
+        }).join('');
+
+        document.getElementById('resScenes').innerHTML = mainT.scenes.map(function (s, idx) {
+          return '<div class="scene-item"><span class="scene-tag mono">回放 0' + (idx + 1) + '</span><p>' + s + '</p></div>';
+        }).join('');
+
+        document.getElementById('resDuo').innerHTML =
+          '<div class="duo-card good">' +
+            '<div class="duo-lab">✦ 黄金互补炒股搭子</div>' +
+            '<div class="duo-nm">' + mainT.ally.name + '<span class="mono">' + mainT.ally.code + '</span></div>' +
+            '<p>' + mainT.ally.txt + '</p>' +
+          '</div>' +
+          '<div class="duo-card bad">' +
+            '<div class="duo-lab">⚠️ 互相带沟里组合</div>' +
+            '<div class="duo-nm">' + mainT.trap.name + '<span class="mono">' + mainT.trap.code + '</span></div>' +
+            '<p>' + mainT.trap.txt + '</p>' +
+          '</div>';
+
+        document.getElementById('resTip').innerHTML = '<b>🛡️ 夜航猫风控锦囊：</b>' + mainT.tip;
+
+        var barsHtml = '';
+        res.ranked.forEach(function (it) {
+          var t = TYPE_MAP[it.k];
+          barsHtml +=
+            '<div class="comp-row">' +
+              '<div class="comp-top">' +
+                '<span class="comp-code mono">' + t.code.split('·')[1] + '</span>' +
+                '<span class="comp-nm">' + t.name + '</span>' +
+                '<span class="comp-st">' + t.style + '</span>' +
+                '<span class="comp-v mono">' + it.pct + '%</span>' +
+              '</div>' +
+              '<div class="comp-track"><i style="width:' + it.pct + '%;background:' + t.color + '"></i></div>' +
+              '<div class="comp-more">' + t.quote + '</div>' +
+            '</div>';
+        });
+        var barsEl = document.getElementById('resBars');
+        barsEl.innerHTML = barsHtml;
+        var crows = barsEl.querySelectorAll('.comp-row');
+        for (var c = 0; c < crows.length; c++) {
+          crows[c].addEventListener('click', function () {
+            this.classList.toggle('open');
+          });
+        }
+
+        showScreen('screen-result');
+      }
+
+      function openHistoryScreen() {
+        setAccent('#E84A4A');
+        topCountEl.textContent = '交割单';
+        var list = loadHistory();
+        document.getElementById('hcount').textContent = list.length + ' 笔';
+        var hlistEl = document.getElementById('hlist');
+
+        if (list.length === 0) {
+          hlistEl.innerHTML = '<div class="empty">还没有测评记录，完成一次开盘测试后会自动生成交割单。</div>';
+        } else {
+          var html = '';
+          list.forEach(function (rec, idx) {
+            var d1 = TYPE_MAP[rec.heroKey] || (rec.ranked && rec.ranked[0] && TYPE_MAP[rec.ranked[0].k]);
+            if (!d1) return;
+            var tagTxt = d1.isRare ? 'SSR隐藏款' : (rec.heroPct + '%');
+            html +=
+              '<button class="hitem" data-i="' + idx + '" type="button">' +
+                '<span class="dt mono">' + formatTime(rec.ts) + '</span>' +
+                '<span class="nm" style="color:' + d1.color + '">' + d1.name + '</span>' +
+                '<span style="font-size:12px;color:var(--ink-3)">' + d1.style.split('·')[0].trim() + '</span>' +
+                '<span class="pc mono">' + tagTxt + '</span>' +
+              '</button>';
+          });
+          hlistEl.innerHTML = html || '<div class="empty">暂无记录</div>';
+          var items = hlistEl.querySelectorAll('.hitem');
+          for (var i = 0; i < items.length; i++) {
+            items[i].addEventListener('click', function () {
+              var index = Number(this.getAttribute('data-i'));
+              var targetRec = loadHistory()[index];
+              if (targetRec) renderResult(targetRec, true);
+            });
+          }
+        }
+        showScreen('screen-history');
+      }
+
+      function buildCopyText(res) {
+        var mainT = TYPE_MAP[res.heroKey] || TYPE_MAP[res.ranked[0].k];
+        var sub1 = TYPE_MAP[res.ranked[0].k === mainT.k ? res.ranked[1].k : res.ranked[0].k];
+        var pctStr = mainT.isRare ? 'SSR隐藏款' : (res.heroPct + '%');
+        return [
+          '【股格测试战报｜@夜航猫】',
+          '主导股格：' + mainT.name + '（' + mainT.code + ' · ' + pctStr + '）',
+          '操盘风格：' + mainT.style,
+          '次要成分：' + sub1.name,
+          '盘面评语：' + mainT.quote,
+          '',
+          '四维指标：进攻 ' + res.atk + '%｜研究 ' + res.res + '%｜短线 ' + res.spd + '%｜上头 ' + res.emo + '%',
+          '黄金搭子：' + mainT.ally.name + '　｜　避雷组合：' + mainT.trap.name
+        ].join('\n');
+      }
+
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('股格战报已复制到剪贴板');
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('股格战报已复制到剪贴板');
+        } catch (e) {
+          showToast('复制失败，请直接截图晒单');
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById('startBtn').addEventListener('click', startNewQuiz);
+      prevBtn.addEventListener('click', function () {
+        if (curIdx > 0) {
+          curIdx--;
+          renderQuestion();
+        }
+      });
+      nextBtn.addEventListener('click', function () {
+        if (answers[curIdx] === null) return;
+        if (curIdx < QUESTIONS.length - 1) {
+          curIdx++;
+          renderQuestion();
+        } else {
+          var res = computeResult();
+          var list = loadHistory();
+          list.unshift(res);
+          saveHistory(list);
+          renderResult(res, false);
+        }
+      });
+
+      document.getElementById('histBtn').addEventListener('click', openHistoryScreen);
+      document.getElementById('againBtn').addEventListener('click', openIntroScreen);
+      document.getElementById('copyBtn').addEventListener('click', function () {
+        if (currentResult) copyTextToClipboard(buildCopyText(currentResult));
+      });
+
+      document.getElementById('clearHistBtn').addEventListener('click', function () {
+        if (window.confirm('清空全部历史测评交割单？删除后无法恢复。')) {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          openHistoryScreen();
+          showToast('已清空');
+        }
+      });
+      document.getElementById('newTestBtn').addEventListener('click', startNewQuiz);
+
+      document.getElementById('dimClose').addEventListener('click', closeDimModal);
+      dimModalEl.addEventListener('click', function (ev) {
+        if (ev.target === dimModalEl) closeDimModal();
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && dimModalEl.classList.contains('on')) closeDimModal();
+      });
+
+      renderCoverDims();
+      renderIntroHist();
+    })();
+  </script>
+</body>
+</html>
