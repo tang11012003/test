@@ -179,6 +179,25 @@
     .screen.on{display:block}
     #introHist{margin-top:6px}
     #introHist:empty{display:none}
+    .reward{display:flex;gap:18px;align-items:center;border:1px solid var(--line);background:#FBFAFC;padding:18px;border-radius:3px;margin-top:14px}
+    .reward .qrcell{flex:none;display:flex;flex-direction:column;align-items:center;gap:7px}
+    .reward .qr{width:152px;height:152px;flex:none;background:#fff;border:1px solid var(--line);padding:8px}
+    .reward .qr img{
+      display:block;width:100%;height:100%;object-fit:contain;
+      -webkit-touch-callout:default !important;
+      -webkit-user-select:auto !important;
+      user-select:auto !important;
+      pointer-events:auto !important;
+    }
+    .reward .qrnote{font-size:11.5px;line-height:1.5;color:var(--accent);font-weight:600;margin:0;text-align:center}
+    .reward .qrsave{font-size:11.5px;color:var(--ink-2);text-decoration:none;border:1px solid var(--line);background:#fff;padding:2px 10px;border-radius:999px}
+    .reward .txt{min-width:0;flex:1}
+    .reward .txt .t1{font-size:14.5px;line-height:1.85;color:var(--ink);margin:0 0 8px}
+    .reward .txt .t2{font-size:12.5px;line-height:1.8;color:var(--ink-3);margin:0}
+    @media(max-width:520px){
+      .reward{flex-direction:column;align-items:center;text-align:center;padding:20px 16px}
+      .reward .qr{width:164px;height:164px}
+    }
     @media(max-width:400px){
       .wrap{padding:22px 16px 56px}
       .card{padding:14px}
@@ -247,6 +266,21 @@
         <button class="btn ghost" id="histBtn" type="button">查看过往结果</button>
         <button class="btn ghost" id="againBtn" type="button">重新测一次</button>
         <button class="btn ghost" id="copyBtn" type="button">复制结果文字</button>
+      </div>
+
+      <div class="sec-title"><h3>深夜值班室 · 投喂与许愿</h3><span>NIGHT SHIFT</span></div>
+      <div class="reward">
+        <div class="qrcell">
+          <div class="qr">
+            <img src="../assets/reward-qr.jpg" alt="夜航猫赞赏二维码（长按保存或识别）">
+          </div>
+          <p class="qrnote">长按图片保存或直接识别</p>
+          <a class="qrsave" href="../assets/reward-qr.jpg" download="夜航猫赞赏码.jpg">点击保存图片</a>
+        </div>
+        <div class="txt">
+          <p class="t1">如果这套测试恰好替你说出了某句藏在心里的话，希望它能给你一点点温柔的陪伴。这里所有的测试都会一直免费开放；若你喜欢这次体验，欢迎随心投喂一点猫粮，支持夜航猫继续打磨新题🐈‍⬛</p>
+          <p class="t2">赞赏时可以顺手留言写下「你想测的下一个主题」，每一条我都会认真看并优先安排进更新计划里。随心自愿，测得开心就是最好的支持。</p>
+        </div>
       </div>
     </section>
 

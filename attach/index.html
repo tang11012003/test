@@ -265,7 +265,41 @@
     .arow.open .arow-more{display:block}
 
     .disclaimer{font-size:12px;line-height:1.8;color:var(--ink-3);margin:16px 2px 0;text-align:center}
-    .endfoot{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+    .endfoot{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px;margin-bottom:22px}
+
+    /* 赞赏投喂卡（针对手机长按保存/识别专门优化） */
+    .tip-card{
+      background:linear-gradient(180deg, #FFFFFF 0%, var(--surface-2) 100%);
+      border:1px solid var(--line);border-radius:14px;padding:22px;
+      display:flex;gap:20px;align-items:center;box-shadow:0 4px 18px rgba(20,28,38,.03);
+    }
+    .tip-qr-col{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px}
+    .tip-qr-box{
+      width:154px;height:154px;background:#fff;border:1px solid var(--line);
+      border-radius:12px;padding:8px;box-shadow:0 2px 10px rgba(0,0,0,.04);
+    }
+    .tip-qr-box img{
+      display:block;width:100%;height:100%;object-fit:contain;border-radius:6px;
+      -webkit-touch-callout:default !important;
+      -webkit-user-select:auto !important;
+      user-select:auto !important;
+      pointer-events:auto !important;
+    }
+    .tip-qr-hint{font-size:11.5px;color:var(--theme);font-weight:600;letter-spacing:.02em;text-align:center}
+    .tip-save-btn{
+      font-size:11.5px;color:var(--ink-2);text-decoration:none;border:1px solid var(--line);
+      background:#fff;padding:3px 10px;border-radius:999px;transition:.15s;
+    }
+    .tip-save-btn:hover{border-color:var(--theme);color:var(--theme)}
+    .tip-body{min-width:0;flex:1}
+    .tip-kicker{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--theme);background:var(--theme-soft);padding:2px 8px;border-radius:4px;margin-bottom:8px}
+    .tip-title{font-size:16px;font-weight:700;color:var(--ink);margin:0 0 8px}
+    .tip-p1{font-size:13.8px;line-height:1.8;color:var(--ink-2);margin:0 0 8px}
+    .tip-p2{font-size:12.5px;line-height:1.75;color:var(--ink-3);margin:0}
+    @media(max-width:540px){
+      .tip-card{flex-direction:column;text-align:center;padding:20px 16px}
+      .tip-qr-box{width:168px;height:168px}
+    }
 
     /* 历史记录 */
     .hitem{
@@ -402,12 +436,30 @@
         <div class="all-bars" id="resBars"></div>
       </div>
 
-      <p class="disclaimer">本报告基于成人依恋维度模型创作，人在不同关系经历下依恋落点会自然流动，结果仅供自我探索参考，非固定终身标签。</p>
       <div class="endfoot">
         <button class="btn ghost" id="histBtn" type="button">过往测评档案</button>
         <button class="btn ghost" id="againBtn" type="button">重新测一次</button>
         <button class="btn" id="copyBtn" type="button">复制档案摘要</button>
       </div>
+
+      <!-- 8. 深夜值班室 · 赞赏与许愿池 -->
+      <div class="tip-card">
+        <div class="tip-qr-col">
+          <div class="tip-qr-box">
+            <img src="../assets/reward-qr.jpg" alt="夜航猫赞赏二维码（长按可保存或识别）">
+          </div>
+          <span class="tip-qr-hint">长按图片保存或直接识别</span>
+          <a class="tip-save-btn" href="../assets/reward-qr.jpg" download="夜航猫赞赏码.jpg">点击保存图片</a>
+        </div>
+        <div class="tip-body">
+          <span class="tip-kicker">NIGHT SHIFT · 深夜值班室</span>
+          <h4 class="tip-title">如果这份档案替你说出了心里话 🐈‍⬛</h4>
+          <p class="tip-p1">希望刚才的文字，有在某个瞬间稳稳接住你的情绪。这里所有的测试都会一直免费开放、不设付费门槛；如果你喜欢这次的体验，欢迎随心投喂一点猫粮，支持夜航猫继续熬夜打磨新题。</p>
+          <p class="tip-p2">💡 <b>专属点单服务：</b>赞赏时可以顺手留言写下<b>「你最想测的下一个主题」</b>，每一条我都会认真看，并优先排进下周的新题开发里。无论是否投喂，都祝你在爱里既自由又安心。</p>
+        </div>
+      </div>
+
+      <p class="disclaimer">本报告基于成人依恋维度模型创作，人在不同关系经历下依恋落点会自然流动，结果仅供自我探索参考，非固定终身标签。</p>
     </section>
 
     <!-- 历史记录 -->
