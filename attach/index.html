@@ -3,303 +3,431 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta property="og:title" content="亲密距离 · 八种依恋形态测试">
-  <title>亲密距离 · 八种依恋形态测试</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23242220'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23EFECE6' stroke-width='1.8'/%3E%3Ccircle cx='19' cy='13' r='2.8' fill='%238E4A59'/%3E%3C/svg%3E">
+  <meta property="og:title" content="亲密关系依恋人格档案 · 八型测评">
+  <title>亲密关系依恋人格档案</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F2428'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23F4F6F8' stroke-width='1.8'/%3E%3Ccircle cx='19.5' cy='12.5' r='3' fill='%238B4C5C'/%3E%3C/svg%3E">
   <style>
     :root{
-      --paper:#EFECE6;
-      --paper-2:#E5E0D8;
-      --ink:#242220;
-      --ink-2:#4C4843;
-      --ink-3:#87817A;
-      --line:#D5CFC6;
-      --accent:#5B6E7D;
+      --bg:#F3F4F6;
+      --surface:#FFFFFF;
+      --surface-2:#F8F9FA;
+      --ink:#1E2328;
+      --ink-2:#4A525D;
+      --ink-3:#848E9C;
+      --line:#E3E6EB;
+      --theme:#4A6B82;
+      --theme-soft:rgba(74,107,130,.10);
+      --theme-mid:rgba(74,107,130,.22);
     }
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
     html,body{margin:0;padding:0}
     body{
-      background:var(--paper);
+      background:var(--bg);
       color:var(--ink);
       font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
-      font-size:16px;
+      font-size:15.5px;
       line-height:1.7;
       min-height:100vh;
     }
-    .serif{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"PingFang SC",serif}
-    .wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
-    .topbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:26px}
-    .topbar .brandline{display:flex;align-items:baseline;gap:7px;min-width:0}
-    .topbar .brand{font-size:13px;letter-spacing:.15em;color:var(--ink-3)}
-    .topbar .barsig{font-size:12.5px;letter-spacing:.12em;color:var(--ink-3);display:none;white-space:nowrap}
-    body.on-result .topbar .barsig{display:inline}
-    .topbar .count{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+    .wrap{max-width:780px;margin:0 auto;padding:24px 18px 64px}
+
+    /* 顶栏 */
+    .topbar{
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+      padding-bottom:14px;margin-bottom:24px;border-bottom:1px solid var(--line);
+    }
+    .brand-left{display:flex;align-items:center;gap:8px;min-width:0}
+    .brand-badge{
+      font-size:11px;font-weight:700;letter-spacing:.12em;padding:3px 8px;
+      border-radius:4px;background:var(--ink);color:#fff;flex:none;
+    }
+    .brand-title{font-size:13.5px;font-weight:600;letter-spacing:.06em;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .brand-sig{font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+    .top-meta{font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+    .screen{display:none}
+    .screen.on{display:block}
 
     /* ---------- 封面 ---------- */
-    .cover h1{font-size:clamp(28px,7vw,42px);line-height:1.22;margin:6px 0 12px;letter-spacing:.02em;font-weight:600}
-    .cover h1 small{display:block;font-size:13px;letter-spacing:.24em;color:var(--ink-3);font-weight:400;margin-bottom:12px;font-family:"PingFang SC",sans-serif}
-    .cover .lead{color:var(--ink-2);font-size:15px;max-width:36em;margin:0 0 20px;line-height:1.8}
-    .disc{display:inline-block;font-size:11.5px;letter-spacing:.08em;color:var(--ink-3);border:1px solid var(--line);background:#FAF8F5;padding:5px 11px;border-radius:2px;margin:0 0 18px;line-height:1.6}
-    .dims{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-    @media(min-width:560px){.dims{grid-template-columns:repeat(4,1fr)}}
-    .dimchip{border:1px solid var(--line);border-radius:3px;padding:10px 11px 9px;background:var(--paper-2);display:flex;align-items:center;gap:8px;cursor:pointer;transition:.18s;user-select:none}
-    .dimchip:hover{border-color:var(--accent);background:#FFFFFF}
-    .dimchip:active{transform:translateY(1px)}
-    .dimchip .n{font-size:14px;font-weight:600;letter-spacing:.04em}
-    .dimchip .arrow{margin-left:auto;font-size:12px;line-height:1;color:var(--ink-3);opacity:.6}
-    .dimhint{font-size:11.5px;letter-spacing:.05em;color:var(--ink-3);margin:9px 0 0}
-    .rule{height:1px;background:var(--line);margin:22px 0}
-    .note{font-size:13px;color:var(--ink-3);margin-top:18px;line-height:1.8}
-    .dot{width:7px;height:7px;border-radius:50%;flex:none}
+    .intro-card{
+      background:var(--surface);border:1px solid var(--line);border-radius:14px;
+      padding:28px 24px 26px;box-shadow:0 4px 20px rgba(20,28,38,.035);
+    }
+    .intro-kicker{font-size:11.5px;font-weight:600;letter-spacing:.2em;color:var(--theme);margin-bottom:8px}
+    .intro-card h1{font-size:clamp(24px,6vw,34px);line-height:1.28;margin:0 0 12px;font-weight:700;letter-spacing:.01em}
+    .intro-lead{font-size:14.5px;color:var(--ink-2);margin:0 0 16px;line-height:1.8}
+    .intro-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+    .intro-pill{font-size:12px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
 
-    .dimmodal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(36,34,32,.46);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
-    .dimmodal.on{display:flex}
-    .dimcard{width:100%;max-width:430px;max-height:80vh;overflow:auto;background:var(--paper);border:1px solid rgba(36,34,32,.12);border-radius:14px;padding:26px 24px 24px;position:relative;box-shadow:0 18px 50px rgba(36,34,32,.18)}
-    .dimcard .dclose{position:absolute;right:10px;top:8px;border:0;background:none;font-size:20px;line-height:1;color:var(--ink-3);cursor:pointer;padding:6px}
-    .dimcard .dclose:hover{color:var(--ink)}
-    .dimcard .dtop{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding-right:26px}
-    .dimcard .dname{font-size:25px;font-weight:600;letter-spacing:.06em}
-    .dimcard .den{font-size:10.5px;letter-spacing:.26em;color:var(--ink-3);margin:0 0 14px}
-    .dimcard .dtag{font-size:13px;letter-spacing:.04em;color:var(--accent);margin:0 0 10px;font-weight:500}
-    .dimcard .dtext{font-size:14.5px;line-height:1.95;color:var(--ink-2);margin:0}
+    .group-label{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--ink-3);margin:20px 0 10px;display:flex;align-items:center;justify-content:space-between}
+    .type-grid{display:grid;grid-template-columns:1fr;gap:10px}
+    @media(min-width:560px){.type-grid{grid-template-columns:repeat(2,1fr)}}
+    .type-chip{
+      border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+      background:var(--surface-2);cursor:pointer;transition:.18s;text-align:left;
+      display:flex;flex-direction:column;gap:5px;position:relative;
+    }
+    .type-chip:hover{border-color:var(--theme);background:#fff;transform:translateY(-1px);box-shadow:0 6px 16px rgba(20,28,38,.05)}
+    .type-chip .tc-row1{display:flex;align-items:center;gap:8px}
+    .type-chip .tc-code{
+      font-size:11px;font-weight:700;letter-spacing:.08em;padding:2px 7px;
+      border-radius:4px;color:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    }
+    .type-chip .tc-name{font-size:15px;font-weight:700;color:var(--ink)}
+    .type-chip .tc-arrow{margin-left:auto;font-size:13px;color:var(--ink-3)}
+    .type-chip .tc-clin{font-size:12px;color:var(--ink-2);font-weight:500}
 
+    .intro-actions{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:14px}
     .btn{
-      display:inline-flex;align-items:center;justify-content:center;gap:10px;
-      min-height:52px;padding:0 30px;border:none;border-radius:3px;
-      background:var(--ink);color:var(--paper);font-size:16px;letter-spacing:.08em;
-      font-family:inherit;cursor:pointer;transition:transform .18s ease,background .18s ease;
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      min-height:48px;padding:0 28px;border:none;border-radius:8px;
+      background:var(--ink);color:#fff;font-size:15px;font-weight:600;letter-spacing:.05em;
+      font-family:inherit;cursor:pointer;transition:.18s;
     }
     .btn:hover{background:#000}
     .btn:active{transform:translateY(1px)}
-    .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);min-height:46px;padding:0 22px;font-size:14px}
-    .btn.ghost:hover{background:var(--ink);color:var(--paper)}
-    .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+    .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);min-height:44px;padding:0 18px;font-size:14px;font-weight:500}
+    .btn.ghost:hover{border-color:var(--ink);background:var(--surface-2)}
+    .btn:disabled{opacity:.38;cursor:not-allowed;transform:none}
+    .linkbtn{background:none;border:none;color:var(--ink-3);font-family:inherit;font-size:13.5px;cursor:pointer;padding:8px 4px}
+    .linkbtn:hover{color:var(--ink)}
+    .linkbtn:disabled{opacity:.35;cursor:default}
+    .intro-note{font-size:12px;color:var(--ink-3);margin:14px 0 0;line-height:1.75}
 
-    /* ---------- 答题 ---------- */
-    .progress{display:flex;align-items:center;gap:14px;margin-bottom:30px}
-    .progress .bar{flex:1;height:3px;background:var(--line);position:relative;overflow:hidden}
-    .progress .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);transition:width .35s ease}
-    .progress .pct{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
-    .qnum{font-size:12px;letter-spacing:.2em;color:var(--ink-3);margin-bottom:10px}
-    .qtext{font-size:clamp(20px,5.4vw,26px);line-height:1.45;font-weight:600;margin:0 0 26px;letter-spacing:.01em;min-height:2.6em}
+    /* ---------- 答题页 ---------- */
+    .quiz-card{
+      background:var(--surface);border:1px solid var(--line);border-radius:14px;
+      padding:26px 22px 24px;box-shadow:0 4px 20px rgba(20,28,38,.035);
+    }
+    .progress{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+    .progress .bar{flex:1;height:6px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+    .progress .bar i{display:block;height:100%;width:0;background:var(--theme);border-radius:999px;transition:width .32s ease}
+    .progress .pct{font-size:12.5px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+    .q-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--theme);background:var(--theme-soft);padding:3px 9px;border-radius:4px;margin-bottom:12px}
+    .qtext{font-size:clamp(18px,4.8vw,22px);line-height:1.5;font-weight:700;margin:0 0 22px;min-height:2.8em}
     .opts{display:flex;flex-direction:column;gap:10px}
     .opt{
       display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
-      padding:15px 16px;min-height:60px;border:1px solid var(--line);border-radius:3px;
-      background:#FAF8F5;color:var(--ink);font-family:inherit;font-size:15px;line-height:1.55;
-      cursor:pointer;transition:border-color .16s,background .16s;
+      padding:14px 16px;border:1.5px solid var(--line);border-radius:10px;
+      background:var(--surface-2);color:var(--ink);font-family:inherit;font-size:14.5px;line-height:1.6;
+      cursor:pointer;transition:.16s;
     }
-    .opt .idx{font-family:"Songti SC",Georgia,serif;font-size:15px;color:var(--ink-3);flex:none;width:1.2em;padding-top:1px}
-    .opt:hover{border-color:var(--ink-3);background:#fff}
-    .opt.on{border-color:var(--accent);background:#fff;box-shadow:inset 3px 0 0 var(--accent)}
-    .opt.on .idx{color:var(--accent);font-weight:700}
-    .sign{text-align:right;margin:14px 2px 0;font-size:11px;letter-spacing:.12em;color:rgba(36,34,32,.32);user-select:none}
-    .qfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px}
-    .linkbtn{background:none;border:none;color:var(--ink-3);font-family:inherit;font-size:14px;cursor:pointer;padding:10px 0;min-height:44px}
-    .linkbtn:hover{color:var(--ink)}
-    .linkbtn:disabled{opacity:.35;cursor:default}
-
-    /* ---------- 结果 ---------- */
-    .res-hero{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:22px 0 24px;margin-bottom:26px}
-    .res-hero .kicker{font-size:12px;letter-spacing:.22em;color:var(--ink-3);margin-bottom:14px}
-    .res-hero .main{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px}
-    .res-hero .main h2{font-size:clamp(30px,8.6vw,46px);margin:0;font-weight:600;letter-spacing:.02em;line-height:1.15}
-    .res-hero .main .num{font-family:Georgia,"Songti SC",serif;font-size:clamp(22px,6vw,32px);color:var(--accent);font-variant-numeric:tabular-nums}
-    .res-hero .tagline{color:var(--ink-2);font-size:15px;margin:12px 0 0}
-    .aux{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-    .aux .c{border:1px solid var(--line);border-radius:2px;padding:5px 10px;font-size:13px;color:var(--ink-2);background:var(--paper-2)}
-    .aux .c b{font-weight:600;color:var(--ink);margin-right:6px}
-
-    .sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:34px 0 14px;border-bottom:1px solid var(--line);padding-bottom:8px}
-    .sec-title h3{font-size:15px;letter-spacing:.14em;margin:0;font-weight:600}
-    .sec-title span{font-size:12px;color:var(--ink-3)}
-
-    /* 双轴坐标图 */
-    .quad-box{border:1px solid var(--line);border-radius:3px;background:#FAF8F5;padding:18px 16px 16px}
-    .quad-top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
-    .quad-metrics{display:flex;gap:18px;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
-    .quad-metrics b{font-family:Georgia,"Songti SC",serif;font-size:16px;color:var(--ink);margin-left:5px}
-    .quad-zone{font-size:12px;letter-spacing:.08em;color:var(--ink-3)}
-    .quad-svg-wrap{max-width:340px;margin:0 auto}
-    .quad-svg-wrap svg{display:block;width:100%;height:auto}
-    .quad-cap{font-size:12.5px;color:var(--ink-3);text-align:center;margin:10px 0 0;line-height:1.7}
-
-    .card{border:1px solid var(--line);border-radius:3px;padding:16px 16px 15px;margin-bottom:10px;background:#FAF8F5}
-    .card .head{display:flex;align-items:center;gap:9px;margin-bottom:7px}
-    .card .head .dot{width:8px;height:8px}
-    .card .head b{font-size:16px;letter-spacing:.03em}
-    .card .head em{font-style:normal;font-size:12px;color:var(--ink-3);margin-left:auto;font-variant-numeric:tabular-nums}
-    .card p{margin:0;font-size:14px;line-height:1.85;color:var(--ink-2)}
-
-    .bars{display:flex;flex-direction:column;gap:0}
-    .row{border-bottom:1px solid var(--line);padding:11px 0;cursor:pointer}
-    .row .line1{display:flex;align-items:baseline;gap:10px}
-    .row .nm{font-size:15px;font-weight:600;letter-spacing:.03em}
-    .row .hint{font-size:11px;color:var(--ink-3);margin-left:6px}
-    .row .vv{margin-left:auto;font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
-    .row .track{height:4px;background:var(--paper-2);margin-top:8px;position:relative;border-radius:2px;overflow:hidden}
-    .row .track i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;transition:width .5s cubic-bezier(.22,1,.36,1)}
-    .row .more{font-size:13px;color:var(--ink-2);line-height:1.8;margin-top:9px;display:none}
-    .row.open .more{display:block}
-
-    .combo{border:1px solid var(--line);border-left:3px solid var(--accent);padding:16px;border-radius:2px;background:#FAF8F5}
-    .combo p{margin:0 0 10px;font-size:15px;line-height:1.85;color:var(--ink)}
-    .combo p:last-child{margin:0;font-size:13.5px;color:var(--ink-2)}
-
-    body.on-result{
-      --r-theme:var(--accent);
-      --r-wash:rgba(91,110,125,.08);
-      --r-wash-2:rgba(91,110,125,.035);
-      background:linear-gradient(180deg,var(--r-wash) 0,var(--r-wash-2) 340px,var(--paper) 680px);
+    .opt .idx{
+      width:24px;height:24px;border-radius:6px;background:#fff;border:1px solid var(--line);
+      display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;
+      color:var(--ink-3);flex:none;margin-top:1px;
     }
-    body.on-result .res-hero{border-top-color:var(--r-theme)}
-    body.on-result .res-hero .num{color:var(--r-theme)}
-    body.on-result .res-hero .aux .c{border-color:var(--r-wash-2);background:#FAF8F5}
-    body.on-result .sec-title h3{color:var(--r-theme)}
-    body.on-result .combo{border-left-color:var(--r-theme)}
-    body.on-result .card:first-child{border-top:2px solid var(--r-theme)}
+    .opt:hover{border-color:#B8C2CC;background:#fff}
+    .opt.on{border-color:var(--theme);background:#fff;box-shadow:0 2px 10px var(--theme-soft)}
+    .opt.on .idx{background:var(--theme);border-color:var(--theme);color:#fff}
+    .q-sign{text-align:right;font-size:11px;color:var(--ink-3);opacity:.55;margin-top:14px;user-select:none}
+    .qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
 
-    .pairgrid{display:grid;grid-template-columns:1fr;gap:10px}
-    @media(min-width:560px){.pairgrid{grid-template-columns:repeat(2,1fr)}}
-    .pair{border:1px solid var(--line);background:#FAF8F5;padding:16px;border-radius:3px}
-    .pair .lab{font-size:11px;letter-spacing:.16em;color:var(--ink-3);margin-bottom:10px}
-    .pair .nmline{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
-    .pair .nmline .dot{width:8px;height:8px;align-self:center}
-    .pair .nmline b{font-size:20px;letter-spacing:.03em;font-weight:600}
-    .pair .nmline .v{font-family:Georgia,"Songti SC",serif;font-size:20px;margin-left:auto;font-variant-numeric:tabular-nums}
-    .pair .track{height:4px;background:var(--paper-2);margin-top:11px;border-radius:2px;overflow:hidden}
-    .pair .track i{display:block;height:100%;border-radius:2px}
-    .pair p{margin:10px 0 0;font-size:13px;line-height:1.75;color:var(--ink-2)}
+    /* ---------- 结果页（MBTI 人格档案风格） ---------- */
+    .resnav{margin-bottom:12px}
+    .resnav:empty{display:none}
 
-    .disclaimer{font-size:12px;line-height:1.85;color:var(--ink-3);border-top:1px dashed var(--line);margin:22px 0 0;padding-top:14px}
-    .endfoot{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+    /* 1. 顶部身份主海报卡 */
+    .id-poster{
+      background:var(--surface);border:1px solid var(--line);border-radius:16px;
+      overflow:hidden;box-shadow:0 8px 28px rgba(20,28,38,.05);margin-bottom:16px;
+    }
+    .id-banner{
+      background:linear-gradient(135deg, var(--theme) 0%, var(--theme-dark, #2C3E50) 100%);
+      color:#fff;padding:24px 24px 22px;position:relative;
+    }
+    .id-banner-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.14em;opacity:.82;margin-bottom:14px}
+    .id-main-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:10px}
+    .id-code{
+      font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      font-size:clamp(28px,7vw,38px);font-weight:800;letter-spacing:.06em;line-height:1;
+    }
+    .id-name{font-size:clamp(24px,6.2vw,32px);font-weight:700;letter-spacing:.02em;line-height:1.15}
+    .id-match-pct{margin-left:auto;text-align:right}
+    .id-match-pct b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+    .id-match-pct small{display:block;font-size:10.5px;opacity:.8}
+    .id-clin-pill{
+      display:inline-flex;align-items:center;gap:6px;
+      background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);
+      padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.03em;
+      backdrop-filter:blur(4px);
+    }
+    .id-body{padding:20px 24px 22px}
+    .id-quote{
+      margin:0 0 14px;padding:12px 15px;border-left:3.5px solid var(--theme);
+      background:var(--theme-soft);border-radius:0 8px 8px 0;
+      font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.7;
+    }
+    .id-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+    .id-tag{font-size:12px;font-weight:600;color:var(--theme);background:var(--surface-2);border:1px solid var(--line);padding:4px 10px;border-radius:6px}
+    .id-sub{font-size:13px;color:var(--ink-2);padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:14px}
+    .id-sub b{color:var(--ink)}
+
+    /* 通用模块白卡 */
+    .mod-card{
+      background:var(--surface);border:1px solid var(--line);border-radius:14px;
+      padding:22px 22px 20px;margin-bottom:16px;box-shadow:0 2px 12px rgba(20,28,38,.025);
+    }
+    .mod-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+    .mod-head h3{margin:0;font-size:16px;font-weight:700;letter-spacing:.04em;color:var(--ink);display:flex;align-items:center;gap:8px}
+    .mod-head h3::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--theme);display:inline-block}
+    .mod-head span{font-size:11.5px;letter-spacing:.1em;color:var(--ink-3);font-weight:600}
+
+    /* 2. MBTI 四维双向对抗光谱条 */
+    .trait-list{display:flex;flex-direction:column;gap:18px}
+    .trait-item{}
+    .trait-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-size:13px}
+    .trait-pole{font-weight:600;color:var(--ink-2);display:flex;align-items:baseline;gap:5px}
+    .trait-pole.win{color:var(--theme);font-weight:700}
+    .trait-pole em{font-style:normal;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+    .trait-mid-title{font-size:11.5px;color:var(--ink-3);letter-spacing:.06em}
+    .trait-bar-wrap{
+      position:relative;height:10px;background:#ECEFF3;border-radius:999px;overflow:hidden;
+      display:flex;
+    }
+    .trait-fill-l{height:100%;transition:width .5s ease}
+    .trait-fill-r{height:100%;transition:width .5s ease}
+    .trait-center-mark{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#fff;transform:translateX(-50%);z-index:2}
+    .trait-desc{font-size:12px;color:var(--ink-3);margin:5px 0 0;text-align:center}
+
+    /* 3. 核心画像 + 双轴落点并排 */
+    .split-grid{display:grid;grid-template-columns:1fr;gap:18px;align-items:center}
+    @media(min-width:620px){.split-grid{grid-template-columns:1.15fr .85fr}}
+    .overview-text p{margin:0 0 12px;font-size:14.5px;line-height:1.85;color:var(--ink-2)}
+    .overview-text p:last-child{margin:0}
+    .quad-mini{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px}
+    .quad-mini svg{display:block;width:100%;max-width:260px;margin:0 auto;height:auto}
+    .quad-mini-cap{font-size:11.5px;color:var(--ink-3);text-align:center;margin:6px 0 0;font-variant-numeric:tabular-nums}
+
+    /* 4. 优势 vs 盲区 双栏对比（MBTI 经典板块） */
+    .sw-grid{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:580px){.sw-grid{grid-template-columns:repeat(2,1fr)}}
+    .sw-box{border:1px solid var(--line);border-radius:10px;padding:15px 16px;background:var(--surface-2)}
+    .sw-box.good{border-top:3px solid #3D8B6E}
+    .sw-box.risk{border-top:3px solid #C25959}
+    .sw-title{font-size:14px;font-weight:700;margin:0 0 10px;display:flex;align-items:center;gap:6px}
+    .sw-box.good .sw-title{color:#2E6F56}
+    .sw-box.risk .sw-title{color:#A13E3E}
+    .sw-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+    .sw-list li{font-size:13.5px;line-height:1.7;color:var(--ink-2);padding-left:16px;position:relative}
+    .sw-box.good .sw-list li::before{content:"✦";position:absolute;left:0;top:1px;color:#3D8B6E;font-size:11px}
+    .sw-box.risk .sw-list li::before{content:"△";position:absolute;left:0;top:1px;color:#C25959;font-size:11px}
+
+    /* 5. 给伴侣的「恋爱使用说明书」 */
+    .manual-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+    .manual-item{
+      display:flex;gap:12px;align-items:flex-start;padding:12px 14px;
+      background:var(--surface-2);border:1px solid var(--line);border-radius:9px;
+    }
+    .manual-num{
+      width:22px;height:22px;border-radius:50%;background:var(--theme);color:#fff;
+      font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;
+      flex:none;margin-top:2px;
+    }
+    .manual-item p{margin:0;font-size:14px;line-height:1.75;color:var(--ink-2)}
+    .self-tip{
+      padding:12px 14px;border-radius:9px;background:var(--theme-soft);
+      font-size:13.5px;line-height:1.75;color:var(--ink);
+    }
+    .self-tip b{color:var(--theme)}
+
+    /* 6. 关系配对三卡 */
+    .pair-trio{display:grid;grid-template-columns:1fr;gap:10px}
+    @media(min-width:600px){.pair-trio{grid-template-columns:repeat(3,1fr)}}
+    .pcard{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--surface-2)}
+    .pcard .plab{font-size:11px;font-weight:700;letter-spacing:.08em;margin-bottom:6px}
+    .pcard.best .plab{color:#2E6F56}
+    .pcard.ally .plab{color:var(--theme)}
+    .pcard.trap .plab{color:#A13E3E}
+    .pcard .pname{font-size:16px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:space-between}
+    .pcard .pname span{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;opacity:.8}
+    .pcard .pclin{font-size:11.5px;color:var(--ink-3);margin:2px 0 8px}
+    .pcard p{margin:0;font-size:12.5px;line-height:1.65;color:var(--ink-2)}
+
+    /* 7. 八型完整匹配度折叠列表 */
+    .all-bars{display:flex;flex-direction:column;gap:0}
+    .arow{border-bottom:1px solid var(--line);padding:10px 0;cursor:pointer}
+    .arow:last-child{border-bottom:none}
+    .arow-top{display:flex;align-items:center;gap:8px}
+    .arow-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;color:#fff}
+    .arow-nm{font-size:14px;font-weight:600;color:var(--ink)}
+    .arow-cl{font-size:11.5px;color:var(--ink-3)}
+    .arow-v{margin-left:auto;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+    .arow-track{height:5px;background:#ECEFF3;border-radius:999px;margin-top:7px;overflow:hidden}
+    .arow-track i{display:block;height:100%;border-radius:999px}
+    .arow-more{display:none;margin-top:8px;font-size:13px;color:var(--ink-2);line-height:1.75}
+    .arow.open .arow-more{display:block}
+
+    .disclaimer{font-size:12px;line-height:1.8;color:var(--ink-3);margin:16px 2px 0;text-align:center}
+    .endfoot{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+
+    /* 历史记录 */
+    .hitem{
+      display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+      background:var(--surface-2);border:1px solid var(--line);border-radius:10px;
+      padding:13px 14px;margin-bottom:8px;font-family:inherit;cursor:pointer;transition:.15s;
+    }
+    .hitem:hover{background:#fff;border-color:var(--theme)}
+    .hitem .dt{font-size:12px;color:var(--ink-3);min-width:82px;font-variant-numeric:tabular-nums}
+    .hitem .nm{font-size:14.5px;font-weight:700;color:var(--ink)}
+    .hitem .cl{font-size:12px;color:var(--ink-2)}
+    .hitem .pc{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums}
+    .empty{padding:36px 12px;text-align:center;color:var(--ink-3);font-size:14px}
+
+    /* 弹窗 */
+    .dimmodal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,26,32,.48);backdrop-filter:blur(2px)}
+    .dimmodal.on{display:flex}
+    .dimcard{width:100%;max-width:440px;max-height:82vh;overflow:auto;background:#fff;border-radius:16px;padding:24px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+    .dimcard .dclose{position:absolute;right:12px;top:10px;border:0;background:none;font-size:22px;color:var(--ink-3);cursor:pointer;padding:6px}
+    .dimcard .dbadge{display:inline-block;font-family:ui-monospace,monospace;font-size:11.5px;font-weight:700;color:#fff;padding:2px 8px;border-radius:4px;margin-bottom:8px}
+    .dimcard .dname{font-size:22px;font-weight:700;margin:0 0 6px}
+    .dimcard .dclin{font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);display:inline-block;padding:3px 9px;border-radius:999px;margin-bottom:14px}
+    .dimcard .dquote{font-size:13.5px;font-weight:600;color:var(--ink);margin:0 0 10px}
+    .dimcard .dtext{font-size:14px;line-height:1.85;color:var(--ink-2);margin:0}
+
     .toast{
-      position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(14px);
-      background:var(--ink);color:var(--paper);font-size:14px;padding:10px 18px;border-radius:3px;
-      opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:20;max-width:86vw;text-align:center;
+      position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(14px);
+      background:var(--ink);color:#fff;font-size:13.5px;padding:10px 18px;border-radius:8px;
+      opacity:0;pointer-events:none;transition:.25s;z-index:90;
     }
     .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .foot-brand{text-align:center;font-size:11.5px;color:var(--ink-3);opacity:.7;margin-top:28px}
 
-    .resnav{margin-bottom:16px}
-    .resnav:empty{display:none}
-    .resnav button{background:none;border:none;color:var(--ink-3);font-family:inherit;font-size:13.5px;cursor:pointer;padding:8px 0;min-height:44px}
-    .resnav button:hover{color:var(--ink)}
-    .hitem{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:15px 2px;font-family:inherit;cursor:pointer}
-    .hitem .dt{font-size:12px;color:var(--ink-3);min-width:88px;font-variant-numeric:tabular-nums;line-height:1.4}
-    .hitem .nm{font-size:15px;font-weight:600;letter-spacing:.03em}
-    .hitem .pc{font-size:12.5px;color:var(--ink-3);margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;line-height:1.5}
-    .hitem:hover{background:#FAF8F5}
-    .empty{padding:34px 12px;text-align:center;color:var(--ink-3);font-size:14px;border-bottom:1px solid var(--line);line-height:1.9}
-    .hcount{font-size:12px;color:var(--ink-3)}
-    .screen{display:none}
-    .screen.on{display:block}
-    #introHist{margin-top:6px}
-    #introHist:empty{display:none}
-    .foot-brand{text-align:center;font-size:11px;letter-spacing:.08em;color:var(--ink-3);opacity:.68;padding:28px 16px 8px}
-
-    @media(max-width:400px){
-      .wrap{padding:22px 16px 56px}
-      .card{padding:14px}
+    @media(max-width:460px){
+      .wrap{padding:18px 14px 52px}
+      .intro-card,.quiz-card,.mod-card{padding:20px 16px}
+      .id-banner,.id-body{padding:18px 16px}
+      .arow-cl{display:none}
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="topbar">
-      <div class="brandline">
-        <span class="brand serif">亲密距离 · 八种依恋形态</span>
-        <span class="barsig serif">· @夜航猫</span>
+      <div class="brand-left">
+        <span class="brand-badge">ARC-8</span>
+        <span class="brand-title">亲密依恋人格档案</span>
+        <span class="brand-sig">· @夜航猫</span>
       </div>
-      <div class="count" id="topCount">20 题 / 约 3 分钟</div>
+      <div class="top-meta" id="topCount">20 题 · 4 维光谱</div>
     </div>
 
     <!-- 封面 -->
     <section class="screen on" id="screen-intro">
-      <div class="cover">
-        <h1 class="serif"><small>INTIMACY ATLAS · 夜航猫</small>你在爱里怎么靠近，又怎么后退？</h1>
-        <p class="lead">钟摆、孤岛、潮汐、灯塔、刺猬、候鸟、追光、栖木——以依恋理论中的「焦虑敏感度 × 回避防御度」为底色，测出你在亲密关系里的真实距离与八维配比。</p>
-        <p class="disc">仅供娱乐与自我觉察 · 不构成任何心理或医学诊断</p>
-        <div class="dims" id="dimList"></div>
-        <p class="dimhint">点击任意一种形态，可提前查看解读</p>
-        <div class="rule"></div>
-        <button class="btn" id="startBtn" type="button">开始测试</button>
-        <div id="introHist"></div>
-        <p class="note">全部题目与计分均在浏览器本地完成，不上传任何个人数据。人在不同关系阶段会有不同的防御反应，结果仅代表你当下的亲密状态。</p>
+      <div class="intro-card">
+        <div class="intro-kicker">ATTACHMENT ROLE SPECTRUM</div>
+        <h1>你在亲密关系里，属于哪一种依恋人格？</h1>
+        <p class="intro-lead">基于成人依恋心理学（焦虑度 × 回避度 × 冲突应对 × 投入节奏）四维模型，将传统的四大依恋类型细化为 8 种具象人格档案，生成你的四维双向光谱与伴侣相处说明书。</p>
+        <div class="intro-pills">
+          <span class="intro-pill">✦ 四维双向光谱条</span>
+          <span class="intro-pill">✦ 优势与盲区侧写</span>
+          <span class="intro-pill">✦ 伴侣使用说明书</span>
+        </div>
+
+        <div class="group-label"><span>八种依恋人格图鉴（点击可预览）</span><span>4 大象限 × 2 细分</span></div>
+        <div class="type-grid" id="dimList"></div>
+
+        <div class="intro-actions">
+          <button class="btn" id="startBtn" type="button">开始测评 →</button>
+          <div id="introHist"></div>
+        </div>
+        <p class="intro-note">仅供自我觉察与日常娱乐参考，不构成任何心理咨询或医学诊断。所有计算均在本地浏览器完成，不上传隐私。</p>
       </div>
     </section>
 
     <!-- 答题 -->
     <section class="screen" id="screen-quiz">
-      <div class="progress">
-        <div class="bar"><i id="pbar" style="width:0%"></i></div>
-        <span class="pct" id="ppct">0%</span>
-      </div>
-      <div class="qnum" id="qnum">QUESTION 01</div>
-      <h2 class="qtext serif" id="qtext"></h2>
-      <div class="opts" id="opts"></div>
-      <div class="sign">@夜航猫</div>
-      <div class="qfoot">
-        <button class="linkbtn" id="prevBtn" type="button" disabled>上一题</button>
-        <button class="btn" id="nextBtn" type="button" disabled>下一题</button>
+      <div class="quiz-card">
+        <div class="progress">
+          <div class="bar"><i id="pbar"></i></div>
+          <span class="pct" id="ppct">0%</span>
+        </div>
+        <div class="q-badge" id="qnum">QUESTION 01 / 20</div>
+        <h2 class="qtext" id="qtext"></h2>
+        <div class="opts" id="opts"></div>
+        <div class="q-sign">@夜航猫 · 依恋档案测评</div>
+        <div class="qfoot">
+          <button class="linkbtn" id="prevBtn" type="button" disabled>← 上一题</button>
+          <button class="btn" id="nextBtn" type="button" disabled>下一题</button>
+        </div>
       </div>
     </section>
 
-    <!-- 结果 -->
+    <!-- 结果页（MBTI 式结构化报告） -->
     <section class="screen" id="screen-result">
       <div class="resnav" id="resNav"></div>
-      <div class="res-hero" id="resHero"></div>
 
-      <div class="sec-title"><h3>主辅依恋形态</h3><span>TOP 3</span></div>
-      <div id="resCards"></div>
+      <!-- 1. 顶部人格身份主卡 -->
+      <div class="id-poster" id="resPoster"></div>
 
-      <div class="sec-title"><h3>亲密关系坐标</h3><span>ANXIETY × AVOIDANCE</span></div>
-      <div class="quad-box" id="resQuad"></div>
+      <!-- 2. MBTI 式四维双向对抗光谱 -->
+      <div class="mod-card">
+        <div class="mod-head"><h3>四维依恋光谱</h3><span>4-AXIS SPECTRUM</span></div>
+        <div class="trait-list" id="resTraits"></div>
+      </div>
 
-      <div class="sec-title"><h3>八维占比分布</h3><span>点开看解读</span></div>
-      <div class="bars" id="resBars"></div>
+      <!-- 3. 核心画像与双轴象限落点 -->
+      <div class="mod-card">
+        <div class="mod-head"><h3>核心人格侧写与象限落点</h3><span>CORE PORTRAIT</span></div>
+        <div class="split-grid" id="resPortrait"></div>
+      </div>
 
-      <div class="sec-title"><h3>距离机制解读</h3><span>APPROACH × RETREAT</span></div>
-      <div class="combo" id="resCombo"></div>
+      <!-- 4. 关系闪光点 vs 隐性内耗盲区 -->
+      <div class="mod-card">
+        <div class="mod-head"><h3>关系优势与内耗盲区</h3><span>STRENGTHS &amp; BLIND SPOTS</span></div>
+        <div class="sw-grid" id="resSW"></div>
+      </div>
 
-      <div class="sec-title"><h3>关系磨合参考</h3><span>最契合 / 最易内耗</span></div>
-      <div class="pairgrid" id="resPair"></div>
-      <p class="note" style="margin:12px 0 0">契合度由你的八维占比与各形态的边界节拍折算，只描述磨合成本高低，不代表感情深浅。</p>
-      <p class="disclaimer">本测试基于依恋维度概念进行文学化创作，结果仅供日常自我观察与娱乐交流，不构成任何心理学评估或现实决策依据。</p>
+      <!-- 5. 给伴侣的恋爱使用说明书 -->
+      <div class="mod-card">
+        <div class="mod-head"><h3>给伴侣的「使用说明书」</h3><span>PARTNER MANUAL</span></div>
+        <div id="resManual"></div>
+      </div>
 
+      <!-- 6. 依恋配对指南 -->
+      <div class="mod-card">
+        <div class="mod-head"><h3>关系契合度图谱</h3><span>COMPATIBILITY</span></div>
+        <div class="pair-trio" id="resPairs"></div>
+      </div>
+
+      <!-- 7. 八种人格完整匹配度分布 -->
+      <div class="mod-card">
+        <div class="mod-head"><h3>八种依恋倾向完整构成</h3><span>点击展开详情</span></div>
+        <div class="all-bars" id="resBars"></div>
+      </div>
+
+      <p class="disclaimer">本报告基于成人依恋维度模型创作，人在不同关系经历下依恋落点会自然流动，结果仅供自我探索参考，非固定终身标签。</p>
       <div class="endfoot">
-        <button class="btn ghost" id="histBtn" type="button">查看过往结果</button>
+        <button class="btn ghost" id="histBtn" type="button">过往测评档案</button>
         <button class="btn ghost" id="againBtn" type="button">重新测一次</button>
-        <button class="btn ghost" id="copyBtn" type="button">复制结果文字</button>
+        <button class="btn" id="copyBtn" type="button">复制档案摘要</button>
       </div>
     </section>
 
     <!-- 历史记录 -->
     <section class="screen" id="screen-history">
-      <div class="cover">
-        <h1 class="serif" style="font-size:clamp(24px,6.4vw,34px)"><small>HISTORY</small>过往测试结果</h1>
-        <p class="lead">记录只保存在当前设备的浏览器本地，不会上传。更换设备或清理缓存后会自动清空。</p>
-      </div>
-      <div class="sec-title"><h3>全部记录</h3><span class="hcount" id="hcount">0 条</span></div>
-      <div id="hlist"></div>
-      <div class="endfoot">
-        <button class="btn ghost" id="clearHistBtn" type="button">清空记录</button>
-        <button class="btn" id="newTestBtn" type="button">重新测一次</button>
+      <div class="mod-card">
+        <div class="mod-head"><h3>过往测评档案</h3><span id="hcount">0 条</span></div>
+        <p style="font-size:13px;color:var(--ink-3);margin:0 0 16px">记录仅保存在当前设备浏览器本地，清理缓存后会消失。</p>
+        <div id="hlist"></div>
+        <div class="endfoot" style="justify-content:flex-start;margin-top:20px">
+          <button class="btn ghost" id="clearHistBtn" type="button">清空记录</button>
+          <button class="btn" id="newTestBtn" type="button">重新开始测评</button>
+        </div>
       </div>
     </section>
+
+    <div class="foot-brand">夜航猫 · 亲密关系依恋人格档案</div>
   </div>
 
-  <div class="foot-brand">夜航猫 · 亲密距离观测档案</div>
-
-  <!-- 形态介绍弹窗 -->
+  <!-- 预览弹窗 -->
   <div class="dimmodal" id="dimModal" aria-hidden="true">
     <div class="dimcard" role="dialog" aria-modal="true" aria-labelledby="dimName">
       <button class="dclose" id="dimClose" type="button" aria-label="关闭">×</button>
-      <div class="dtop">
-        <span class="dot" id="dimDot"></span>
-        <span class="dname serif" id="dimName"></span>
-      </div>
-      <p class="den" id="dimEn"></p>
-      <p class="dtag" id="dimTag"></p>
+      <span class="dbadge" id="dimBadge"></span>
+      <h3 class="dname" id="dimName"></h3>
+      <div class="dclin" id="dimClin"></div>
+      <p class="dquote" id="dimQuote"></p>
       <p class="dtext" id="dimDesc"></p>
     </div>
   </div>
@@ -312,307 +440,473 @@
         history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
       }
 
-      var STORAGE_KEY = 'nightcat_intimacy_8_v1';
+      var STORAGE_KEY = 'nightcat_attach_mbti_v2';
 
-      // ax: 回避指数基准 (0..100), ay: 焦虑指数基准 (0..100)
-      var DIMS = [
+      // ax: 回避度基准(0..100), ay: 焦虑度基准(0..100), tc: 试探度(0..100), fl: 抽离流动度(0..100)
+      var TYPES = [
         {
-          k: 'pendulum',
-          name: '钟摆系',
-          en: 'PENDULUM',
-          color: '#8E4A59',
-          ax: 78,
-          ay: 84,
-          tag: '极度渴望靠近，一旦当真又本能后退',
-          giveWay: '带着反复确认与自我拉扯去试探靠近',
-          retreatWay: '在对方真正走近时抢先退回安全线后',
-          desc: '你在心里把靠近演练过很多遍，可当对方真的朝你走近一步，你的警报器却最先响起。你既怕没人懂你的孤独，又怕被人看穿软肋后失去主动权。于是在冷热之间反复摇摆——推开往往不是因为不爱，而是太怕被先放弃，干脆自己先按下暂停键。'
+          k: 'fa_t',
+          code: 'FA-T',
+          name: '迷雾拉扯者',
+          clinical: '高焦虑 + 高回避 ／ 恐惧型',
+          color: '#8B4557',
+          darkColor: '#562734',
+          ax: 78, ay: 85, tc: 80, fl: 62,
+          quote: '“在心里把靠近演练了一百遍，可对方真走近一步，我的警报器却最先拉响。”',
+          tags: ['#渴望又推开', '#高敏警报器', '#抢先按下暂停键'],
+          overview: [
+            '你同时携带着强烈的「被爱渴望」与极深的「自我防备」。独处时你比谁都向往一段灵魂契合、毫无保留的关系；可一旦有人真的带着热度朝你走来，你反而会瞬间紧绷，害怕暴露软肋后失去主动权。',
+            '于是你常常陷入连自己都疲惫的摇摆：忽冷忽热不是在玩弄感情，而是你太害怕最后会被抛下，干脆在陷得太深之前，先一步退回雾里保护自己。'
+          ],
+          strengths: [
+            '对情绪暗流的感知力极敏锐，一眼能看穿别人的伪装与脆弱',
+            '一旦真正跨过信任门槛，给出的共情深度远超常人',
+            '具备强烈的自我反思意识，从不轻易将感情当成儿戏'
+          ],
+          blindspots: [
+            '习惯把对方的靠近解读成危险信号，容易亲手推开对你好的人',
+            '在“想抓紧”和“想逃跑”之间高频内耗，恋爱体感常常比单身还累',
+            '报喜不报忧与突然失联交替出现，让伴侣摸不清你的真实心意'
+          ],
+          manual: [
+            '当ta突然从热情变得疏离时，请别急着质问或跟着冷淡——那通常是ta害怕了，一句温和的“我不急，我在呢”比追问管用十倍。',
+            '给ta稳定、可预期的回应，不要玩欲擒故纵的推拉套路，试探会直接触发ta的撤退机制。',
+            '接住ta偶尔流露的脆弱，别拿ta说过的心里话开玩笑。'
+          ],
+          advice: '试着区分“过去的阴影”和“眼前这个人”。下次本能想逃的时候，不用强迫自己立刻敞开，只需坦诚告诉对方一句：“我不是讨厌你，我只是稍微有点紧张，需要缓半天。”',
+          bestAlly: 'sc_l',
+          goodPeer: 'sc_w',
+          hardTrap: 'da_f'
         },
         {
-          k: 'island',
-          name: '孤岛系',
-          en: 'ISLAND',
-          color: '#3D5A6C',
-          ax: 84,
-          ay: 24,
-          tag: '允许你靠岸停泊，但核心腹地从不开放',
-          giveWay: '用克制、礼貌且不越界的方式提供陪伴',
-          retreatWay: '在情绪过载时关门独处、切断外界讯号',
-          desc: '你习惯了自己消化所有风浪，哪怕在最亲密的关系里，也必须保留一块谁都不能踏足的自留地。你很少查岗、不爱纠缠，遇到低谷第一反应是躲起来自己修好自己。你并非没有真心，只是打心底觉得“靠自己最稳妥”，一旦对方索要毫无保留的透明度，你就会感到窒息。'
+          k: 'fa_d',
+          code: 'FA-D',
+          name: '带刺试探者',
+          clinical: '中高焦虑 + 中高回避 ／ 矛盾防御型',
+          color: '#67537A',
+          darkColor: '#3E304C',
+          ax: 64, ay: 74, tc: 88, fl: 48,
+          quote: '“心里明明盼着你主动来哄一句，嘴上说出口的却是随便你、无所谓。”',
+          tags: ['#嘴硬心软', '#反话十级学者', '#自尊心防御'],
+          overview: [
+            '在亲密关系里，你的自尊心和敏感度同样高昂。你越是在乎一个人，摆出来的姿态反而越生硬别扭——因为“先承认我很需要你”在你看来太像把刀柄递给别人。',
+            '当你感到不安或被冷落时，你很少直接撒娇或坦白委屈，而是本能地竖起尖刺：说反话、故意冷脸、假装不在乎。你其实是在用推开的方式反复验证：“如果我这么不可爱了你还不走，那你才算真的爱我。”'
+          ],
+          strengths: [
+            '典型的嘴硬心软，嘴上不饶人但行动上非常护短、重情义',
+            '原则感强，在感情里不会毫无底线地盲目依附',
+            '只要确认了绝对偏爱，卸下防备后会展现出极反差的温柔'
+          ],
+          blindspots: [
+            '习惯用冷战、狠话或推开代替直接沟通，把小委屈升级成大冲突',
+            '总在暗中记分、比较“谁更在乎谁”，赢了面子却伤了亲密',
+            '遇到同样要强或迟钝的伴侣时，极易在互相僵持中耗光感情'
+          ],
+          manual: [
+            '请一定学会“听反话”：当ta冷着脸说“你忙你的不用管我”时，真实翻译往往是“我委屈了，快来抱抱我”。',
+            '吵架僵住时给ta递个小台阶，只要确认你没有丢下ta的意思，ta很快就会自己软下来。',
+            '肯定ta的付出，别让ta觉得先低头是一件丢脸的事。'
+          ],
+          advice: '把“刺对方一下”换成“直接要糖吃”。直接说出“你刚才没回我，我有点失落”并不会让你变卑微，反而只有真正内核强大的人，才敢大方承认自己的在乎。',
+          bestAlly: 'sc_l',
+          goodPeer: 'ap_g',
+          hardTrap: 'da_i'
         },
         {
-          k: 'tide',
-          name: '潮汐系',
-          en: 'TIDAL',
-          color: '#B26448',
-          ax: 22,
-          ay: 86,
-          tag: '情绪随对方的引力涨落，很怕被留在岸上',
-          giveWay: '毫无保留地交付热情、挂念与即时回应',
-          retreatWay: '在感知到冷淡时陷入反复猜测与不安',
-          desc: '你在感情里装有一套极精密的雷达：对方回复慢了半小时、句尾少了一个语气词，都能在你心里掀起一场涨潮。你愿意把最好的耐心和偏爱都给出去，只求换来同样笃定的回应。不是你天生粘人，而是你的安全感像写在沙上的字，需要对方常常确认才不会被冲淡。'
+          k: 'da_i',
+          code: 'DA-I',
+          name: '孤岛守夜人',
+          clinical: '低焦虑 + 高回避 ／ 疏离回避型',
+          color: '#38586B',
+          darkColor: '#213642',
+          ax: 86, ay: 22, tc: 46, fl: 70,
+          quote: '“允许你在我的岸边停泊看海，但岛屿最深处的灯塔只留给我自己。”',
+          tags: ['#情绪自给自足', '#高压自动断联', '#极强个人边界'],
+          overview: [
+            '你很早就学会了“靠自己消化一切”，独立与秩序是你安全感的根基。即使进入恋爱，你也必须保有一整块不被打扰的精神自留地——你不查岗、不粘人，也很少向伴侣索取情绪价值。',
+            '遇到低谷或冲突时，你的第一反应永远是关门独处，等自己彻底修好了再出来。你并非冷血无情，只是过度密集的情感索取和“必须事事透明”的捆绑，会让你本能地感到窒息。'
+          ],
+          strengths: [
+            '情绪极其独立平稳，绝不会对伴侣进行窒息式的控制或查岗',
+            '遇事冷静克制，关键时刻能提供理智可靠的现实支撑',
+            '尊重彼此的个人空间与爱好，相处起来没有抓马闹剧'
+          ],
+          blindspots: [
+            '习惯性“关门静音”，遇到矛盾就回避冷处理，让伴侣产生强烈的被拒之门外感',
+            '很难开口表达脆弱与想念，常被喜欢的人误解为“其实没那么爱”',
+            '一旦觉得边界被侵犯就会迅速抽离扣分，缺少中间磨合的缓冲带'
+          ],
+          manual: [
+            '尊重ta定期需要的“独处充电期”——ta想一个人待会儿通常只是精力耗尽了，并不是不爱你了。',
+            '有需求请直接说具体的事（例如“周五陪我吃顿饭”），不要用情绪风暴逼ta立刻表态交底。',
+            '给足不拥挤的安全空间，ta反而会更愿意主动朝你走过来。'
+          ],
+          advice: '独处前给伴侣留张“便签”。当你需要退回壳里消化情绪时，别直接消失，提前说一句“我今天有点累想静一静，明早找你”，这一句话就能帮伴侣免去90%的恐慌。',
+          bestAlly: 'sc_w',
+          goodPeer: 'sc_l',
+          hardTrap: 'ap_s'
         },
         {
-          k: 'lighthouse',
-          name: '灯塔系',
-          en: 'LIGHTHOUSE',
-          color: '#A67C46',
-          ax: 20,
-          ay: 20,
-          tag: '在场且从容，能照亮别人也不迷失自己',
-          giveWay: '坦诚表达心意，在场但不捆绑对方',
-          retreatWay: '用摊开沟通代替冷战，给彼此留出呼吸感',
-          desc: '你不害怕承认喜欢，也不会把短暂的沉默脑补成变心的证据。对方需要时你能稳稳接住，对方忙碌时你也能安然过好自己的生活。你相信分歧可以放在桌面上好好讲，不必靠试探或冷脸证明重要——这种难得的笃定感，往往是一段关系里最让人安心的锚点。'
+          k: 'da_f',
+          code: 'DA-F',
+          name: '季风漫游者',
+          clinical: '低焦虑 + 中高回避 ／ 轻盈回避型',
+          color: '#467B78',
+          darkColor: '#284A48',
+          ax: 75, ay: 34, tc: 42, fl: 88,
+          quote: '“风平浪静时我们可以尽情相拥，但只要气压变得沉重，我就会准时起飞。”',
+          tags: ['#松弛感恋人', '#排斥沉重捆绑', '#去留皆随心'],
+          overview: [
+            '你向往的是轻盈、愉快、像并肩吹风一样的亲密关系。在状态松弛的时候，你幽默、温柔、很懂营造让人心动的氛围，和谁都能相处得很舒服。',
+            '但你对“沉重感”有着近乎本能的警惕：密集的情绪宣泄、步步紧逼的长远承诺、或者以爱为名的管控，都会让你迅速下头。比起留在泥潭里痛苦磨合，你更习惯体面抽身，回到自由开阔的地带。'
+          ],
+          strengths: [
+            '自带松弛愉悦的恋爱磁场，能把枯燥日常过得轻巧有趣',
+            '拿得起放得下，分开也体面利落，从不纠缠消耗彼此',
+            '不给人强加道德包袱，尊重每个人来去自由的权利'
+          ],
+          blindspots: [
+            '对关系进入深水区后的摩擦缺乏耐受力，容易在“真正走心”前就提前撤退',
+            '逃避严肃承诺与深度冲突，很难让渴望长久安稳的伴侣感到踏实',
+            '习惯用轻松玩笑滑过深层问题，导致关系停留在浅层舒适区'
+          ],
+          manual: [
+            '保持自己的生活精彩度，像旅伴一样和ta并肩玩耍，别把全部人生重量都压在ta身上。',
+            '沟通问题时尽量就事论事、轻松直接，避免翻旧账式的沉重施压。',
+            '用吸引代替看管，越不绑着ta，ta停留的时间越长。'
+          ],
+          advice: '真正的自由不只是“随时能离开的能力”，也包括“穿过摩擦后依然敢留下的勇气”。下次遇到关系瓶颈时，试着多留半步看看——有些深度的甜，只有熬过磨合期才尝得到。',
+          bestAlly: 'sc_l',
+          goodPeer: 'da_i',
+          hardTrap: 'ap_s'
         },
         {
-          k: 'hedgehog',
-          name: '刺猬系',
-          en: 'HEDGEHOG',
-          color: '#6D5B7B',
-          ax: 64,
-          ay: 72,
-          tag: '想拥抱却先亮出尖刺，用嘴硬掩饰怕输',
-          giveWay: '用别扭的关心和口是心非的细节去靠近',
-          retreatWay: '一旦自尊受挫就立刻冷脸说反话自保',
-          desc: '你越是在意一个人，摆出来的姿态反而越生硬。心里明明盼着对方主动来哄一句，嘴上说出口的却是“随便你”“我无所谓”。你总忍不住用冷淡或推开去测试对方的底线，好像只有确认对方被你的刺扎了一下还不肯走，你才敢相信自己真的被偏爱着。'
+          k: 'ap_s',
+          code: 'AP-S',
+          name: '潮汐追逐者',
+          clinical: '高焦虑 + 低回避 ／ 焦虑痴迷型',
+          color: '#B55D44',
+          darkColor: '#733523',
+          ax: 20, ay: 88, tc: 66, fl: 22,
+          quote: '“你晚回消息的半个小时里，我已经在脑海里把我们走散的结局演完了。”',
+          tags: ['#高敏情绪雷达', '#渴望即时确认', '#毫无保留的赤诚'],
+          overview: [
+            '在感情里，你永远是最赤诚、最愿意毫无保留投入的那一类人。你向往高浓度、强连接的亲密，喜欢分享日常里细碎的一切，也渴望成为对方毫无疑问的第一顺位。',
+            '但你的安全感底座比较脆弱，像受月亮引力支配的潮水——对方的语气稍微冷了一点、回复慢了一拍，你的焦虑雷达就会立刻报警，忍不住反复猜测自己是不是不够重要，急需一个肯定的拥抱才能落回地面。'
+          ],
+          strengths: [
+            '爱得极其热烈真诚，从不吝啬表达想念、夸奖与偏爱',
+            '高度重视伴侣感受，能记住对方随口提过的每一个小细节',
+            '愿意为了维护关系主动沟通、积极修复，绝不轻易冷暴力'
+          ],
+          blindspots: [
+            '容易过度解读微小的冷淡信号，把“对方只是忙”脑补成“对方不爱了”',
+            '情绪起伏高度绑定在伴侣身上，一旦失联就难以专注自己的生活',
+            '在极度不安时容易高频追问或索要保证，无意中给伴侣造成压力'
+          ],
+          manual: [
+            '“事事有回音，忙前说一声”是对ta最好的定心丸——哪怕只发一句“开会两小时，结束找你”，ta就能安安心心等你。',
+            '不要嫌ta粘人，ta所有的胡思乱想，往往只需要你一句笃定的肯定就能瞬间抚平。',
+            '多给具体而明确的偏爱表达，别让ta在模糊态度里猜来猜去。'
+          ],
+          advice: '当焦虑海啸涌上来、特别想连发消息追问时，先给自己设一个“20分钟缓冲期”，去洗把脸或做件手头的小事。慢慢把安全感的锚，分一半系回自己身上。',
+          bestAlly: 'sc_l',
+          goodPeer: 'sc_w',
+          hardTrap: 'da_i'
         },
         {
-          k: 'migratory',
-          name: '候鸟系',
-          en: 'MIGRATORY',
-          color: '#4E827F',
-          ax: 74,
-          ay: 38,
-          tag: '季风来时热烈相拥，气压变低便准时抽身',
-          giveWay: '营造轻盈愉悦的氛围，让相处毫无负担',
-          retreatWay: '察觉到沉重捆绑或情绪消耗时悄然抽离',
-          desc: '你很擅长创造让人心动的轻松氛围，状态合拍时温柔又有趣。但你对沉重的责任捆绑、密集的情绪索取和死板的承诺天生敏感——只要关系开始变得紧绷压抑，你的本能不是留在原地硬磨，而是收起翅膀，飞往下一片没有压力的水域。'
+          k: 'ap_g',
+          code: 'AP-G',
+          name: '倾注寻光者',
+          clinical: '中高焦虑 + 低回避 ／ 迁就讨好型',
+          color: '#C27849',
+          darkColor: '#7A4726',
+          ax: 28, ay: 73, tc: 34, fl: 26,
+          quote: '“我习惯把所有温柔和妥协都推到你面前，只怕自己不够懂事会让你想离开。”',
+          tags: ['#习惯性兜底迁就', '#怕添麻烦体质', '#隐藏自身委屈'],
+          overview: [
+            '一旦喜欢上一个人，你的天平就会不自觉地向对方大幅倾斜。你太擅长体谅别人了：总能第一时间察觉伴侣的情绪，习惯迁就对方的节奏，甚至在受了委屈时还替对方找借口。',
+            '你心底藏着一种隐秘的不配得感，总觉得“只有我足够懂事、足够有用、不给人添麻烦，才值得被长久留下来”。于是你把需求感藏得很深，直到某天彻底攒够失望。'
+          ],
+          strengths: [
+            '极具包容心与体贴感，和你在感情里相处会觉得被温柔妥帖地照顾着',
+            '共情力极高，很少无理取闹，遇到摩擦愿意主动退一步缓和气氛',
+            '重诺长情，认准了一段关系就会尽全力去经营维护'
+          ],
+          blindspots: [
+            '过度压抑自己的真实喜怒与底线，容易在关系里养成“只索取不珍惜”的伴侣',
+            '害怕冲突而不敢提要求，委屈全靠自己内化，久而久之精疲力竭',
+            '把伴侣的满意当成自我价值的标尺，忽略了自己原本的喜好'
+          ],
+          manual: [
+            '别因为ta总是说“我都行、没关系”就真的忽视ta的感受——多主动问问ta想要什么，替ta做一次偏心选择。',
+            '看见并回应ta默默付出的细节，别把ta的懂事当成理所当然。',
+            '温和地鼓励ta向你提要求、发小脾气，让ta知道“不用那么完美我也爱你”。'
+          ],
+          advice: '真正的亲密关系不需要靠“懂事满分”来换取入场券。试着从小事开始练习直接说出“我不喜欢这样”——会因为你表达真实需求就离开的人，本来也不值得你委曲求全。',
+          bestAlly: 'sc_l',
+          goodPeer: 'sc_w',
+          hardTrap: 'da_f'
         },
         {
-          k: 'chaser',
-          name: '追光系',
-          en: 'CHASER',
-          color: '#C47D52',
-          ax: 30,
-          ay: 72,
-          tag: '习惯把对方放在高处，用力证明自己值得被爱',
-          giveWay: '主动迁就与兜底，习惯把对方的感受排在前面',
-          retreatWay: '把委屈咽回肚子里，害怕提要求会让人厌烦',
-          desc: '一旦认定一个人，你的重心就会不自觉地倾斜过去，习惯替对方着想、配合对方的步调。你潜意识里总觉得“只要我再懂事一点、再周到一点，关系就会长久”，却常常在妥协里藏起了自己的需求。你给出去的赤诚太满，最怕的却是满腔真心落了空。'
+          k: 'sc_l',
+          code: 'SC-L',
+          name: '恒温掌灯人',
+          clinical: '低焦虑 + 低回避 ／ 笃定安全型',
+          color: '#9E7642',
+          darkColor: '#5E4422',
+          ax: 18, ay: 18, tc: 16, fl: 28,
+          quote: '“我可以大大方方走向你，也可以在你忙碌的时候，安然过好我自己的晴天。”',
+          tags: ['#内核稳定锚点', '#直球沟通派', '#亲密且独立'],
+          overview: [
+            '你在亲密关系里拥有极其难得的「恒温内核」。你既不害怕敞开心扉表达喜欢与依赖，也不会因为短暂的失联或分歧就陷入恐慌。在你眼里，爱是两个完整的人并肩同行，而不是互相吞没。',
+            '遇到问题时，你倾向于摊在桌面上温和沟通，不玩冷战也不搞刺痛试探。你的存在就像海面上一座稳定的灯塔，既能稳稳接住伴侣的情绪，又清晰地守着健康舒服的边界。'
+          ],
+          strengths: [
+            '情绪底座稳健，不内耗也不折腾，能给关系带来极强的踏实感',
+            '表达直率坦诚，喜欢就说想念，不满就谈方案，沟通成本极低',
+            '天然具备治愈力，很容易把焦虑或防备型伴侣慢慢带向平和'
+          ],
+          blindspots: [
+            '因为自身情绪太稳，有时对高敏感伴侣曲折的“求救信号”反应略慢半拍',
+            '面对长期拒绝沟通或反复无端试探的伴侣时，耐心耗尽后会果断止损离开',
+            '偶尔习惯用讲道理解决问题，忽略了对方当下只是想要情绪安抚'
+          ],
+          manual: [
+            '和ta相处最省心的方式就是“打直球”——想要什么、哪里不开心直接说，ta非常乐意配合解决。',
+            '珍惜ta给出的信任与宽松空间，不要用反复作闹去消耗这份笃定。',
+            'ta虽然看着永远情绪稳定，累的时候也别忘了给ta一个充电的拥抱。'
+          ],
+          advice: '保持你这份珍贵的坦荡与边界感。唯一需要留意的是，别总是不自觉承担起“拯救高内耗伴侣”的责任——好的关系终究需要双向奔赴，而不只是你单方面的包容兜底。',
+          bestAlly: 'sc_w',
+          goodPeer: 'sc_l',
+          hardTrap: 'fa_d'
         },
         {
-          k: 'greenhouse',
-          name: '栖木系',
-          en: 'SANCTUARY',
-          color: '#5E745E',
-          ax: 38,
-          ay: 34,
-          tag: '慢热但长情，要在足够安全的温度里才肯抽芽',
-          giveWay: '循序渐进地打开边界，用细节积累长久信任',
-          retreatWay: '在没确认安全前保持温和的观察距离',
-          desc: '你很少一上来就交出全部底牌，也很难被快餐式的热烈攻势打动。你需要时间看清一个人的言行是否一致，一寸一寸地放下戒心。可一旦把谁划进自己人范围，你的韧性与长情远超旁人想象——不贪恋大起大落的戏剧感，只看重细水长流、彼此都在的日常。'
+          k: 'sc_w',
+          code: 'SC-W',
+          name: '慢热筑巢者',
+          clinical: '中低焦虑 + 中低回避 ／ 慢热安全型',
+          color: '#527057',
+          darkColor: '#2F4332',
+          ax: 40, ay: 32, tc: 28, fl: 20,
+          quote: '“我的信任是一寸一寸给出去的；可一旦把你划进屋檐下，风雪来了我也不会走。”',
+          tags: ['#日久见人心', '#温和边界感', '#长情主义者'],
+          overview: [
+            '你属于典型的「慢热安全型」。面对刚认识的热烈攻势或甜言蜜语，你总会保持三分清醒的观察距离，不会轻易交出全部底牌——你需要用时间和细节去确认一个人是否言行一致。',
+            '但这份初期的审慎并非冷漠，而是在认真筑巢。一旦对方通过了你的安全感考察、被你纳入“自己人”的领地，你会展现出惊人的包容力、忠诚度与细水长流的温柔。'
+          ],
+          strengths: [
+            '看人清醒稳健，不容易被快餐式的短暂暧昧冲昏头脑',
+            '进入稳定期后长情且靠谱，感情浓度会随着时间越陈越厚',
+            '懂得在“亲密陪伴”与“各自独立”之间维持恰到好处的呼吸感'
+          ],
+          blindspots: [
+            '前期防备观察期偏长，容易让急性子的追求者误以为“没戏”而中途退堂鼓',
+            '习惯用默默做事代替嘴上情话，浪漫仪式感有时稍显克制',
+            '一旦建立深度习惯后，面对突发变故的抽离恢复期会比较漫长'
+          ],
+          manual: [
+            '前期请给足耐心，不要催着ta立刻交心表态，守信用、有回应的日常细节最能打动ta。',
+            '留意ta在行动上的照顾（比如记得你的忌口、顺手帮你解决问题），那全是ta说出口的爱意。',
+            '与ta一起规划看得见的未来小事，会让ta倍感踏实。'
+          ],
+          advice: '在观察期里，不妨偶尔给喜欢的人亮一点“绿灯信号”。哪怕只是一句温和的肯定，也能让真正认真走向你的人知道：这扇门并不是锁死的，值得继续敲下去。',
+          bestAlly: 'sc_l',
+          goodPeer: 'da_i',
+          hardTrap: 'da_f'
         }
       ];
 
-      var DIM_MAP = {};
-      DIMS.forEach(function (d, i) {
-        d.order = i;
-        DIM_MAP[d.k] = d;
+      var TYPE_MAP = {};
+      TYPES.forEach(function (t, i) {
+        t.order = i;
+        TYPE_MAP[t.k] = t;
       });
 
+      // 20 道情境题（同时驱动 8 种人格权重）
       var QUESTIONS = [
         {
-          q: '刚对一个人产生好感，对方也开始频繁找你聊天时，你的真实反应更接近？',
+          q: '刚对一个人产生好感，对方也开始高频找你聊天时，你的真实反应更接近？',
           opts: [
-            { t: '很开心，会忍不住一直看手机等ta的下一条消息', w: { tide: 3, chaser: 1 } },
-            { t: '心里暗喜，但一旦对方突然表现得太热切，我反而有点想躲', w: { pendulum: 4, hedgehog: 1 } },
-            { t: '顺其自然地聊，舒服就多聊两句，不急着推进到下一步', w: { lighthouse: 3, greenhouse: 2 } },
-            { t: '享受刚认识的新鲜劲，但会刻意控制频率，不想变成每天打卡', w: { migratory: 3, island: 2 } }
+            { t: '很开心，会忍不住频繁看手机等ta的下一条消息', w: { ap_s: 3, ap_g: 1 } },
+            { t: '心里暗喜，但一旦对方突然表现得过于热切，我反而有点发怵想躲', w: { fa_t: 4, fa_d: 1 } },
+            { t: '顺其自然地聊，舒服就多接两句，不急着立刻定义关系', w: { sc_l: 3, sc_w: 2 } },
+            { t: '享受刚认识的轻松感，但会控制频率，不想变成每天打卡的任务', w: { da_f: 3, da_i: 2 } }
           ]
         },
         {
-          q: '平时秒回的伴侣今天隔了四个小时还没回消息，但你看到ta刚赞了别人的动态：',
+          q: '平时秒回的伴侣今天隔了四小时没回消息，但你看到ta刚给别人点了赞：',
           opts: [
-            { t: '心里瞬间发沉，反复翻前面的聊天记录，想自己是不是哪句说得不对', w: { tide: 4, chaser: 1 } },
-            { t: '一股火夹着委屈往上涌，等ta找来时故意冷淡回几个字刺ta一下', w: { hedgehog: 4, pendulum: 1 } },
-            { t: '直接问一句“忙完啦？刚刚看到你在线”，不自己瞎猜', w: { lighthouse: 4 } },
-            { t: '其实无所谓，不用时刻报备，正好我也有自己的事要做', w: { island: 3, migratory: 2 } }
+            { t: '心里瞬间发沉，反复翻聊天记录，猜自己是不是哪句话惹ta冷淡了', w: { ap_s: 4, ap_g: 1 } },
+            { t: '委屈夹着火气上来，等ta找来时故意冷淡回几个字刺ta一下', w: { fa_d: 4, fa_t: 1 } },
+            { t: '直接发一句“忙完啦？刚刚刷到你点赞”，不自己内耗瞎猜', w: { sc_l: 4 } },
+            { t: '觉得很正常，不用时刻绑定报备，正好我也有自己的事忙', w: { da_i: 3, da_f: 2 } }
           ]
         },
         {
-          q: '当你工作或生活里受了很大的委屈、情绪跌到谷底时，面对喜欢的人你会？',
+          q: '当你在外面受了很大委屈、情绪跌到谷底时，面对喜欢的人你会？',
           opts: [
-            { t: '先把门关上自己消化干净，等情绪平复了再像没事人一样出现', w: { island: 4, greenhouse: 1 } },
-            { t: '很想被ta抱一下，可ta真问起来，嘴上却硬撑着说“没事不用管我”', w: { hedgehog: 3, pendulum: 2 } },
-            { t: '会主动跟ta倾诉，哪怕只是听ta安慰几句也能快点缓过来', w: { lighthouse: 3, tide: 2 } },
-            { t: '怕自己的负能量让ta觉得烦，尽量报喜不报忧，自己偷偷咽下去', w: { chaser: 4 } }
+            { t: '先把门关上自己消化干净，等平复好了再像没事人一样出现', w: { da_i: 4, sc_w: 1 } },
+            { t: '其实很想被抱一下，可ta真问起来，嘴上却硬撑着说“没事不用管我”', w: { fa_d: 3, fa_t: 2 } },
+            { t: '主动跟ta吐槽倾诉，听ta安慰陪伴一会儿就能快点回血', w: { sc_l: 3, ap_s: 2 } },
+            { t: '怕自己的负能量让ta觉得烦，尽量只展现懂事的一面，自己偷偷咽下去', w: { ap_g: 4 } }
           ]
         },
         {
-          q: '如果对方深情地对你说“以后我们一直在一起，你就是我的全部”，你的第一感受是？',
+          q: '如果对方很认真地对你说“以后我们一直在一起，你就是我的全世界”，你会？',
           opts: [
-            { t: '鼻子发酸，觉得终于被坚定选择了，恨不得把心都掏给ta', w: { tide: 3, chaser: 2 } },
-            { t: '感动只有三秒，紧接着冒出一丝慌张，觉得这话太重、我可能接不住', w: { migratory: 3, pendulum: 2 } },
-            { t: '听听就好，比起嘴上的山盟海誓，我更看重接下来一年半载怎么做', w: { greenhouse: 4, island: 1 } },
-            { t: '觉得很温暖，但也希望我们既是伴侣，又各自拥有独立的生活重心', w: { lighthouse: 4 } }
+            { t: '瞬间鼻酸心动，觉得终于被坚定偏爱了，恨不得把心都掏给ta', w: { ap_s: 3, ap_g: 2 } },
+            { t: '感动三秒后冒出一阵慌张，觉得这话分量太重、怕自己接不住或以后会变', w: { da_f: 3, fa_t: 2 } },
+            { t: '先记在心里，比起当下的山盟海誓，我更看重未来一年半载怎么做', w: { sc_w: 4, da_i: 1 } },
+            { t: '觉得温暖踏实，但也希望我们既是亲密伴侣，又各自保有独立的世界', w: { sc_l: 4 } }
           ]
         },
         {
-          q: '两个人发生比较激烈的争执，气氛僵住的时候，你通常会？',
+          q: '两个人发生争执、气氛僵住的时候，你的第一本能通常是？',
           opts: [
-            { t: '极其难受，哪怕不完全是我的错，也想先低头把关系哄好再说', w: { chaser: 4, tide: 1 } },
-            { t: '立刻退回壳里不想说话，觉得再吵下去只会消耗彼此，不如静一静', w: { island: 3, migratory: 2 } },
-            { t: '越吵越容易说狠话，甚至脱口而出“那就散了吧”，说完自己又后悔', w: { hedgehog: 3, pendulum: 3 } },
-            { t: '先让情绪降温半小时，再找对方把刚才卡住的点一条条理清楚', w: { lighthouse: 3, greenhouse: 2 } }
+            { t: '极度煎熬，哪怕不全是我的问题，也想先低头把气氛哄好再说', w: { ap_g: 4, ap_s: 1 } },
+            { t: '立刻退回壳里不想说话，觉得情绪上头吵不出结果，只想自己静静', w: { da_i: 3, da_f: 2 } },
+            { t: '越吵话越重，甚至脱口而出“那就别处了”，说完自己转身又后悔', w: { fa_d: 3, fa_t: 3 } },
+            { t: '先缓半小时让彼此降温，再找对方把刚才卡住的分歧摊开聊透', w: { sc_l: 3, sc_w: 2 } }
           ]
         },
         {
-          q: '关于「查看手机、共享定位、随时交代行踪」这件事，你的真实边界是？',
+          q: '对于「看手机、共享行程、随时交代去向」，你的真实体感是？',
           opts: [
-            { t: '如果对方主动给，我会安心很多；一旦遮遮掩掩我就会开始多想', w: { tide: 4 } },
-            { t: '非常排斥，再亲密也得留有私密空间，被盯着会让我本能想逃', w: { island: 4, migratory: 2 } },
-            { t: '嘴上绝不主动要，但心里会暗暗观察ta愿不愿意对我坦诚', w: { hedgehog: 3, greenhouse: 2 } },
-            { t: '没必要刻意查，基本的信任有了，偶有好奇大方问一句就行', w: { lighthouse: 4 } }
+            { t: '对方主动坦诚会让我安心很多；一旦遮掩或模糊我就会止不住多想', w: { ap_s: 4 } },
+            { t: '本能抗拒，再相爱也需要留白和隐私，被盯着会让我窒息想逃', w: { da_i: 4, da_f: 2 } },
+            { t: '嘴上绝不主动查，但心里会暗暗观察ta愿不愿意主动把底牌给我看', w: { fa_d: 3, sc_w: 2 } },
+            { t: '没必要刻意监控，日常有基本信任，好奇的时候大大方方问一句就好', w: { sc_l: 4 } }
           ]
         },
         {
-          q: '在一段正在升温的暧昧或恋爱里，什么瞬间最容易让你突然「下头」或后退？',
+          q: '在一段正在升温的感情里，什么瞬间最容易让你突然「警觉后退」？',
           opts: [
-            { t: '本来还在暧昧拉扯，对方突然开始用伴侣身份管束我、要求我改这改那', w: { migratory: 4, island: 1 } },
-            { t: '一旦察觉我好像比ta陷得更深，我就会恐慌，赶紧逼自己冷下来', w: { pendulum: 4, hedgehog: 1 } },
-            { t: '发现我付出了很多细节，对方却习以为常、连基本的回应都很敷衍', w: { chaser: 3, greenhouse: 2 } },
-            { t: '对方言行不一、满嘴跑火车，让我觉得这个人根本靠不住', w: { greenhouse: 3, lighthouse: 2 } }
+            { t: '原本轻松愉快，对方突然开始以伴侣名义管束我、要求我按ta的想法改', w: { da_f: 4, da_i: 1 } },
+            { t: '一旦发觉我好像比ta陷得更深、更被动，就会恐慌，逼自己赶紧冷下来', w: { fa_t: 4, fa_d: 1 } },
+            { t: '发现我默默迁就了很多细节，对方却理所当然、连回应都很敷衍', w: { ap_g: 3, sc_w: 2 } },
+            { t: '发现对方嘴上说得漂亮但行动屡屡食言，觉得人品底色靠不住', w: { sc_w: 3, sc_l: 2 } }
           ]
         },
         {
-          q: '当你在意的人夸奖、偏爱你的时候，你心底最隐秘的声音往往是？',
+          q: '当喜欢的人真诚夸奖、偏爱你时，你脑海里最容易闪过的念头是？',
           opts: [
-            { t: '“ta现在喜欢我，只是因为还没看到我阴暗糟糕的那一面吧”', w: { pendulum: 4, chaser: 1 } },
-            { t: '表面风轻云淡甚至损ta两句，其实嘴角压都压不住，记在心里很久', w: { hedgehog: 4 } },
-            { t: '坦然收下这份喜欢，并且也很自然地夸回去', w: { lighthouse: 4 } },
-            { t: '既开心又有一点点负担，怕以后达不到ta期待的样子会让ta失望', w: { chaser: 3, tide: 2 } }
+            { t: '“ta现在这么喜欢我，大概是因为还没看清我糟糕阴暗的那一面吧”', w: { fa_t: 4, ap_g: 1 } },
+            { t: '嘴上故作嫌弃地怼回去两句，其实心里早就乐开了花，记很久', w: { fa_d: 4 } },
+            { t: '大方开心地接住这份喜欢，并自然地夸赞回应对方', w: { sc_l: 4 } },
+            { t: '高兴之余又有点小心翼翼，怕自己以后做得不够好会让ta滤镜破碎', w: { ap_g: 3, ap_s: 2 } }
           ]
         },
         {
-          q: '周末有整整两天假期，你最理想的伴侣相处密度是？',
+          q: '周末有完整的两天假期，你最舒服的恋爱相处节奏是？',
           opts: [
-            { t: '最好两天都腻在一起，一起吃饭看电影发呆，分开就会觉得空落落的', w: { tide: 4, chaser: 1 } },
-            { t: '约一天好好见面，另一天各自宅家或找朋友，留足独处充电的时间', w: { greenhouse: 3, lighthouse: 2 } },
-            { t: '看当周心情，想见就临时约，不想出门哪怕不见面也完全自在', w: { migratory: 3, island: 3 } },
-            { t: '我想见ta，但总等ta先开口约我；ta如果不提，我宁可憋着也不主动说', w: { hedgehog: 4, pendulum: 1 } }
+            { t: '最好两天都待在一起吃饭窝着，分开太久就会觉得空落落的', w: { ap_s: 4, ap_g: 1 } },
+            { t: '一天认真约会见面，另一天各自独处或见朋友，留出呼吸与充电空间', w: { sc_w: 3, sc_l: 2 } },
+            { t: '随当周兴致而定，想见就临时约，各自忙起来一周不见也完全自在', w: { da_f: 3, da_i: 3 } },
+            { t: '心里很想见ta，但非要等ta先开口约我；ta不提我就憋着绝不主动说', w: { fa_d: 4, fa_t: 1 } }
           ]
         },
         {
-          q: '如果你需要开口麻烦伴侣帮你一个不算小的忙，你会怎么想？',
+          q: '如果遇到一件棘手的事需要麻烦伴侣帮忙，你会怎么处理？',
           opts: [
-            { t: '能自己花钱或花力气搞定的事，绝不开口欠人情，哪怕是伴侣也一样', w: { island: 4 } },
-            { t: '自然地开口请ta帮忙，以后ta需要我的时候我也全力顶上', w: { lighthouse: 4, greenhouse: 1 } },
-            { t: '犹豫很久才敢提，只要对方露出一丝为难，我就立刻说“算了我自己来”', w: { chaser: 3, hedgehog: 2 } },
-            { t: '其实很希望ta能主动看出来并帮我分担，这会让我觉得自己被放在心上', w: { tide: 3, greenhouse: 1 } }
+            { t: '能自己花精力或花钱解决的事绝不开口，不想欠人情也不想依赖谁', w: { da_i: 4 } },
+            { t: '直接开口请ta搭把手，等以后ta需要我的时候我也全力顶上', w: { sc_l: 4, sc_w: 1 } },
+            { t: '斟酌半天才敢提，只要对方流露出一丁点犹豫，立刻改口“算了我自己能行”', w: { ap_g: 3, fa_d: 2 } },
+            { t: '很希望ta能敏锐察觉并主动替我分担，这会让我确信自己被放在心上', w: { ap_s: 3, sc_w: 1 } }
           ]
         },
         {
-          q: '当感情过了最初的热恋期，慢慢进入平淡日常时，你的状态通常是？',
+          q: '当热恋期的新鲜感褪去，关系进入平淡琐碎的日常后，你往往会？',
           opts: [
-            { t: '松了一口气，不用再紧绷着找话题，这种踏实安稳的默契最舒服', w: { greenhouse: 4, lighthouse: 2 } },
-            { t: '容易患得患失，总觉得对方没以前爱我了，想搞点动静试探ta还在不在乎', w: { tide: 3, hedgehog: 2 } },
-            { t: '新鲜感褪去后容易觉得乏味或倦怠，心思慢慢飘回自己的世界里', w: { migratory: 4, island: 1 } },
-            { t: '一边贪恋习惯后的熟悉感，一边又隐隐怀疑这段关系到底能不能走到最后', w: { pendulum: 3, chaser: 1 } }
+            { t: '觉得踏实又放松，不用再紧绷着表现，这种细水长流的默契最珍贵', w: { sc_w: 4, sc_l: 2 } },
+            { t: '容易患得患失，觉得对方不如从前热情了，想闹点小情绪确认ta还在不在乎', w: { ap_s: 3, fa_d: 2 } },
+            { t: '面对重复平淡容易感到倦怠束缚，注意力渐渐转回自己的兴趣或圈子里', w: { da_f: 4, da_i: 1 } },
+            { t: '一边贪恋熟悉的安全感，一边又忍不住悲观怀疑这段关系能撑多久', w: { fa_t: 3, ap_g: 1 } }
           ]
         },
         {
-          q: '回顾你过去的喜欢，最常困住你的那种内耗是？',
+          q: '回头看过去的感情经历，最常让你陷入疲惫的模式是？',
           opts: [
-            { t: '太习惯委曲求全，总是替对方的冷淡找借口，最后把自己消耗空了', w: { chaser: 4, tide: 1 } },
-            { t: '渴望深刻灵魂共鸣，真有人走近了又嫌麻烦、嫌束缚，把人越推越远', w: { pendulum: 4, island: 1 } },
-            { t: '自尊心太强，明明在乎得要命，却永远在赌气争谁更不在乎', w: { hedgehog: 4 } },
-            { t: '抽离得太快，稍微觉得不对劲或者太累就想撤退，很难深扎下去', w: { migratory: 4 } }
+            { t: '总是过度懂事、习惯性妥协让步，最后在委屈里把自己耗空了', w: { ap_g: 4, ap_s: 1 } },
+            { t: '极度向往深爱，真有人走近了又嫌束缚、怕受伤，亲手把人推远', w: { fa_t: 4, da_i: 1 } },
+            { t: '太要强太傲娇，明明在乎得要死，嘴上却永远在赌气比谁更冷漠', w: { fa_d: 4 } },
+            { t: '抽身太快，一旦察觉关系变得麻烦沉重就想撤退，很难深扎下去', w: { da_f: 4 } }
           ]
         },
         {
-          q: '如果伴侣因为其他异性朋友没把握好分寸让你不舒服了，你会？',
+          q: '伴侣和某位异性朋友走得稍近、让你心里不太舒服时，你会？',
           opts: [
-            { t: '直接指出哪件事越界了、为什么我不舒服，看对方愿不愿意调整', w: { lighthouse: 4, greenhouse: 1 } },
-            { t: '心里酸得不行，反复盘问细节，就算解释了也很难彻底放心', w: { tide: 4 } },
-            { t: '表面半句不提，心里默默给ta扣分，扣到一定程度直接冷掉走人', w: { island: 3, migratory: 2, greenhouse: 1 } },
-            { t: '阴阳怪气刺ta几句，或者干脆冷着脸不理人，等ta自己悟出来哄我', w: { hedgehog: 4 } }
+            { t: '平静但明确地告诉ta哪件事越界了，一起商量彼此舒服的分寸', w: { sc_l: 4, sc_w: 1 } },
+            { t: '酸意和危机感瞬间拉满，忍不住反复追问细节，很难轻易翻篇', w: { ap_s: 4 } },
+            { t: '表面不动声色半句不提，心里默默减分，减完了直接冷淡退场', w: { da_i: 3, da_f: 2, sc_w: 1 } },
+            { t: '说话开始带刺阴阳怪气，或者突然冷脸不理人，等ta自己反省来哄', w: { fa_d: 4 } }
           ]
         },
         {
-          q: '在亲密关系里，「先说我想你 / 先表达脆弱」对你来说意味着什么？',
+          q: '在亲密关系里，「先低头说我想你 / 先暴露脆弱」对你而言像什么？',
           opts: [
-            { t: '再自然不过的日常表达，想念了就直说，不觉得谁先开口谁就输了', w: { lighthouse: 4 } },
-            { t: '像把软肋递到对方手里，万一没得到同等热度的回应，我会羞耻很久', w: { pendulum: 3, hedgehog: 3 } },
-            { t: '我常常是先开口的那个，但也因此总觉得自己处于更被动的位置', w: { tide: 2, chaser: 3 } },
-            { t: '很少说出口，比起黏腻的情话，我更习惯用实际行动去表达在意', w: { island: 3, greenhouse: 2 } }
+            { t: '很自然的感情流动，想念就直说，不觉得先开口就矮人一截', w: { sc_l: 4 } },
+            { t: '像交出底牌去冒险，万一对方反应平淡，我会觉得难堪又后悔', w: { fa_t: 3, fa_d: 3 } },
+            { t: '我常常是先主动的那个，但也因此总怕自己爱得太满显得被动', w: { ap_s: 2, ap_g: 3 } },
+            { t: '很少宣之于口，比起黏腻情话，我更习惯用默默做事来表达在乎', w: { da_i: 3, sc_w: 2 } }
           ]
         },
         {
-          q: '对方突然很认真地想和你深聊彼此的童年创伤或内心软肋，你会？',
+          q: '某天夜里伴侣想和你深聊彼此的家庭创伤或内心最脆弱的角落，你会？',
           opts: [
-            { t: '耐心倾听ta的部分，但轮到讲我自己时，只会挑已经结痂的轻描淡写带过', w: { island: 3, migratory: 2 } },
-            { t: '如果已经足够信任ta，我会愿意慢慢打开，这种深度连接让我觉得珍贵', w: { greenhouse: 4, lighthouse: 2 } },
-            { t: '那一刻会觉得距离拉得很近，甚至忍不住把平时藏着的不安都倒出来', w: { tide: 3, chaser: 2 } },
-            { t: '聊的时候很投入，聊完第二天早上醒来却有点后悔昨晚暴露了太多', w: { pendulum: 4 } }
+            { t: '认真倾听安慰ta，但轮到说我自己时，只会挑不痛不痒的部分带过', w: { da_i: 3, da_f: 2 } },
+            { t: '只要已经认定了这个人，我愿意慢慢敞开，这种灵魂共振很珍贵', w: { sc_w: 4, sc_l: 2 } },
+            { t: '瞬间觉得心贴得很近，甚至忍不住把平时积攒的不安都倾倒出来', w: { ap_s: 3, ap_g: 2 } },
+            { t: '当晚聊得很投入，可第二天醒来却莫名烦躁，后悔昨晚把自己剖得太白', w: { fa_t: 4 } }
           ]
         },
         {
-          q: '当一段关系不得不走向结束（分手或断联）的时候，你的表现往往是？',
+          q: '当一段感情真的走到尽头、不得不分开时，你的真实状态往往是？',
           opts: [
-            { t: '哪怕理智知道不合适，还是会反复挣扎挽留，戒断期漫长又难熬', w: { tide: 3, chaser: 3 } },
-            { t: '转身时看着比谁都干脆决绝，但其实会在夜里反复反刍很久，只是绝不回头', w: { hedgehog: 2, pendulum: 2, greenhouse: 2 } },
-            { t: '一旦想通了就迅速切断联系、恢复独处秩序，很少拖泥带水', w: { island: 3, migratory: 3 } },
-            { t: '认真告别，难过一阵子把情绪理顺后，带着经验平静地往前走', w: { lighthouse: 4 } }
+            { t: '哪怕理智知道不合适，还是会反复流泪拉扯，戒断期漫长又煎熬', w: { ap_s: 3, ap_g: 3 } },
+            { t: '走的时候姿态比谁都干脆嘴硬，其实半夜偷偷反刍很久，但绝不回头', w: { fa_d: 2, fa_t: 2, sc_w: 2 } },
+            { t: '一旦想清楚了就迅速切断联系、恢复独处日常，很少回头纠缠', w: { da_i: 3, da_f: 3 } },
+            { t: '体面告别，允许自己难过一阵子，复盘整理好心情后平静向前走', w: { sc_l: 4 } }
           ]
         },
         {
-          q: '你心底最向往的「被爱方式」，其实是哪一种？',
+          q: '剥开所有防备，你心底最渴望的「理想爱人」是怎么爱你的？',
           opts: [
-            { t: '事事有回应，永远不用我猜，在所有选择里坚定地偏向我', w: { tide: 3, chaser: 2 } },
-            { t: '看穿我的嘴硬和防备，在我往后退的时候没有转身走掉，而是稳稳拉住我', w: { pendulum: 3, hedgehog: 3 } },
-            { t: '懂我的欲言又止，尊重我的独处边界，靠得很近却从不让人觉得拥挤', w: { island: 3, greenhouse: 2 } },
-            { t: '像两个并肩看风景的旅伴，相处松弛愉快，谁也不用背负谁的人生', w: { migratory: 4, lighthouse: 1 } }
+            { t: '事事有回响、永远不用我猜，在所有场合都给我明目张胆的偏爱', w: { ap_s: 3, ap_g: 2 } },
+            { t: '能看穿我的嘴硬和推开，在我后退试探时没有走掉，而是稳稳拉住我', w: { fa_t: 3, fa_d: 3 } },
+            { t: '懂我的欲言又止，尊重我的独处壳子，靠得很近却从不逼我交出全部空间', w: { da_i: 3, sc_w: 2 } },
+            { t: '像松弛合拍的同路人，相处有趣不沉重，谁也不必背负谁的人生', w: { da_f: 4, sc_l: 1 } }
           ]
         },
         {
-          q: '朋友或前任评价起你在感情里的样子，最常出现的一句话会是？',
+          q: '熟识的朋友或前任如果评价你在恋爱里的样子，最可能说哪句？',
           opts: [
-            { t: '“你太懂事、太会替别人想了，有时候看着都替你心疼。”', w: { chaser: 4 } },
-            { t: '“平时挺独立的，怎么一谈起恋爱就像变了个人，情绪起伏这么大。”', w: { tide: 2, pendulum: 3 } },
-            { t: '“感觉你好像谁都不需要，很难真正走近你心里去。”', w: { island: 4, migratory: 2 } },
-            { t: '“和你相处挺踏实的，情绪稳定，有事能好好商量。”', w: { lighthouse: 3, greenhouse: 3 } }
+            { t: '“你就是太心软、太替对方考虑了，受了委屈都往肚子里咽。”', w: { ap_g: 4 } },
+            { t: '“平时看着挺酷挺独立的，一动真感情就像坐过山车一样拧巴。”', w: { fa_t: 3, ap_s: 2 } },
+            { t: '“总觉得你心里有一道玻璃墙，看着温和，其实谁都走不进最里面。”', w: { da_i: 4, da_f: 2 } },
+            { t: '“和你在一起很安心，情绪稳、讲道理，遇到事能一起商量。”', w: { sc_l: 3, sc_w: 3 } }
           ]
         },
         {
-          q: '如果把你在爱里的心防比作一扇门，它更像？',
+          q: '如果把你在亲密关系里的边界比作一扇门，它最像？',
           opts: [
-            { t: '虚掩着的门：一直留着缝等那个人推门进来，风一吹就跟着响', w: { tide: 3, chaser: 2 } },
-            { t: '装了弹簧锁的门：推开一点又自动弹回去，连我自己都控制不好力道', w: { pendulum: 4, hedgehog: 2 } },
-            { t: '厚重的木门：敲很久、确认门外真的没有危险，才会慢慢打开', w: { greenhouse: 4, island: 2 } },
-            { t: '透光的玻璃移门：看得见风景，来去自由，但随时可以拉上隔音', w: { migratory: 3, lighthouse: 2 } }
+            { t: '虚掩着的门：一直留着缝盼那个人进来，外面一点风吹草动门就跟着晃', w: { ap_s: 3, ap_g: 2 } },
+            { t: '带回弹锁的门：刚推开一条缝又猛地弹回去，连我自己都控制不好力道', w: { fa_t: 4, fa_d: 2 } },
+            { t: '厚实的原木门：要在门外耐心敲很久、确认毫无恶意，才会缓缓敞开', w: { sc_w: 4, da_i: 2 } },
+            { t: '通透的推拉移门：采光极好、来去自如，但需要时随时可以拉上隔音', w: { da_f: 3, sc_l: 2 } }
           ]
         },
         {
-          q: '测到这里，如果诚实面对此刻的自己，你对亲密关系的真实态度是？',
+          q: '最后一题：诚实面对当下的自己，你此刻对亲密关系的真实心态是？',
           opts: [
-            { t: '依然渴望一段深深绑定、彼此兜底的亲密，哪怕知道可能会受一点伤', w: { tide: 2, chaser: 2, lighthouse: 2 } },
-            { t: '很想谈一场不分手的恋爱，可一想到要重新磨合交底，又觉得好累', w: { pendulum: 3, greenhouse: 2 } },
-            { t: '一个人待着太舒服了，除非遇到极其契合的人，否则不想打破现在的平静', w: { island: 3, migratory: 3 } },
-            { t: '怕自己又重蹈覆辙地别扭内耗，总想等自己变得更好更稳了再去爱', w: { hedgehog: 3, chaser: 2 } }
+            { t: '依然向往一段深深绑定、彼此兜底的恋爱，哪怕可能要冒一点受伤的风险', w: { ap_s: 2, ap_g: 2, sc_l: 2 } },
+            { t: '很想拥有稳定的偏爱，可一想到要重新磨合、重新交付信任就觉得怯场', w: { fa_t: 3, sc_w: 2 } },
+            { t: '独处的秩序太舒服了，除非遇到极其同频的人，否则不想轻易打破平静', w: { da_i: 3, da_f: 3 } },
+            { t: '怕自己又重演嘴硬内耗的老剧本，总想等自己修炼得更从容了再去爱', w: { fa_d: 3, ap_g: 2 } }
           ]
         }
       ];
-
-      var COMPAT = {
-        pendulum:   { pendulum: 42, island: 34, tide: 38, lighthouse: 84, hedgehog: 44, migratory: 32, chaser: 58, greenhouse: 78 },
-        island:     { pendulum: 34, island: 68, tide: 28, lighthouse: 78, hedgehog: 38, migratory: 74, chaser: 36, greenhouse: 84 },
-        tide:       { pendulum: 38, island: 28, tide: 52, lighthouse: 88, hedgehog: 45, migratory: 26, chaser: 66, greenhouse: 79 },
-        lighthouse: { pendulum: 84, island: 78, tide: 88, lighthouse: 92, hedgehog: 82, migratory: 74, chaser: 86, greenhouse: 90 },
-        hedgehog:   { pendulum: 44, island: 38, tide: 45, lighthouse: 82, hedgehog: 40, migratory: 35, chaser: 64, greenhouse: 77 },
-        migratory:  { pendulum: 32, island: 74, tide: 26, lighthouse: 74, hedgehog: 35, migratory: 76, chaser: 33, greenhouse: 66 },
-        chaser:     { pendulum: 58, island: 36, tide: 66, lighthouse: 86, hedgehog: 64, migratory: 33, chaser: 60, greenhouse: 82 },
-        greenhouse: { pendulum: 78, island: 84, tide: 79, lighthouse: 90, hedgehog: 77, migratory: 66, chaser: 82, greenhouse: 88 }
-      };
 
       var LETTERS = ['A', 'B', 'C', 'D'];
       var curIdx = 0;
@@ -631,14 +925,6 @@
       var prevBtn = document.getElementById('prevBtn');
       var nextBtn = document.getElementById('nextBtn');
       var resNavEl = document.getElementById('resNav');
-      var resHeroEl = document.getElementById('resHero');
-      var resCardsEl = document.getElementById('resCards');
-      var resQuadEl = document.getElementById('resQuad');
-      var resBarsEl = document.getElementById('resBars');
-      var resComboEl = document.getElementById('resCombo');
-      var resPairEl = document.getElementById('resPair');
-      var hcountEl = document.getElementById('hcount');
-      var hlistEl = document.getElementById('hlist');
       var dimModalEl = document.getElementById('dimModal');
       var toastEl = document.getElementById('toast');
 
@@ -649,6 +935,18 @@
           parseInt(c.substring(2, 4), 16),
           parseInt(c.substring(4, 6), 16)
         ];
+      }
+
+      function setThemeColor(color, darkColor) {
+        var rgb = hexToRgb(color);
+        document.documentElement.style.setProperty('--theme', color);
+        document.documentElement.style.setProperty('--theme-dark', darkColor || color);
+        document.documentElement.style.setProperty('--theme-soft', 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',0.09)');
+        document.documentElement.style.setProperty('--theme-mid', 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',0.22)');
+      }
+
+      function resetThemeColor() {
+        setThemeColor('#4A6B82', '#2C3E50');
       }
 
       function showToast(msg) {
@@ -686,13 +984,6 @@
         return mm + '/' + dd + ' ' + hh + ':' + mi;
       }
 
-      function clearResultTheme() {
-        document.body.classList.remove('on-result', 'on-quiz');
-        document.body.style.removeProperty('--r-theme');
-        document.body.style.removeProperty('--r-wash');
-        document.body.style.removeProperty('--r-wash-2');
-      }
-
       function showScreen(id) {
         var screens = document.querySelectorAll('.screen');
         for (var i = 0; i < screens.length; i++) {
@@ -704,7 +995,7 @@
       function renderIntroHist() {
         var list = loadHistory();
         if (list.length > 0) {
-          introHistEl.innerHTML = '<button class="linkbtn" id="introHistLink" type="button">查看过往结果（' + list.length + ' 次）</button>';
+          introHistEl.innerHTML = '<button class="linkbtn" id="introHistLink" type="button">查看过往档案（' + list.length + ' 份）</button>';
           document.getElementById('introHistLink').addEventListener('click', openHistoryScreen);
         } else {
           introHistEl.innerHTML = '';
@@ -712,18 +1003,20 @@
       }
 
       function openIntroScreen() {
-        clearResultTheme();
-        topCountEl.textContent = '20 题 / 约 3 分钟';
+        resetThemeColor();
+        topCountEl.textContent = '20 题 · 4 维光谱';
         renderIntroHist();
         showScreen('screen-intro');
       }
 
-      function openDimModal(dim) {
-        document.getElementById('dimDot').style.background = dim.color;
-        document.getElementById('dimName').textContent = dim.name;
-        document.getElementById('dimEn').textContent = dim.en;
-        document.getElementById('dimTag').textContent = dim.tag;
-        document.getElementById('dimDesc').textContent = dim.desc;
+      function openDimModal(t) {
+        var badge = document.getElementById('dimBadge');
+        badge.textContent = t.code;
+        badge.style.background = t.color;
+        document.getElementById('dimName').textContent = t.name;
+        document.getElementById('dimClin').textContent = t.clinical;
+        document.getElementById('dimQuote').textContent = t.quote;
+        document.getElementById('dimDesc').textContent = t.overview[0];
         dimModalEl.classList.add('on');
         dimModalEl.setAttribute('aria-hidden', 'false');
       }
@@ -735,26 +1028,23 @@
 
       function renderCoverDims() {
         var html = '';
-        DIMS.forEach(function (d, idx) {
-          html += '<div class="dimchip" role="button" tabindex="0" data-idx="' + idx + '" aria-label="' + d.name + '解读">' +
-            '<span class="dot" style="background:' + d.color + '"></span>' +
-            '<span class="n">' + d.name + '</span>' +
-            '<span class="arrow">›</span>' +
-          '</div>';
+        TYPES.forEach(function (t, idx) {
+          html += '<button class="type-chip" type="button" data-idx="' + idx + '">' +
+            '<div class="tc-row1">' +
+              '<span class="tc-code" style="background:' + t.color + '">' + t.code + '</span>' +
+              '<span class="tc-name">' + t.name + '</span>' +
+              '<span class="tc-arrow">›</span>' +
+            '</div>' +
+            '<div class="tc-clin">' + t.clinical + '</div>' +
+          '</button>';
         });
         dimListEl.innerHTML = html;
-        var chips = dimListEl.querySelectorAll('.dimchip');
+        var chips = dimListEl.querySelectorAll('.type-chip');
         for (var i = 0; i < chips.length; i++) {
-          (function (chip) {
-            var d = DIMS[Number(chip.getAttribute('data-idx'))];
-            chip.addEventListener('click', function () { openDimModal(d); });
-            chip.addEventListener('keydown', function (ev) {
-              if (ev.key === 'Enter' || ev.key === ' ') {
-                ev.preventDefault();
-                openDimModal(d);
-              }
-            });
-          })(chips[i]);
+          chips[i].addEventListener('click', function () {
+            var idx = Number(this.getAttribute('data-idx'));
+            openDimModal(TYPES[idx]);
+          });
         }
       }
 
@@ -771,7 +1061,7 @@
       function renderQuestion() {
         var item = QUESTIONS[curIdx];
         topCountEl.textContent = (curIdx + 1) + ' / ' + QUESTIONS.length;
-        qnumEl.textContent = 'QUESTION ' + String(curIdx + 1).padStart(2, '0');
+        qnumEl.textContent = 'QUESTION ' + String(curIdx + 1).padStart(2, '0') + ' / ' + QUESTIONS.length;
         qtextEl.textContent = item.q;
 
         var html = '';
@@ -799,22 +1089,21 @@
 
         prevBtn.disabled = curIdx === 0;
         nextBtn.disabled = answers[curIdx] === null;
-        nextBtn.textContent = curIdx === QUESTIONS.length - 1 ? '看结果' : '下一题';
+        nextBtn.textContent = curIdx === QUESTIONS.length - 1 ? '生成档案报告' : '下一题';
         updateProgress();
       }
 
       function startNewQuiz() {
         answers = new Array(QUESTIONS.length).fill(null);
         curIdx = 0;
-        clearResultTheme();
-        document.body.classList.add('on-quiz');
+        resetThemeColor();
         showScreen('screen-quiz');
         renderQuestion();
       }
 
       function computeResult() {
         var scores = {};
-        DIMS.forEach(function (d) { scores[d.k] = 0; });
+        TYPES.forEach(function (t) { scores[t.k] = 0; });
 
         for (var i = 0; i < QUESTIONS.length; i++) {
           var ans = answers[i];
@@ -828,21 +1117,21 @@
         }
 
         var total = 0;
-        DIMS.forEach(function (d) { total += scores[d.k]; });
+        TYPES.forEach(function (t) { total += scores[t.k]; });
 
         var pcts = {};
         if (total <= 0) {
-          DIMS.forEach(function (d, idx) { pcts[d.k] = idx < 4 ? 13 : 12; });
+          TYPES.forEach(function (t, idx) { pcts[t.k] = idx < 4 ? 13 : 12; });
         } else {
           var raw = {};
           var sumFloor = 0;
-          DIMS.forEach(function (d) {
-            raw[d.k] = (scores[d.k] * 100) / total;
-            pcts[d.k] = Math.floor(raw[d.k]);
-            sumFloor += pcts[d.k];
+          TYPES.forEach(function (t) {
+            raw[t.k] = (scores[t.k] * 100) / total;
+            pcts[t.k] = Math.floor(raw[t.k]);
+            sumFloor += pcts[t.k];
           });
           var rem = 100 - sumFloor;
-          var byRem = DIMS.slice().sort(function (a, b) {
+          var byRem = TYPES.slice().sort(function (a, b) {
             var ra = raw[a.k] - pcts[a.k];
             var rb = raw[b.k] - pcts[b.k];
             if (Math.abs(rb - ra) > 1e-9) return rb - ra;
@@ -854,104 +1143,81 @@
           }
         }
 
-        // 计算焦虑指数与回避指数 (0..100)
-        var avoSum = 0;
-        var anxSum = 0;
-        DIMS.forEach(function (d) {
-          avoSum += pcts[d.k] * d.ax;
-          anxSum += pcts[d.k] * d.ay;
+        // 计算 4 条双向光谱指数 (8..92)
+        var avoSum = 0, anxSum = 0, tcSum = 0, flSum = 0;
+        TYPES.forEach(function (t) {
+          avoSum += pcts[t.k] * t.ax;
+          anxSum += pcts[t.k] * t.ay;
+          tcSum  += pcts[t.k] * t.tc;
+          flSum  += pcts[t.k] * t.fl;
         });
-        var avoIdx = Math.max(8, Math.min(94, Math.round(avoSum / 100)));
-        var anxIdx = Math.max(8, Math.min(94, Math.round(anxSum / 100)));
+        var clamp = function (v) { return Math.max(8, Math.min(92, Math.round(v / 100))); };
 
-        var ranked = DIMS.map(function (d) {
-          return { k: d.k, pct: pcts[d.k], score: scores[d.k], order: d.order };
+        var ranked = TYPES.map(function (t) {
+          return { k: t.k, pct: pcts[t.k], score: scores[t.k], order: t.order };
         }).sort(function (a, b) {
           if (b.pct !== a.pct) return b.pct - a.pct;
           if (b.score !== a.score) return b.score - a.score;
           return a.order - b.order;
         });
 
-        var pairList = DIMS.map(function (d) {
-          var acc = 0;
-          DIMS.forEach(function (src) {
-            acc += pcts[src.k] * COMPAT[src.k][d.k];
-          });
-          return { k: d.k, val: Math.round(acc / 100), raw: acc / 100, order: d.order };
-        });
-
-        var bestMatch = pairList.slice().sort(function (a, b) {
-          if (b.val !== a.val) return b.val - a.val;
-          if (Math.abs(b.raw - a.raw) > 1e-9) return b.raw - a.raw;
-          return a.order - b.order;
-        })[0];
-
-        var worstMatch = pairList.slice().sort(function (a, b) {
-          if (a.val !== b.val) return a.val - b.val;
-          if (Math.abs(a.raw - b.raw) > 1e-9) return a.raw - b.raw;
-          return b.order - a.order;
-        })[0];
-
         return {
           ts: Date.now(),
-          avo: avoIdx,
-          anx: anxIdx,
-          ranked: ranked.map(function (x) { return { k: x.k, pct: x.pct }; }),
-          best: { k: bestMatch.k, val: bestMatch.val },
-          worst: { k: worstMatch.k, val: worstMatch.val }
+          anx: clamp(anxSum),
+          avo: clamp(avoSum),
+          tc: clamp(tcSum),
+          fl: clamp(flSum),
+          ranked: ranked.map(function (x) { return { k: x.k, pct: x.pct }; })
         };
       }
 
-      function getQuadZoneName(avo, anx) {
-        if (anx >= 50 && avo >= 50) return '迷雾拉扯象限（高敏 × 高防御）';
-        if (anx >= 50 && avo < 50) return '引力追逐象限（高敏 × 低防御）';
-        if (anx < 50 && avo >= 50) return '独立静默象限（低敏 × 高防御）';
-        return '安稳停泊象限（低敏 × 低防御）';
-      }
-
-      function getPairComment(val, isBest) {
-        if (isBest) {
-          if (val >= 82) return '一方的笃定刚好能接住另一方的试探，相处起来既有回应又不显拥挤。';
-          if (val >= 72) return '亲密节拍比较合拍，只要在关键节点把需求说开，关系会越处越稳。';
-          return '彼此都能理解对方的防御习惯，留出一点耐心就能找到舒服的距离。';
-        }
-        if (val <= 36) return '一个越不安越想抓紧，另一个越紧绷越想后退，容易陷入追逃循环。';
-        if (val <= 46) return '对亲密浓度的需求错位明显，需要很强的自我觉察才能避免互相消耗。';
-        return '在沟通节奏上偶有错频，遇到分歧时别急着冷处理或下定论。';
-      }
-
       function buildQuadrantSvg(avo, anx, color) {
-        // 画布 280x280，坐标绘图区 x: 32..248 (宽216), y: 28..244 (高216)
-        // x 轴：回避指数 0(左) -> 100(右)
-        // y 轴：焦虑指数 100(上) -> 0(下)
-        var px = Math.round(32 + (avo / 100) * 216);
-        var py = Math.round(244 - (anx / 100) * 216);
+        var px = Math.round(28 + (avo / 100) * 184);
+        var py = Math.round(212 - (anx / 100) * 184);
 
-        var refDots = '';
-        DIMS.forEach(function (d) {
-          var dx = Math.round(32 + (d.ax / 100) * 216);
-          var dy = Math.round(244 - (d.ay / 100) * 216);
-          var labelY = d.ay > 75 ? (dy + 12) : (dy - 6);
-          refDots += '<circle cx="' + dx + '" cy="' + dy + '" r="2.6" fill="#C2BBB0" />' +
-            '<text x="' + dx + '" y="' + labelY + '" text-anchor="middle" font-size="8.5" fill="#9E978E">' + d.name.slice(0, 2) + '</text>';
-        });
-
-        return '<svg viewBox="0 0 280 272" xmlns="http://www.w3.org/2000/svg" aria-label="亲密关系双轴坐标图">' +
-          '<rect x="32" y="28" width="216" height="216" fill="#F5F2EC" stroke="#D5CFC6" stroke-width="1" rx="2"/>' +
-          '<line x1="140" y1="28" x2="140" y2="244" stroke="#CCC5BA" stroke-width="1" stroke-dasharray="3,3"/>' +
-          '<line x1="32" y1="136" x2="248" y2="136" stroke="#CCC5BA" stroke-width="1" stroke-dasharray="3,3"/>' +
-          '<text x="40" y="43" text-anchor="start" font-size="9" fill="#B0A99F" letter-spacing="1">引力追逐</text>' +
-          '<text x="240" y="43" text-anchor="end" font-size="9" fill="#B0A99F" letter-spacing="1">迷雾拉扯</text>' +
-          '<text x="40" y="237" text-anchor="start" font-size="9" fill="#B0A99F" letter-spacing="1">安稳停泊</text>' +
-          '<text x="240" y="237" text-anchor="end" font-size="9" fill="#B0A99F" letter-spacing="1">独立静默</text>' +
-          refDots +
-          '<text x="140" y="17" text-anchor="middle" font-size="10" fill="#7D7770" letter-spacing="1.2">焦虑敏感 ↑</text>' +
-          '<text x="140" y="262" text-anchor="middle" font-size="10" fill="#7D7770" letter-spacing="1.2">情绪平稳 ↓</text>' +
-          '<text x="24" y="139" text-anchor="end" font-size="9.5" fill="#7D7770">亲近</text>' +
-          '<text x="256" y="139" text-anchor="start" font-size="9.5" fill="#7D7770">防御</text>' +
-          '<circle cx="' + px + '" cy="' + py + '" r="11" fill="' + color + '" fill-opacity="0.18"/>' +
-          '<circle cx="' + px + '" cy="' + py + '" r="5" fill="' + color + '" stroke="#FFFFFF" stroke-width="1.6"/>' +
+        return '<svg viewBox="0 0 240 236" xmlns="http://www.w3.org/2000/svg" aria-label="依恋四象限落点图">' +
+          '<rect x="28" y="28" width="184" height="184" fill="#FFFFFF" stroke="#DCE1E7" stroke-width="1" rx="6"/>' +
+          '<line x1="120" y1="28" x2="120" y2="212" stroke="#CFD6DE" stroke-width="1" stroke-dasharray="3,3"/>' +
+          '<line x1="28" y1="120" x2="212" y2="120" stroke="#CFD6DE" stroke-width="1" stroke-dasharray="3,3"/>' +
+          '<text x="36" y="44" font-size="8.5" fill="#8C96A4" font-weight="600">焦虑痴迷象限</text>' +
+          '<text x="36" y="55" font-size="7.5" fill="#A6B0BD">高焦虑 + 低回避</text>' +
+          '<text x="204" y="44" text-anchor="end" font-size="8.5" fill="#8C96A4" font-weight="600">恐惧拉扯象限</text>' +
+          '<text x="204" y="55" text-anchor="end" font-size="7.5" fill="#A6B0BD">高焦虑 + 高回避</text>' +
+          '<text x="36" y="193" font-size="8.5" fill="#8C96A4" font-weight="600">安全稳定象限</text>' +
+          '<text x="36" y="204" font-size="7.5" fill="#A6B0BD">低焦虑 + 低回避</text>' +
+          '<text x="204" y="193" text-anchor="end" font-size="8.5" fill="#8C96A4" font-weight="600">疏离回避象限</text>' +
+          '<text x="204" y="204" text-anchor="end" font-size="7.5" fill="#A6B0BD">低焦虑 + 高回避</text>' +
+          '<text x="120" y="17" text-anchor="middle" font-size="9.5" fill="#687382" font-weight="600">焦虑度高 ↑</text>' +
+          '<text x="120" y="229" text-anchor="middle" font-size="9.5" fill="#687382" font-weight="600">焦虑度低 ↓</text>' +
+          '<text x="22" y="123" text-anchor="end" font-size="9" fill="#687382">亲近</text>' +
+          '<text x="218" y="123" text-anchor="start" font-size="9" fill="#687382">回避</text>' +
+          '<circle cx="' + px + '" cy="' + py + '" r="12" fill="' + color + '" fill-opacity="0.18"/>' +
+          '<circle cx="' + px + '" cy="' + py + '" r="5.5" fill="' + color + '" stroke="#FFFFFF" stroke-width="2"/>' +
         '</svg>';
+      }
+
+      function renderTraitRow(title, leftLabel, leftVal, rightLabel, color) {
+        var rightVal = 100 - leftVal;
+        var leftWin = leftVal >= rightVal;
+        var lColor = leftWin ? color : '#D5DCE4';
+        var rColor = !leftWin ? color : '#D5DCE4';
+        var summary = leftWin
+          ? ('偏向「' + leftLabel + '」（' + leftVal + '%）')
+          : ('偏向「' + rightLabel + '」（' + rightVal + '%）');
+
+        return '<div class="trait-item">' +
+          '<div class="trait-top">' +
+            '<span class="trait-pole' + (leftWin ? ' win' : '') + '"><em>' + leftVal + '%</em> ' + leftLabel + '</span>' +
+            '<span class="trait-mid-title">' + title + '</span>' +
+            '<span class="trait-pole' + (!leftWin ? ' win' : '') + '">' + rightLabel + ' <em>' + rightVal + '%</em></span>' +
+          '</div>' +
+          '<div class="trait-bar-wrap">' +
+            '<div class="trait-fill-l" style="width:' + leftVal + '%;background:' + lColor + '"></div>' +
+            '<div class="trait-fill-r" style="width:' + rightVal + '%;background:' + rColor + '"></div>' +
+            '<div class="trait-center-mark"></div>' +
+          '</div>' +
+          '<p class="trait-desc">' + summary + '</p>' +
+        '</div>';
       }
 
       function renderResult(res, fromHistory) {
@@ -959,155 +1225,171 @@
         var top1 = res.ranked[0];
         var top2 = res.ranked[1];
         var top3 = res.ranked[2];
-        var mainDim = DIM_MAP[top1.k];
-        var aux1Dim = DIM_MAP[top2.k];
-        var aux2Dim = DIM_MAP[top3.k];
+        var mainT = TYPE_MAP[top1.k];
+        var sub1T = TYPE_MAP[top2.k];
+        var sub2T = TYPE_MAP[top3.k];
 
-        clearResultTheme();
-        document.body.classList.add('on-result');
-        var rgb = hexToRgb(mainDim.color);
-        document.body.style.setProperty('--r-theme', mainDim.color);
-        document.body.style.setProperty('--r-wash', 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',0.085)');
-        document.body.style.setProperty('--r-wash-2', 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',0.035)');
-        topCountEl.textContent = '20 / 20';
+        setThemeColor(mainT.color, mainT.darkColor);
+        topCountEl.textContent = '档案已生成';
 
         if (fromHistory) {
-          resNavEl.innerHTML = '<button id="backHistBtn" type="button">← 返回测试记录</button>';
+          resNavEl.innerHTML = '<button class="linkbtn" id="backHistBtn" type="button">← 返回过往档案列表</button>';
           document.getElementById('backHistBtn').addEventListener('click', openHistoryScreen);
         } else {
           resNavEl.innerHTML = '';
         }
 
-        resHeroEl.innerHTML =
-          '<div class="kicker">你的亲密距离 · 主导形态</div>' +
-          '<div class="main">' +
-            '<h2 class="serif" style="color:' + mainDim.color + '">' + mainDim.name + '</h2>' +
-            '<span class="num">' + top1.pct + '<span style="font-size:15px;color:#87817A">%</span></span>' +
+        // 1. 顶部身份主卡
+        var tagsHtml = mainT.tags.map(function (tg) {
+          return '<span class="id-tag">' + tg + '</span>';
+        }).join('');
+
+        document.getElementById('resPoster').innerHTML =
+          '<div class="id-banner">' +
+            '<div class="id-banner-top"><span>ATTACHMENT ARCHETYPE</span><span>@夜航猫</span></div>' +
+            '<div class="id-main-row">' +
+              '<span class="id-code">' + mainT.code + '</span>' +
+              '<span class="id-name">' + mainT.name + '</span>' +
+              '<div class="id-match-pct"><b>' + top1.pct + '%</b><small>主导契合度</small></div>' +
+            '</div>' +
+            '<div class="id-clin-pill">' + mainT.clinical + '</div>' +
           '</div>' +
-          '<p class="tagline">' + mainDim.tag + '　·　' + mainDim.en + '</p>' +
-          '<div class="aux">' +
-            '<span class="c"><b>次主导一</b>' + aux1Dim.name + ' ' + top2.pct + '%</span>' +
-            '<span class="c"><b>次主导二</b>' + aux2Dim.name + ' ' + top3.pct + '%</span>' +
+          '<div class="id-body">' +
+            '<blockquote class="id-quote">' + mainT.quote + '</blockquote>' +
+            '<div class="id-tags">' + tagsHtml + '</div>' +
+            '<div class="id-sub">' +
+              '<span>次要亚型：<b>' + sub1T.name + '（' + sub1T.code + ' · ' + top2.pct + '%）</b></span>' +
+              '<span>潜在侧翼：<b>' + sub2T.name + '（' + top3.pct + '%）</b></span>' +
+            '</div>' +
           '</div>';
 
-        var cardsHtml = '';
-        for (var i = 0; i < 3; i++) {
-          var item = res.ranked[i];
-          var d = DIM_MAP[item.k];
-          var roleTxt = i === 0 ? '主导形态' : '次生形态';
-          cardsHtml +=
-            '<div class="card">' +
-              '<div class="head">' +
-                '<span class="dot" style="background:' + d.color + '"></span>' +
-                '<b>' + d.name + '</b>' +
-                '<em>' + roleTxt + ' · ' + item.pct + '%</em>' +
-              '</div>' +
-              '<p>' + d.desc + '</p>' +
-            '</div>';
-        }
-        resCardsEl.innerHTML = cardsHtml;
+        // 2. MBTI 式四维双向光谱
+        var anx = typeof res.anx === 'number' ? res.anx : mainT.ay;
+        var avo = typeof res.avo === 'number' ? res.avo : mainT.ax;
+        var tc  = typeof res.tc === 'number'  ? res.tc  : mainT.tc;
+        var fl  = typeof res.fl === 'number'  ? res.fl  : mainT.fl;
 
-        var avo = typeof res.avo === 'number' ? res.avo : mainDim.ax;
-        var anx = typeof res.anx === 'number' ? res.anx : mainDim.ay;
-        resQuadEl.innerHTML =
-          '<div class="quad-top">' +
-            '<div class="quad-metrics">' +
-              '<span>焦虑敏感度<b>' + anx + '%</b></span>' +
-              '<span>回避防御度<b>' + avo + '%</b></span>' +
-            '</div>' +
-            '<span class="quad-zone">' + getQuadZoneName(avo, anx) + '</span>' +
+        document.getElementById('resTraits').innerHTML =
+          renderTraitRow('安全感底座', '渴求确认 (A)', anx, '内生笃定 (S)', mainT.color) +
+          renderTraitRow('亲密边界感', '独立防御 (V)', avo, '敞开交融 (O)', mainT.color) +
+          renderTraitRow('冲突应对式', '试探拉扯 (T)', tc,  '直球沟通 (D)', mainT.color) +
+          renderTraitRow('关系投入度', '轻盈抽离 (F)', fl,  '慢热深扎 (G)', mainT.color);
+
+        // 3. 核心侧写 + 象限图
+        var ovHtml = mainT.overview.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+        document.getElementById('resPortrait').innerHTML =
+          '<div class="overview-text">' + ovHtml + '</div>' +
+          '<div class="quad-mini">' +
+            buildQuadrantSvg(avo, anx, mainT.color) +
+            '<p class="quad-mini-cap">你的坐标：焦虑度 ' + anx + '% · 回避度 ' + avo + '%</p>' +
+          '</div>';
+
+        // 4. 优势 vs 盲区
+        var sHtml = mainT.strengths.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+        var bHtml = mainT.blindspots.map(function (b) { return '<li>' + b + '</li>'; }).join('');
+        document.getElementById('resSW').innerHTML =
+          '<div class="sw-box good">' +
+            '<h4 class="sw-title">关系闪光点（Strengths）</h4>' +
+            '<ul class="sw-list">' + sHtml + '</ul>' +
           '</div>' +
-          '<div class="quad-svg-wrap">' + buildQuadrantSvg(avo, anx, mainDim.color) + '</div>' +
-          '<p class="quad-cap">圆点代表你此刻在「亲近渴求」与「自我保护」之间的真实落点</p>';
+          '<div class="sw-box risk">' +
+            '<h4 class="sw-title">隐性内耗雷区（Blind Spots）</h4>' +
+            '<ul class="sw-list">' + bHtml + '</ul>' +
+          '</div>';
 
+        // 5. 伴侣使用说明书
+        var mHtml = mainT.manual.map(function (m, idx) {
+          return '<div class="manual-item"><span class="manual-num">' + (idx + 1) + '</span><p>' + m + '</p></div>';
+        }).join('');
+        document.getElementById('resManual').innerHTML =
+          '<div class="manual-list">' + mHtml + '</div>' +
+          '<div class="self-tip"><b>✦ 给自己的破局建议：</b>' + mainT.advice + '</div>';
+
+        // 6. 配对三卡
+        var allyT = TYPE_MAP[mainT.bestAlly];
+        var peerT = TYPE_MAP[mainT.goodPeer];
+        var trapT = TYPE_MAP[mainT.hardTrap];
+        document.getElementById('resPairs').innerHTML =
+          '<div class="pcard best">' +
+            '<div class="plab">✦ 灵魂安抚官配</div>' +
+            '<div class="pname">' + allyT.name + '<span>' + allyT.code + '</span></div>' +
+            '<div class="pclin">' + allyT.clinical + '</div>' +
+            '<p>ta稳定的回应与边界感，刚好能抚平你的防御警报，相处起来最让人安心。</p>' +
+          '</div>' +
+          '<div class="pcard ally">' +
+            '<div class="plab">● 舒适同频伴侣</div>' +
+            '<div class="pname">' + peerT.name + '<span>' + peerT.code + '</span></div>' +
+            '<div class="pclin">' + peerT.clinical + '</div>' +
+            '<p>你们能天然读懂彼此的欲言又止与节奏需求，稍加默契就能走得很稳。</p>' +
+          '</div>' +
+          '<div class="pcard trap">' +
+            '<div class="plab">△ 高危追逃雷区</div>' +
+            '<div class="pname">' + trapT.name + '<span>' + trapT.code + '</span></div>' +
+            '<div class="pclin">' + trapT.clinical + '</div>' +
+            '<p>双方的防御机制极易互相触发（越追越逃或双向冷战），需要极高的磨合自觉。</p>' +
+          '</div>';
+
+        // 7. 八型完整构成条
         var barsHtml = '';
-        res.ranked.forEach(function (item) {
-          var d = DIM_MAP[item.k];
+        res.ranked.forEach(function (it) {
+          var t = TYPE_MAP[it.k];
           barsHtml +=
-            '<div class="row" data-k="' + d.k + '">' +
-              '<div class="line1">' +
-                '<span class="nm">' + d.name + '</span>' +
-                '<span class="hint">' + d.en + '</span>' +
-                '<span class="vv">' + item.pct + '%</span>' +
+            '<div class="arow">' +
+              '<div class="arow-top">' +
+                '<span class="arow-code" style="background:' + t.color + '">' + t.code + '</span>' +
+                '<span class="arow-nm">' + t.name + '</span>' +
+                '<span class="arow-cl">' + t.clinical + '</span>' +
+                '<span class="arow-v">' + it.pct + '%</span>' +
               '</div>' +
-              '<div class="track"><i style="width:' + item.pct + '%;background:' + d.color + '"></i></div>' +
-              '<div class="more">' + d.desc + '</div>' +
+              '<div class="arow-track"><i style="width:' + it.pct + '%;background:' + t.color + '"></i></div>' +
+              '<div class="arow-more"><b>' + t.clinical + '：</b>' + t.overview[0] + '</div>' +
             '</div>';
         });
+        var resBarsEl = document.getElementById('resBars');
         resBarsEl.innerHTML = barsHtml;
-
-        var rows = resBarsEl.querySelectorAll('.row');
-        for (var r = 0; r < rows.length; r++) {
-          rows[r].addEventListener('click', function () {
+        var arows = resBarsEl.querySelectorAll('.arow');
+        for (var r = 0; r < arows.length; r++) {
+          arows[r].addEventListener('click', function () {
             this.classList.toggle('open');
           });
         }
-
-        resComboEl.innerHTML =
-          '<p>你在关系里习惯以「' + mainDim.name + '」的姿态伸出手，骨子里又藏着「' + aux1Dim.name + '」的防御习惯。前者决定了你在心动时如何' + mainDim.giveWay + '，后者则决定了你在不安时如何' + aux1Dim.retreatWay + '。</p>' +
-          '<p>' + mainDim.tag + '；同时，' + aux1Dim.tag + '。这两种力量交织在一起，让你既向往真正被接住的亲密，又时刻替自己留着退回安全区的余地。</p>' +
-          '<p>核心构成：' + mainDim.name + ' ' + top1.pct + '%　/　' + aux1Dim.name + ' ' + top2.pct + '%　/　' + aux2Dim.name + ' ' + top3.pct + '%（焦虑度 ' + anx + '% · 回避度 ' + avo + '%）。</p>';
-
-        var bestDim = DIM_MAP[res.best.k];
-        var worstDim = DIM_MAP[res.worst.k];
-
-        resPairEl.innerHTML =
-          '<div class="pair">' +
-            '<div class="lab">最契合 · BEST HARMONY</div>' +
-            '<div class="nmline">' +
-              '<span class="dot" style="background:' + bestDim.color + '"></span>' +
-              '<b>' + bestDim.name + '</b>' +
-              '<span class="v">' + res.best.val + '%</span>' +
-            '</div>' +
-            '<div class="track"><i style="width:' + res.best.val + '%;background:' + bestDim.color + '"></i></div>' +
-            '<p>' + getPairComment(res.best.val, true) + '</p>' +
-          '</div>' +
-          '<div class="pair">' +
-            '<div class="lab">最易内耗 · HIGH FRICTION</div>' +
-            '<div class="nmline">' +
-              '<span class="dot" style="background:' + worstDim.color + '"></span>' +
-              '<b>' + worstDim.name + '</b>' +
-              '<span class="v">' + res.worst.val + '%</span>' +
-            '</div>' +
-            '<div class="track"><i style="width:' + res.worst.val + '%;background:' + worstDim.color + '"></i></div>' +
-            '<p>' + getPairComment(res.worst.val, false) + '</p>' +
-          '</div>';
 
         showScreen('screen-result');
       }
 
       function openHistoryScreen() {
-        clearResultTheme();
-        topCountEl.textContent = '20 / 20';
+        resetThemeColor();
+        topCountEl.textContent = '历史档案';
         var list = loadHistory();
-        hcountEl.textContent = list.length + ' 条';
+        document.getElementById('hcount').textContent = list.length + ' 份';
+        var hlistEl = document.getElementById('hlist');
 
         if (list.length === 0) {
-          hlistEl.innerHTML = '<div class="empty">还没有记录。做完一次测试，结果会自动保存在这里。</div>';
+          hlistEl.innerHTML = '<div class="empty">还没有测评记录，完成一次测试后会自动保存在这里。</div>';
         } else {
           var html = '';
           list.forEach(function (rec, idx) {
-            var t1 = rec.ranked[0];
-            var t2 = rec.ranked[1];
-            var t3 = rec.ranked[2];
-            var d1 = DIM_MAP[t1.k];
-            var d2 = DIM_MAP[t2.k];
-            var d3 = DIM_MAP[t3.k];
+            var t1 = rec.ranked && rec.ranked[0];
+            var d1 = t1 && TYPE_MAP[t1.k];
+            if (!d1) return;
             html +=
               '<button class="hitem" data-i="' + idx + '" type="button">' +
                 '<span class="dt">' + formatTime(rec.ts) + '</span>' +
-                '<span class="dot" style="background:' + d1.color + '"></span>' +
+                '<span class="arow-code" style="background:' + d1.color + '">' + d1.code + '</span>' +
                 '<span class="nm">' + d1.name + '</span>' +
-                '<span class="pc">' + d1.name + ' ' + t1.pct + '%　' + d2.name + ' ' + t2.pct + '%　' + d3.name + ' ' + t3.pct + '%</span>' +
+                '<span class="cl">（' + d1.clinical.split('／')[1].trim() + '）</span>' +
+                '<span class="pc">焦虑 ' + rec.anx + '% · 回避 ' + rec.avo + '%</span>' +
               '</button>';
           });
-          hlistEl.innerHTML = html;
+          hlistEl.innerHTML = html || '<div class="empty">暂无兼容记录，请重新测一次。</div>';
           var items = hlistEl.querySelectorAll('.hitem');
           for (var i = 0; i < items.length; i++) {
             items[i].addEventListener('click', function () {
               var index = Number(this.getAttribute('data-i'));
               var targetRec = loadHistory()[index];
-              if (targetRec) renderResult(targetRec, true);
+              if (targetRec && TYPE_MAP[targetRec.ranked[0].k]) {
+                renderResult(targetRec, true);
+              }
             });
           }
         }
@@ -1115,32 +1397,31 @@
       }
 
       function buildCopyText(res) {
-        var t1 = res.ranked[0];
-        var t2 = res.ranked[1];
-        var t3 = res.ranked[2];
-        var d1 = DIM_MAP[t1.k];
-        var d2 = DIM_MAP[t2.k];
-        var d3 = DIM_MAP[t3.k];
-
-        var lines = [
-          '【亲密距离 · 八种依恋形态｜@夜航猫】',
-          '主导形态：' + d1.name + ' ' + t1.pct + '%（' + d1.tag + '）',
-          '次生形态：' + d2.name + ' ' + t2.pct + '% / ' + d3.name + ' ' + t3.pct + '%',
-          '双轴指数：焦虑敏感度 ' + res.anx + '% · 回避防御度 ' + res.avo + '%',
+        var top1 = res.ranked[0];
+        var top2 = res.ranked[1];
+        var m = TYPE_MAP[top1.k];
+        var s1 = TYPE_MAP[top2.k];
+        return [
+          '【亲密依恋人格档案｜@夜航猫】',
+          '主导人格：' + m.code + ' ' + m.name + '（' + top1.pct + '%）',
+          '依恋归属：' + m.clinical,
+          '次要亚型：' + s1.code + ' ' + s1.name + '（' + top2.pct + '%）',
           '',
-          '八维占比：',
-          res.ranked.map(function (it) { return DIM_MAP[it.k].name + ' ' + it.pct + '%'; }).join(' · '),
+          '四维光谱：',
+          '· 渴求确认 ' + res.anx + '% vs 内生笃定 ' + (100 - res.anx) + '%',
+          '· 独立防御 ' + res.avo + '% vs 敞开交融 ' + (100 - res.avo) + '%',
+          '· 试探拉扯 ' + res.tc  + '% vs 直球沟通 ' + (100 - res.tc)  + '%',
+          '· 轻盈抽离 ' + res.fl  + '% vs 慢热深扎 ' + (100 - res.fl)  + '%',
           '',
-          '最契合：' + DIM_MAP[res.best.k].name + ' ' + res.best.val + '%',
-          '最易内耗：' + DIM_MAP[res.worst.k].name + ' ' + res.worst.val + '%'
-        ];
-        return lines.join('\n');
+          '灵魂官配：' + TYPE_MAP[m.bestAlly].name + '（' + TYPE_MAP[m.bestAlly].code + '）',
+          '追逃雷区：' + TYPE_MAP[m.hardTrap].name + '（' + TYPE_MAP[m.hardTrap].code + '）'
+        ].join('\n');
       }
 
       function copyTextToClipboard(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function () {
-            showToast('已复制到剪贴板');
+            showToast('档案摘要已复制到剪贴板');
           }).catch(function () {
             fallbackCopy(text);
           });
@@ -1158,22 +1439,20 @@
         ta.select();
         try {
           document.execCommand('copy');
-          showToast('已复制到剪贴板');
+          showToast('档案摘要已复制到剪贴板');
         } catch (e) {
-          showToast('复制失败，请手动截图');
+          showToast('复制失败，请直接截图保存');
         }
         document.body.removeChild(ta);
       }
 
       document.getElementById('startBtn').addEventListener('click', startNewQuiz);
-
       prevBtn.addEventListener('click', function () {
         if (curIdx > 0) {
           curIdx--;
           renderQuestion();
         }
       });
-
       nextBtn.addEventListener('click', function () {
         if (answers[curIdx] === null) return;
         if (curIdx < QUESTIONS.length - 1) {
@@ -1195,13 +1474,12 @@
       });
 
       document.getElementById('clearHistBtn').addEventListener('click', function () {
-        if (window.confirm('清空全部测试记录？删除后无法恢复。')) {
+        if (window.confirm('清空全部测评档案记录？删除后无法恢复。')) {
           try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
           openHistoryScreen();
           showToast('已清空');
         }
       });
-
       document.getElementById('newTestBtn').addEventListener('click', startNewQuiz);
 
       document.getElementById('dimClose').addEventListener('click', closeDimModal);
@@ -1209,9 +1487,7 @@
         if (ev.target === dimModalEl) closeDimModal();
       });
       document.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Escape' && dimModalEl.classList.contains('on')) {
-          closeDimModal();
-        }
+        if (ev.key === 'Escape' && dimModalEl.classList.contains('on')) closeDimModal();
       });
 
       renderCoverDims();
